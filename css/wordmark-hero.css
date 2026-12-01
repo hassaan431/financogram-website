@@ -48,6 +48,14 @@
     text-decoration: none;
 }
 
+.hero-nav-logo {
+    display: block;
+    width: 138px;
+    height: auto;
+    max-height: 56px;
+    object-fit: contain;
+}
+
 .hero-nav-name {
     font-family: var(--hero-font-body);
     font-size: 14.5px;

@@ -225,6 +225,14 @@ a:hover {
     gap: 8px;
 }
 
+.logo-brand .brand-name img {
+    display: block;
+    width: 132px;
+    height: auto;
+    max-height: 44px;
+    object-fit: contain;
+}
+
 .logo-brand .brand-tagline {
     font-size: 10px;
     font-weight: 500;
