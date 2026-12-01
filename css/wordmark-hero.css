@@ -46,6 +46,7 @@
     flex-direction: column;
     gap: 3px;
     text-decoration: none;
+    transform: translateY(10px);
 }
 
 .hero-nav-logo {
