@@ -160,7 +160,7 @@
         },
         trackConsultationSubmit: function (status, details) {
             this.track('consultation_submitted', Object.assign({
-                status: status // 'email_success', 'email_error', 'whatsapp_redirect'
+                status: status // 'sheet_success', 'sheet_error', 'whatsapp_redirect'
             }, details || {}));
         }
     };
