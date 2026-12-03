@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 13441)
-Total output lines: 1385
-
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
@@ -688,7 +685,260 @@ Total output lines: 1385
     <script data-swup-reload-script>
     (function initConsultancyForm() {
         // Configuration
-     …3441 tokens truncated… `${l}: ${t === "n" && /amt/.test(id) ? fmt(v) : v}` : "";
+        const WA_NUMBER = "923071533234"; // WhatsApp number for client snapshot messages
+
+        const EXP_LEVELS = [
+            "Total beginner",
+            "Just starting out",
+            "Comfortable",
+            "Experienced",
+            "I read annual reports for fun"
+        ];
+
+        const MONTHLY_AMOUNTS = [
+            5000, 10000, 15000, 20000, 25000, 30000, 40000, 
+            50000, 75000, 100000, 150000, 200000, 300000, 500000
+        ];
+
+        const fmt = n => Number(n).toLocaleString("en-PK");
+
+        const LABELS = {
+            years: v => v == 0 ? "Less than 1 year" : v == 1 ? "1 year" : v + " years",
+            mi: i => "PKR " + fmt(MONTHLY_AMOUNTS[i]) + (i == MONTHLY_AMOUNTS.length - 1 ? "+" : ""),
+            mo: v => v == 0 ? "None yet" : v == 12 ? "12+ months" : v + " months",
+            exp: v => EXP_LEVELS[v]
+        };
+
+        // Form State
+        const S = {
+            name: "",
+            phone: "+92",
+            age: "",
+            goal: "",
+            years: 10,
+            target: "",
+            inc: "",
+            dep: 0,
+            mi: 4,
+            mo: 3,
+            ins: [],
+            debts: [],
+            rate: "",
+            assets: [],
+            ad: {},
+            react: "",
+            sh: "",
+            fl: "",
+            exp: 1, // 0 = Total beginner, 1 = Just starting out
+            wish: "",
+            ok: false
+        };
+
+        let currentStep = 0;
+        let isSubmitting = false;
+        let isSubmitted = false;
+
+        const esc = s => String(s).replace(/[&<>"']/g, c => ({
+            "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[c]));
+
+        // Asset Schema
+        const amtField = ["amt", "Amount (PKR)", "n"];
+        const ASSET_TYPES = [
+            { k: "bank", l: "Bank Savings", f: [amtField, ["rate", "Profit rate (%)", "n"]] },
+            { k: "nss", l: "National Savings (NSS)", f: [amtField, ["kind", "Scheme", "s", ["Regular Income", "Special Savings", "Behbood", "Defence Savings", "Not sure"]]] },
+            { k: "gold", l: "Gold", f: [amtField, ["kind", "Form", "s", ["Jewellery", "Bars or coins", "Digital", "Mixed"]]] },
+            { k: "psx", l: "PSX Shares", f: [amtField, ["num", "Companies held", "n"], ["since", "Investing since (year)", "n"], ["how", "How you pick", "s", ["Own research", "Tips or groups", "An advisor", "A mix"]]] },
+            { k: "mf", l: "Mutual Funds", f: [amtField, ["kind", "Fund types", "m", ["Money market", "Income", "Equity", "Islamic", "Balanced", "Not sure"]]] },
+            { k: "cmt", l: "Committee (BC)", f: [["amt", "Monthly amount (PKR)", "n"], ["left", "Months left", "n"]] },
+            { k: "prop", l: "Property / Real Estate", f: [amtField, ["kind", "Type", "s", ["Own home", "Rented out", "Plot or land", "Under construction"]]] },
+            { k: "pf", l: "Provident Fund / Gratuity", f: [amtField] },
+            { k: "biz", l: "Own Business", f: [["amt", "Capital invested (PKR)", "n"]] },
+            { k: "fx", l: "Foreign Currency / Crypto", f: [amtField, ["kind", "Type", "s", ["Foreign cash", "Crypto", "Both"]]] },
+            { k: "none", l: "Nothing yet", f: [] }
+        ];
+
+        // UI Builders
+        const buildChip = (g, v, l, s, m, x) => {
+            const on = m ? S[g].includes(v) : S[g] === v;
+            return `<button type="button" class="opt-chip${on ? " active" : ""}" data-g="${g}" data-v="${esc(v)}"${m ? ` data-m="1" data-x="${x || ""}"` : ""}>
+                <b>${l}</b>
+                ${s ? `<small>${s}</small>` : ""}
+            </button>`;
+        };
+
+        const buildGrid = (g, arr, m, x, c) => `
+            <div class="opt-grid ${c || ""}">
+                ${arr.map(a => Array.isArray(a) ? buildChip(g, a[0], a[0], a[1], m, x) : buildChip(g, a, a, "", m, x)).join("")}
+            </div>
+        `;
+
+        const buildRange = (k, min, max) => `
+            <div class="range-container">
+                <div class="range-readout" id="out_${k}">${LABELS[k](S[k])}</div>
+                <input type="range" class="range-input" min="${min}" max="${max}" value="${S[k]}" data-k="${k}">
+            </div>
+        `;
+
+        const buildAssetField = (k, [id, l, t, o]) => {
+            const v = (S.ad[k] || {})[id];
+            const nameKey = k + "." + id;
+            if (t === "n") {
+                return `<label class="field-label">${l}<input type="number" class="text-input" inputmode="numeric" data-a="${nameKey}" value="${v ?? ""}"></label>`;
+            }
+            if (t === "s") {
+                return `<label class="field-label">${l}<select class="select-input" data-a="${nameKey}"><option value="">Select an option</option>${o.map(x => `<option${v === x ? " selected" : ""}>${x}</option>`).join("")}</select></label>`;
+            }
+            return `<div class="field-label">${l}</div><div class="opt-grid g3" style="margin-top:6px">${o.map(x => `<button type="button" class="opt-chip${(v || []).includes(x) ? " active" : ""}" data-am="${nameKey}" data-v="${x}"><b>${x}</b></button>`).join("")}</div>`;
+        };
+
+        // 11 Form Steps
+        const STEPS = [
+            {
+                t: "Let’s start with you",
+                h: "Eleven quick questions, about three minutes. Rough numbers are totally fine.",
+                render: () => `
+                    <label class="field-label">Your Name</label>
+                    <input type="text" class="text-input" data-k="name" placeholder="Muhammad Ali" autocomplete="name" value="${esc(S.name || "")}">
+                    
+                    <label class="field-label">WhatsApp Number</label>
+                    <input type="tel" class="text-input" id="phoneInput" data-k="phone" placeholder="+923XXXXXXXXX" autocomplete="tel" value="${esc(S.phone || "+92")}">
+                    <small style="color:var(--text-muted); font-size:12px; display:block; margin-top:4px;">No space after +92 (e.g. +923071234567).</small>
+                    
+                    <div class="field-label">Your Age Range</div>
+                    ${buildGrid("age", ["20s", "30s", "40s", "50+"], 0, "", "g4")}
+                `,
+                validate: () => {
+                    if (!(S.name || "").trim()) return "Please enter your name to continue.";
+                    const digits = (S.phone || "").replace(/\D/g, "");
+                    if (digits.length !== 12 || !digits.startsWith("923")) {
+                        return "Please enter a valid 10-digit WhatsApp number without spaces (e.g. +923071234567).";
+                    }
+                    if (!S.age) return "Please pick your age range.";
+                    return "";
+                }
+            },
+            {
+                t: "What is this money for?",
+                h: "Pick the goal that matters most to you right now.",
+                render: () => buildGrid("goal", [
+                    ["House", "Buy or build your own home"],
+                    ["Kids’ education", "School now, university later"],
+                    ["Hajj, Umrah or wedding", "A major planned life milestone"],
+                    ["Retirement", "Financial freedom when you stop working"],
+                    ["Safety cushion", "Emergency buffer & peace of mind"],
+                    ["Grow my wealth", "Beat inflation & compound capital"]
+                ]),
+                validate: () => S.goal ? "" : "Please pick one goal to continue."
+            },
+            {
+                t: "When will you need this money?",
+                h: "Slide to how many years this capital can remain invested.",
+                render: () => `
+                    ${buildRange("years", 0, 50)}
+                    <label class="field-label">Rough target amount in PKR (optional)</label>
+                    <input type="number" class="text-input" inputmode="numeric" data-k="target" placeholder="e.g. 10000000" value="${esc(S.target || "")}">
+                `,
+                validate: () => ""
+            },
+            {
+                t: "How do you earn, and who depends on you?",
+                h: "This shapes how much risk and liquidity make sense for your situation.",
+                render: () => `
+                    ${buildGrid("inc", ["Salaried", "Business", "Freelance", "Mixed"])}
+                    <div class="field-label">People who depend financially on your income</div>
+                    <div class="stepper-row">
+                        <button type="button" class="step-btn" data-dep="-1" aria-label="Decrease dependents">−</button>
+                        <div class="range-readout" id="depVal" style="margin:0">${S.dep}</div>
+                        <button type="button" class="step-btn" data-dep="1" aria-label="Increase dependents">+</button>
+                    </div>
+                `,
+                validate: () => S.inc ? "" : "Please choose your primary income source."
+            },
+            {
+                t: "What can you set aside every month?",
+                h: "An amount you can comfortably invest without feeling pinched.",
+                render: () => buildRange("mi", 0, MONTHLY_AMOUNTS.length - 1),
+                validate: () => ""
+            },
+            {
+                t: "What does your safety net look like?",
+                h: "If your income stopped today, how many months could you comfortably survive?",
+                render: () => `
+                    ${buildRange("mo", 0, 12)}
+                    <div class="field-label">Insurance policies you hold</div>
+                    <div style="margin-top:6px">${buildGrid("ins", ["Health", "Life", "None yet"], 1, "None yet", "g3")}</div>
+                `,
+                validate: () => S.ins.length ? "" : "Please pick at least one insurance option."
+            },
+            {
+                t: "Do you have any active debts or loans?",
+                h: "Select all that currently apply to you.",
+                render: () => `
+                    ${buildGrid("debts", ["None", "Car loan", "House loan", "Credit card", "Personal loan", "Family loan"], 1, "None")}
+                    ${(S.debts.length && !S.debts.includes("None")) ? `
+                        <label class="field-label">Highest annual interest rate you pay (%) (optional)</label>
+                        <input type="number" class="text-input" inputmode="decimal" data-k="rate" placeholder="e.g. 24" value="${esc(S.rate || "")}">
+                    ` : ""}
+                `,
+                validate: () => S.debts.length ? "" : "Please select at least one debt option."
+            },
+            {
+                t: "What do you already own?",
+                h: "Select everything you have. Rough numbers allow us to give targeted advice.",
+                render: () => `
+                    <div class="opt-grid g3">${ASSET_TYPES.map(a => buildChip("assets", a.k, a.l, "", 1, "none")).join("")}</div>
+                    ${S.assets.filter(k => k !== "none").map(k => {
+                        const a = ASSET_TYPES.find(x => x.k === k);
+                        return `<div class="asset-subcard"><h3>${a.l}</h3>${a.f.map(f => buildAssetField(k, f)).join("")}</div>`;
+                    }).join("")}
+                `,
+                validate: () => S.assets.length ? "" : "Please select at least one asset option."
+            },
+            {
+                t: "Your investment drops 20% in a month. What do you do?",
+                h: "Be 100% honest. There is no wrong answer — it reveals your true risk tolerance.",
+                render: () => buildGrid("react", [
+                    ["Sell everything", "I lose sleep when market drops"],
+                    ["Sell some", "De-risk and take some cash off table"],
+                    ["Sit tight", "Hold and wait for market recovery"],
+                    ["Buy more", "Discount sale — cheaper is better!"]
+                ]),
+                validate: () => S.react ? "" : "Please select one reaction to continue."
+            },
+            {
+                t: "A few quick preferences",
+                h: "Three quick taps and you’re nearly finished.",
+                render: () => `
+                    <div class="field-label">Shariah-compliant options only?</div>
+                    <div style="margin-top:6px">${buildGrid("sh", ["Yes", "No", "Not sure"], 0, "", "g3")}</div>
+                    
+                    <div class="field-label">Are you an active FBR tax filer?</div>
+                    <div style="margin-top:6px">${buildGrid("fl", ["Filer", "Non-filer", "Not sure"], 0, "", "g3")}</div>
+                    
+                    <div class="field-label">Your investing experience</div>
+                    ${buildRange("exp", 0, 4)}
+                `,
+                validate: () => (S.sh && S.fl) ? "" : "Please answer the Shariah and Tax filer questions."
+            },
+            {
+                t: "What is your main wish for our session?",
+                h: "Optional. Tell us the #1 financial question or roadblock on your mind.",
+                render: () => `
+                    <textarea class="textarea-input" data-k="wish" placeholder="For example: I have 20 Lakhs sitting in a savings account and want a step-by-step mutual fund / PSX investment plan.">${esc(S.wish || "")}</textarea>
+                `,
+                validate: () => ""
+            }
+        ];
+
+        // Format asset details
+        const getAssetDetails = k => {
+            const assetObj = ASSET_TYPES.find(x => x.k === k);
+            if (!assetObj || !assetObj.f.length) return "None";
+            return assetObj.f.map(([id, l, t]) => {
+                let v = (S.ad[k] || {})[id];
+                if (Array.isArray(v)) v = v.join("/");
+                return v ? `${l}: ${t === "n" && /amt/.test(id) ? fmt(v) : v}` : "";
             }).filter(Boolean).join(" | ") || "No extra numbers provided";
         };
 
