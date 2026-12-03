@@ -12,6 +12,11 @@ function doPost(e) {
       return json_({ ok: false, error: "Unauthorized." });
     }
 
+    const requestId = String(request.requestId || ("legacy-" + Utilities.getUuid()));
+    if (!/^[a-zA-Z0-9-]{16,80}$/.test(requestId)) {
+      return json_({ ok: false, error: "Invalid submission ID." });
+    }
+
     const data = request.payload;
     if (!data || typeof data !== "object" || Array.isArray(data) || !data["Client Name"] || !data.WhatsApp) {
       return json_({ ok: false, error: "Required fields are missing." });
@@ -35,6 +40,7 @@ function doPost(e) {
       safeCell_(data.Insurance),
       safeCell_(data.Debts),
       safeCell_(data["Existing Assets"]),
+      safeCell_(data["Total Existing Investments (PKR)"] || "Not specified"),
       safeCell_(data["Reaction to Drop"]),
       safeCell_(data["Shariah Compliant"]),
       safeCell_(data["Tax Filer"]),
@@ -45,10 +51,35 @@ function doPost(e) {
       ""
     ];
 
+    const totalInvestmentsColumn = 15;
+    const idColumn = 24;
     const lock = LockService.getScriptLock();
     lock.waitLock(10000);
     try {
-      sheet.appendRow(row);
+      if (sheet.getRange(1, totalInvestmentsColumn).getValue() !== "Total Existing Investments (PKR)") {
+        sheet.insertColumnAfter(totalInvestmentsColumn - 1);
+        sheet.getRange(1, totalInvestmentsColumn - 1).copyTo(
+          sheet.getRange(1, totalInvestmentsColumn),
+          { formatOnly: true }
+        );
+        sheet.getRange(1, totalInvestmentsColumn).setValue("Total Existing Investments (PKR)");
+      }
+
+      if (sheet.getRange(1, idColumn).getValue() !== "Submission ID") {
+        sheet.getRange(1, idColumn).setValue("Submission ID");
+        sheet.hideColumns(idColumn);
+      }
+
+      const lastRow = sheet.getLastRow();
+      if (lastRow >= 2) {
+        const existing = sheet.getRange(2, idColumn, lastRow - 1, 1)
+          .createTextFinder(requestId)
+          .matchEntireCell(true)
+          .findNext();
+        if (existing) return json_({ ok: true, duplicate: true });
+      }
+
+      sheet.appendRow(row.concat(requestId));
     } finally {
       lock.releaseLock();
     }

@@ -22,6 +22,11 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({ ok: false, error: "Invalid submission." });
   }
 
+  const requestId = typeof body.requestId === "string" ? body.requestId : "";
+  if (!/^[a-zA-Z0-9-]{16,80}$/.test(requestId)) {
+    return res.status(400).json({ ok: false, error: "Invalid submission ID." });
+  }
+
   const serialized = JSON.stringify(payload);
   if (Buffer.byteLength(serialized, "utf8") > 20000) {
     return res.status(413).json({ ok: false, error: "Submission is too large." });
@@ -33,27 +38,30 @@ module.exports = async function handler(req, res) {
     return res.status(503).json({ ok: false, error: "Consultation storage is not configured." });
   }
 
-  try {
-    const upstream = await fetch(scriptUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ secret, payload })
-    });
-
-    const responseText = await upstream.text();
-    let result;
+  for (let attempt = 0; attempt < 2; attempt++) {
     try {
-      result = JSON.parse(responseText);
+      const upstream = await fetch(scriptUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ secret, requestId, payload })
+      });
+
+      const responseText = await upstream.text();
+      let result;
+      try {
+        result = JSON.parse(responseText);
+      } catch {
+        result = null;
+      }
+
+      if (upstream.ok && result?.ok === true) {
+        return res.status(200).json({ ok: true });
+      }
     } catch {
-      result = null;
+      // The Apps Script may have completed the write before the connection failed.
+      // A retry with the same request ID lets it confirm the prior write safely.
     }
-
-    if (!upstream.ok || !result || result.ok !== true) {
-      return res.status(502).json({ ok: false, error: "Could not save the consultation." });
-    }
-
-    return res.status(200).json({ ok: true });
-  } catch {
-    return res.status(502).json({ ok: false, error: "Could not save the consultation." });
   }
+
+  return res.status(502).json({ ok: false, error: "Could not confirm the consultation save." });
 };

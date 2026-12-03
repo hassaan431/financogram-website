@@ -4,6 +4,8 @@ This Apps Script accepts writes only when the secret matches the one held by the
 
 The project is deployed in the Google account that owns the sheet. The `CONSULTATION_SPREADSHEET_ID` and `CONSULTATION_WEBHOOK_SECRET` script properties are set, and the matching webhook secret plus `GOOGLE_APPS_SCRIPT_URL` are configured as encrypted production environment variables in Vercel.
 
+The writer keeps a dedicated `Total Existing Investments (PKR)` column after `Existing Assets`. It also keeps a hidden `Submission ID` column for safe retry handling; a repeated request ID is acknowledged without appending a duplicate row. The writer creates these columns when needed while preserving existing records.
+
 The Apps Script Web App executes as the sheet owner and is accessible to anyone so the Vercel API can call it. It appends only when the shared secret matches. The endpoint is:
 
 `https://script.google.com/macros/s/AKfycbxFdlFMweDualNA70YRkfZuABlHtwtUkiZ7VSkImggYTnkfRvnKP_8TfTRwm09CwdtQIg/exec`
