@@ -32,6 +32,7 @@ function doPost(e) {
       safeCell_(data["Age Range"]),
       safeCell_(data["Primary Goal"]),
       safeCell_(data["Investment Horizon"]),
+      safeCell_(data["Target Retirement Age"]),
       safeCell_(data["Target Amount"]),
       safeCell_(data["Income Source"]),
       safeCell_(data.Dependents),
@@ -53,19 +54,11 @@ function doPost(e) {
       ""
     ];
 
-    const totalInvestmentsColumn = 15;
     const lock = LockService.getScriptLock();
     lock.waitLock(10000);
     try {
-      if (sheet.getRange(1, totalInvestmentsColumn).getValue() !== "Total Existing Investments (PKR)") {
-        sheet.insertColumnAfter(totalInvestmentsColumn - 1);
-        sheet.getRange(1, totalInvestmentsColumn - 1).copyTo(
-          sheet.getRange(1, totalInvestmentsColumn),
-          { formatOnly: true }
-        );
-        sheet.getRange(1, totalInvestmentsColumn).setValue("Total Existing Investments (PKR)");
-      }
-
+      ensureHeaderAfter_(sheet, "Existing Assets", "Total Existing Investments (PKR)");
+      ensureHeaderAfter_(sheet, "Investment Horizon", "Target Retirement Age");
       ensureHeaderAfter_(sheet, "Session Wish", "Session Length & Fee");
       ensureHeaderAfter_(sheet, "Session Length & Fee", "Suggested Date & Time (PKT)");
 
