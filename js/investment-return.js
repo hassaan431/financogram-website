@@ -9,6 +9,7 @@
     const chart = find('#investment-chart');
     const table = find('.investment-table');
     const tableBody = table.querySelector('tbody');
+    const metricLabels = [...table.querySelectorAll('thead th:not(:first-child)')].map(heading => heading.textContent);
     const benchmarkLegend = find('#inflation-legend');
     const allocationStatus = find('#total-split');
     const mixToggle = find('#show-mix');
@@ -143,28 +144,37 @@
     function drawTable(entries, invested) {
         tableBody.replaceChildren(...entries.map(entry => {
             const row = document.createElement('tr');
+            row.setAttribute('role', 'row');
             if (entry.mix) row.className = 'investment-mix';
             if (entry.benchmark) row.className = 'investment-benchmark';
 
             const profit = entry.value - invested;
             const totalReturn = invested > 0 ? profit / invested * 100 : 0;
             const values = [
-                entry.name,
                 (entry.mix ? 'about ' : '') + formatPercent(entry.rate),
                 formatMoney(entry.value),
                 formatMoney(profit),
                 formatPercent(totalReturn),
             ];
-            values.forEach((value, index) => {
-                const cell = row.insertCell();
-                cell.textContent = value;
-                if (index >= 3 && profit < 0) cell.className = 'investment-loss';
-            });
+            const name = document.createElement('th');
+            name.scope = 'row';
+            name.setAttribute('role', 'rowheader');
             const swatch = document.createElement('span');
             swatch.className = 'investment-dot';
             swatch.setAttribute('aria-hidden', 'true');
             if (entry.color) swatch.style.setProperty('--asset-color', entry.color);
-            row.cells[0].prepend(swatch);
+            name.append(swatch, entry.name);
+            row.append(name);
+            values.forEach((value, index) => {
+                const cell = row.insertCell();
+                cell.setAttribute('role', 'cell');
+                const label = document.createElement('span');
+                label.className = 'investment-metric-label';
+                label.setAttribute('aria-hidden', 'true');
+                label.textContent = metricLabels[index];
+                cell.append(label, value);
+                if (index >= 2 && profit < 0) cell.className = 'investment-loss';
+            });
             return row;
         }));
     }

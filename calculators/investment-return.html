@@ -128,17 +128,17 @@
                     <div class="investment-chart" id="investment-chart" aria-hidden="true"></div>
                     <p class="investment-empty" hidden>Choose an asset class to see the comparison.</p>
                     <div class="investment-table" tabindex="0" role="region" aria-label="Investment return comparison table">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th scope="col">Asset</th>
-                                    <th scope="col">Return p.a.</th>
-                                    <th scope="col">Final value</th>
-                                    <th scope="col">Profit</th>
-                                    <th scope="col">Total return</th>
+                        <table role="table">
+                            <thead role="rowgroup">
+                                <tr role="row">
+                                    <th scope="col" role="columnheader">Asset</th>
+                                    <th scope="col" role="columnheader">Return p.a.</th>
+                                    <th scope="col" role="columnheader">Final value</th>
+                                    <th scope="col" role="columnheader">Profit</th>
+                                    <th scope="col" role="columnheader">Total return</th>
                                 </tr>
                             </thead>
-                            <tbody></tbody>
+                            <tbody role="rowgroup"></tbody>
                         </table>
                     </div>
                     <p class="investment-note" id="property-note" hidden>* Property returns vary by city, area, and property type. Adjust the rate to reflect the property you are considering.</p>
