@@ -724,6 +724,7 @@
             phone: "+92",
             age: "",
             goal: "",
+            retirementAge: "",
             years: 10,
             target: "",
             totalInvestments: "",
@@ -834,19 +835,32 @@
             {
                 t: "What is this money for?",
                 h: "Pick the goal that matters most to you right now.",
-                render: () => buildGrid("goal", [
-                    ["House", "Buy or build your own home"],
-                    ["Kids’ education", "School now, university later"],
-                    ["Hajj, Umrah or wedding", "A major planned life milestone"],
-                    ["Retirement", "Financial freedom when you stop working"],
-                    ["Safety cushion", "Emergency buffer & peace of mind"],
-                    ["Grow my wealth", "Beat inflation & compound capital"]
-                ]),
-                validate: () => S.goal ? "" : "Please pick one goal to continue."
+                render: () => `
+                    ${buildGrid("goal", [
+                        ["House", "Buy or build your own home"],
+                        ["Kids’ education", "School now, university later"],
+                        ["Hajj, Umrah or wedding", "A major planned life milestone"],
+                        ["Retirement", "Financial freedom when you stop working"],
+                        ["Safety cushion", "Emergency buffer & peace of mind"],
+                        ["Grow my wealth", "Beat inflation & compound capital"]
+                    ])}
+                    ${S.goal === "Retirement" ? `
+                        <label class="field-label" for="retirementAgeInput">What age do you expect to retire? (optional)</label>
+                        <input type="number" class="text-input" id="retirementAgeInput" inputmode="numeric" min="18" max="100" step="1" data-k="retirementAge" placeholder="e.g. 60" value="${esc(S.retirementAge || "")}">
+                        <p class="session-plan-note">This is your target retirement age. You’ll enter years until you need the money in the next question.</p>
+                    ` : ""}
+                `,
+                validate: () => {
+                    if (!S.goal) return "Please pick one goal to continue.";
+                    if (S.goal === "Retirement" && S.retirementAge && (Number(S.retirementAge) < 18 || Number(S.retirementAge) > 100)) {
+                        return "Please enter a retirement age between 18 and 100, or leave it blank.";
+                    }
+                    return "";
+                }
             },
             {
                 t: "When will you need this money?",
-                h: "Slide to how many years this capital can remain invested.",
+                h: "How many years from now do you expect to need this money? Enter a duration, not your age.",
                 render: () => `
                     ${buildRange("years", 0, 50)}
                     <label class="field-label">Rough target amount in PKR (optional)</label>
@@ -1003,6 +1017,7 @@
                 ["Age Range", S.age],
                 ["Primary Goal", S.goal],
                 ["Investment Horizon", LABELS.years(S.years)],
+                ...(S.goal === "Retirement" ? [["Target Retirement Age", S.retirementAge ? `${S.retirementAge} years old` : "Not specified"]] : []),
                 ["Target Amount", S.target ? "PKR " + fmt(S.target) : "Not specified"],
                 ["Income Type", S.inc],
                 ["Dependents", S.dep],
@@ -1240,6 +1255,9 @@
                 if (d.g) {
                     const group = d.g;
                     const val = d.v;
+                    if (group === "goal" && S.goal === "Retirement" && val !== "Retirement") {
+                        S.retirementAge = "";
+                    }
                     if (d.m) {
                         // Multi-select
                         const currentArr = S[group] || [];
@@ -1335,6 +1353,7 @@
                     "Age Range": S.age,
                     "Primary Goal": S.goal,
                     "Investment Horizon": LABELS.years(S.years),
+                    "Target Retirement Age": S.goal === "Retirement" ? (S.retirementAge || "Not specified") : "Not applicable",
                     "Target Amount": S.target ? fmt(S.target) + " PKR" : "Not specified",
                     "Income Source": S.inc,
                     "Dependents": S.dep,
@@ -1342,7 +1361,7 @@
                     "Emergency Buffer": LABELS.mo(S.mo),
                     "Insurance": S.ins.join(", "),
                     "Debts": S.debts.join(", ") + (S.rate && !S.debts.includes("None") ? ` (Highest rate: ${S.rate}%)` : ""),
-                    "Existing Assets": snap().filter(([k]) => !["Full Name","WhatsApp Number","Age Range","Primary Goal","Investment Horizon","Target Amount","Income Type","Dependents","Monthly Investable","Emergency Cover","Insurance","Debts & Liabilities","Total Existing Investments (PKR)","Reaction to 20% Dip","Shariah Compliant","Tax Filer","Investing Experience","Session Wish","Session Length & Fee","Suggested Date & Time (PKT)"].includes(k)).map(([k, v]) => `${k} -> ${v}`).join("\n") || "Nothing yet",
+                    "Existing Assets": snap().filter(([k]) => !["Full Name","WhatsApp Number","Age Range","Primary Goal","Investment Horizon","Target Retirement Age","Target Amount","Income Type","Dependents","Monthly Investable","Emergency Cover","Insurance","Debts & Liabilities","Total Existing Investments (PKR)","Reaction to 20% Dip","Shariah Compliant","Tax Filer","Investing Experience","Session Wish","Session Length & Fee","Suggested Date & Time (PKT)"].includes(k)).map(([k, v]) => `${k} -> ${v}`).join("\n") || "Nothing yet",
                     "Reaction to Drop": S.react,
                     "Shariah Compliant": S.sh,
                     "Tax Filer": S.fl,
