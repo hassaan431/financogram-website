@@ -46,13 +46,14 @@ function doPost(e) {
       safeCell_(data["Tax Filer"]),
       safeCell_(data.Experience),
       safeCell_(data["Session Wish"]),
+      safeCell_(data["Session Length & Fee"]),
+      safeCell_(data["Suggested Date & Time (PKT)"]),
       "New",
       "",
       ""
     ];
 
     const totalInvestmentsColumn = 15;
-    const idColumn = 24;
     const lock = LockService.getScriptLock();
     lock.waitLock(10000);
     try {
@@ -65,7 +66,13 @@ function doPost(e) {
         sheet.getRange(1, totalInvestmentsColumn).setValue("Total Existing Investments (PKR)");
       }
 
-      if (sheet.getRange(1, idColumn).getValue() !== "Submission ID") {
+      ensureHeaderAfter_(sheet, "Session Wish", "Session Length & Fee");
+      ensureHeaderAfter_(sheet, "Session Length & Fee", "Suggested Date & Time (PKT)");
+
+      let headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0].map(String);
+      let idColumn = headers.indexOf("Submission ID") + 1;
+      if (idColumn === 0) {
+        idColumn = sheet.getLastColumn() + 1;
         sheet.getRange(1, idColumn).setValue("Submission ID");
         sheet.hideColumns(idColumn);
       }
@@ -88,6 +95,17 @@ function doPost(e) {
   } catch (err) {
     return json_({ ok: false, error: "Could not save the consultation." });
   }
+}
+
+function ensureHeaderAfter_(sheet, anchorHeader, newHeader) {
+  const headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0].map(String);
+  if (headers.includes(newHeader)) return;
+
+  const anchorColumn = headers.indexOf(anchorHeader) + 1;
+  if (anchorColumn === 0) throw new Error("Missing column: " + anchorHeader);
+
+  sheet.insertColumnAfter(anchorColumn);
+  sheet.getRange(1, anchorColumn + 1).setValue(newHeader);
 }
 
 function safeCell_(value) {

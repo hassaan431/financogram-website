@@ -77,48 +77,13 @@
             background: #ffffff;
         }
 
-        .session-pricing {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 18px 20px;
-            margin-bottom: 20px;
-        }
-
-        .session-pricing-title {
-            margin: 0 0 12px;
-            color: var(--text-main);
-            font-size: 15px;
-            font-weight: 700;
-        }
-
-        .session-pricing-options {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
-
-        .session-pricing-option {
-            display: flex;
-            justify-content: space-between;
-            gap: 8px;
-            padding: 12px;
-            background: var(--bg-main);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            color: var(--text-main);
-            font-size: 13px;
-        }
-
-        .session-pricing-note {
-            margin: 12px 0 0;
+        .session-plan-option { min-height: 60px; }
+        .session-plan-option b span { white-space: nowrap; }
+        .session-plan-note {
+            margin: 10px 0 0;
             color: var(--text-muted);
             font-size: 13px;
             line-height: 1.5;
-        }
-
-        @media (max-width: 480px) {
-            .session-pricing-options { grid-template-columns: 1fr; }
         }
 
         /* Question Card */
@@ -707,15 +672,6 @@
                 </div>
             </div>
 
-            <section class="session-pricing" aria-label="1-1 session pricing and scheduling">
-                <p class="session-pricing-title">1-1 session pricing</p>
-                <div class="session-pricing-options">
-                    <div class="session-pricing-option"><span>30 minutes</span><strong>Rs. 2,000</strong></div>
-                    <div class="session-pricing-option"><span>60 minutes</span><strong>Rs. 4,000</strong></div>
-                </div>
-                <p class="session-pricing-note">We’ll agree on a suitable session time and confirm it with you on WhatsApp.</p>
-            </section>
-
             <!-- Dynamic Interactive Form Screen -->
             <div id="formMount"></div>
 
@@ -785,6 +741,8 @@
             fl: "",
             exp: 1, // 0 = Total beginner, 1 = Just starting out
             wish: "",
+            sessionDuration: "",
+            suggestedDateTime: "",
             ok: false
         };
 
@@ -986,8 +944,41 @@
                     <textarea class="textarea-input" data-k="wish" placeholder="For example: I have 20 Lakhs sitting in a savings account and want a step-by-step mutual fund / PSX investment plan.">${esc(S.wish || "")}</textarea>
                 `,
                 validate: () => ""
+            },
+            {
+                t: "Choose your session length",
+                h: "Select the duration and price that suit you. Your suggested time is optional; we’ll confirm the final appointment with you on WhatsApp.",
+                render: () => `
+                    <div class="opt-grid" role="group" aria-label="Session length and price">
+                        ${[["30", "30 minutes", "Rs. 2,000"], ["60", "60 minutes", "Rs. 4,000"]].map(([value, duration, price]) => `
+                            <button type="button" class="opt-chip session-plan-option${S.sessionDuration === value ? " active" : ""}" data-g="sessionDuration" data-v="${value}">
+                                <b><span>${duration}</span><span>${price}</span></b>
+                            </button>
+                        `).join("")}
+                    </div>
+                    <p class="session-plan-note">Choosing a duration is a request; your appointment is not confirmed until we agree on WhatsApp.</p>
+                    <label class="field-label" for="suggestedDateTimeInput">Suggested date and time (optional, Pakistan time)</label>
+                    <input type="datetime-local" class="text-input" id="suggestedDateTimeInput" data-k="suggestedDateTime" value="${esc(S.suggestedDateTime || "")}" aria-describedby="suggestedDateTimeHint">
+                    <p class="session-plan-note" id="suggestedDateTimeHint">We’ll confirm the final time with you on WhatsApp.</p>
+                `,
+                validate: () => S.sessionDuration ? "" : "Please choose a session length."
             }
         ];
+
+        function sessionDurationLabel() {
+            return S.sessionDuration === "30" ? "30 minutes — Rs. 2,000" : S.sessionDuration === "60" ? "60 minutes — Rs. 4,000" : "Not selected";
+        }
+
+        function formatSuggestedDateTime(value) {
+            if (!value) return "No preference";
+            const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(value);
+            if (!match) return value;
+            const [, year, month, day, hour, minute] = match;
+            const date = new Intl.DateTimeFormat("en-PK", { dateStyle: "medium", timeZone: "UTC" })
+                .format(new Date(`${year}-${month}-${day}T00:00:00Z`));
+            const hourNumber = Number(hour);
+            return `${date}, ${hourNumber % 12 || 12}:${minute} ${hourNumber >= 12 ? "PM" : "AM"} PKT`;
+        }
 
         // Format asset details
         const getAssetDetails = k => {
@@ -1025,7 +1016,9 @@
                 ["Shariah Compliant", S.sh],
                 ["Tax Filer", S.fl],
                 ["Investing Experience", EXP_LEVELS[S.exp]],
-                ["Session Wish", (S.wish || "").trim() || "None"]
+                ["Session Wish", (S.wish || "").trim() || "None"],
+                ["Session Length & Fee", sessionDurationLabel()],
+                ["Suggested Date & Time (PKT)", formatSuggestedDateTime(S.suggestedDateTime)]
             ];
         }
 
@@ -1060,7 +1053,7 @@
                         <div class="success-icon">✓</div>
                         <h1 style="margin-bottom: 10px;">Snapshot Submitted!</h1>
                         <p class="step-hint" style="max-width: 480px; margin: 0 auto 28px; font-size: 15px; line-height: 1.6;">
-                            Thank you, <strong>${esc(S.name.trim())}</strong>! Your Money Snapshot has been securely received. We’ll contact you on WhatsApp at <strong>${esc(S.phone.trim())}</strong> to agree on a suitable 1-1 session time. Pricing is Rs. 2,000 for 30 minutes or Rs. 4,000 for 60 minutes.
+                            Thank you, <strong>${esc(S.name.trim())}</strong>! Your Money Snapshot and request for <strong>${esc(sessionDurationLabel())}</strong> have been received. We’ll contact you on WhatsApp at <strong>${esc(S.phone.trim())}</strong> to confirm the final session time.
                         </p>
 
                         <div class="snapshot-actions" style="max-width: 380px; margin: 0 auto;">
@@ -1098,7 +1091,7 @@
                 cardHtml = `
                     <div class="step-card">
                         <h1>Your Money Snapshot</h1>
-                        <p class="step-hint">Review your responses below before submitting. We’ll use these details to prepare your 1-1 session. Pricing is Rs. 2,000 for 30 minutes or Rs. 4,000 for 60 minutes; we’ll agree on a suitable time over WhatsApp.</p>
+                        <p class="step-hint">Review your responses below before submitting. We’ll use these details to prepare your 1-1 session and confirm the final appointment time with you on WhatsApp.</p>
                         
                         <div id="submitStatus" class="submission-status"></div>
                         <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;">
@@ -1349,13 +1342,15 @@
                     "Emergency Buffer": LABELS.mo(S.mo),
                     "Insurance": S.ins.join(", "),
                     "Debts": S.debts.join(", ") + (S.rate && !S.debts.includes("None") ? ` (Highest rate: ${S.rate}%)` : ""),
-                    "Existing Assets": snap().filter(([k]) => !["Full Name","WhatsApp Number","Age Range","Primary Goal","Investment Horizon","Target Amount","Income Type","Dependents","Monthly Investable","Emergency Cover","Insurance","Debts & Liabilities","Total Existing Investments (PKR)","Reaction to 20% Dip","Shariah Compliant","Tax Filer","Investing Experience","Session Wish"].includes(k)).map(([k, v]) => `${k} -> ${v}`).join("\n") || "Nothing yet",
+                    "Existing Assets": snap().filter(([k]) => !["Full Name","WhatsApp Number","Age Range","Primary Goal","Investment Horizon","Target Amount","Income Type","Dependents","Monthly Investable","Emergency Cover","Insurance","Debts & Liabilities","Total Existing Investments (PKR)","Reaction to 20% Dip","Shariah Compliant","Tax Filer","Investing Experience","Session Wish","Session Length & Fee","Suggested Date & Time (PKT)"].includes(k)).map(([k, v]) => `${k} -> ${v}`).join("\n") || "Nothing yet",
                     "Reaction to Drop": S.react,
                     "Shariah Compliant": S.sh,
                     "Tax Filer": S.fl,
                     "Experience": EXP_LEVELS[S.exp],
                     "Session Wish": (S.wish || "").trim() || "None",
-                    "Total Existing Investments (PKR)": S.totalInvestments !== "" ? fmt(S.totalInvestments) : "Not specified"
+                    "Total Existing Investments (PKR)": S.totalInvestments !== "" ? fmt(S.totalInvestments) : "Not specified",
+                    "Session Length & Fee": sessionDurationLabel(),
+                    "Suggested Date & Time (PKT)": formatSuggestedDateTime(S.suggestedDateTime)
                 };
 
                 const fingerprint = JSON.stringify(payload);
