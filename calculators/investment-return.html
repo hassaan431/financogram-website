@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investment Return Calculator | Financogram</title>
+    <meta name="description" content="Compare projected investment returns in Pakistani rupees with a lump sum, monthly SIP, portfolio mix, and inflation benchmark.">
+    <link rel="canonical" href="https://financogram.com/calculators/investment-return.html">
+    <link rel="icon" type="image/png" href="../assets/favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Financogram Global Styles -->
+    <link rel="stylesheet" href="../css/style.css">
+
+    <link rel="stylesheet" href="../css/investment-return.css">
+
+    <!-- AOS & Alpine.js -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <!-- Vercel Web Analytics & Speed Insights -->
+    <script>
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+        window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script defer src="/_vercel/speed-insights/script.js"></script>
+    <!-- PostHog & Unified Analytics -->
+    <script src="../js/analytics.js"></script>
+</head>
+<body>
+
+        <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="logo-brand">
+                <span class="brand-name"><img src="../assets/financogram-logo.png" alt="Financogram"></span>
+            </a>
+            <button class="menu-toggle" id="mobile-menu" aria-label="Toggle Navigation">☰</button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="index.html">Calculators</a></li>
+                <li><a href="../learn/index.html">Articles</a></li>
+                <li><a href="../about.html">About Me</a></li>
+                <li><a href="../consultancy.html" class="nav-session-pill">1-1 Session</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Wrapper (Must use container class and card class) -->
+    <main class="container investment-page">
+        <a href="index.html" class="investment-back">&larr; Back to all calculators</a>
+
+        <div class="card calc-container">
+            <header class="investment-header">
+                <h1>Investment Return Calculator</h1>
+                <p>See how the same investment could grow across asset classes. Adjust the returns and allocation to compare your own assumptions.</p>
+            </header>
+
+            <div class="investment-layout">
+                <section class="investment-inputs" aria-label="Investment inputs">
+                    <div class="investment-field">
+                        <label for="amt">One-time investment</label>
+                        <div class="investment-input">
+                            <span class="prefix" aria-hidden="true">Rs</span>
+                            <input type="number" id="amt" class="has-prefix" value="1000000" min="0" step="10000" inputmode="numeric">
+                        </div>
+                    </div>
+                    <div class="investment-contributions investment-field">
+                        <div>
+                            <label for="sip">Monthly SIP</label>
+                            <div class="investment-input">
+                                <span class="prefix" aria-hidden="true">Rs</span>
+                                <input type="number" id="sip" class="has-prefix" value="50000" min="0" step="5000" inputmode="numeric">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="step-up">Yearly step-up</label>
+                            <div class="investment-input">
+                                <input type="number" id="step-up" class="has-suffix" value="10" min="0" max="100" step="any" inputmode="decimal">
+                                <span class="suffix" aria-hidden="true">%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="investment-field">
+                        <div class="investment-period">
+                            <label for="years">Time period</label>
+                            <output id="years-value" for="years">15 years</output>
+                        </div>
+                        <input type="range" id="years" min="1" max="30" value="15">
+                        <div class="investment-ticks" id="ticks" aria-label="Time period shortcuts"></div>
+                    </div>
+
+                    <div class="investment-assets">
+                        <h2>Asset classes</h2>
+                        <p>Choose assets to compare. The annual return compounds over time. The split allocates your money across the mix.</p>
+                        <div class="investment-asset-head" aria-hidden="true">
+                            <span>Asset</span><span>Return p.a.</span><span>Split</span>
+                        </div>
+                        <div id="investment-assets"></div>
+                        <label class="investment-choice investment-toggle">
+                            <input type="checkbox" id="show-mix" checked>
+                            <span class="investment-checkmark" aria-hidden="true"></span>
+                            Include portfolio mix
+                        </label>
+                        <div id="total-split" class="investment-allocation" role="status"></div>
+                    </div>
+                </section>
+
+                <section id="results" class="investment-results" aria-labelledby="investment-result-title" hidden>
+                    <div class="headline">
+                        <h2 id="investment-result-title">Value after 15 years</h2>
+                        <p id="investment-summary"></p>
+                    </div>
+                    <div class="grid investment-stats">
+                        <div class="stat">
+                            <span>Total invested</span>
+                            <strong id="investment-total"></strong>
+                        </div>
+                        <div class="stat" id="mix-stat" hidden>
+                            <span>Portfolio mix value</span>
+                            <strong id="mix-value"></strong>
+                        </div>
+                    </div>
+                    <p class="investment-legend" id="inflation-legend" hidden></p>
+                    <div class="investment-chart" id="investment-chart" aria-hidden="true"></div>
+                    <p class="investment-empty" hidden>Choose an asset class to see the comparison.</p>
+                    <div class="investment-table" tabindex="0" role="region" aria-label="Investment return comparison table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Asset</th>
+                                    <th scope="col">Return p.a.</th>
+                                    <th scope="col">Final value</th>
+                                    <th scope="col">Profit</th>
+                                    <th scope="col">Total return</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                    <p class="investment-note" id="property-note" hidden>* Property returns vary by city, area, and property type. Adjust the rate to reflect the property you are considering.</p>
+                    <p class="investment-note">The mix compounds each allocation at its own rate without rebalancing. SIP contributions go in at the start of each month and step up once a year. Profit and total return use your total contributions as the baseline. Asset values are nominal and exclude taxes and fees. The inflation benchmark shows how much your investment would need to grow to preserve buying power. The preset rates are illustrative assumptions.</p>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>"Financo provides educational information and calculators for informational purposes only. This content is not personalized financial, investment, tax, or legal advice."</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/investment-return.js" data-swup-reload-script></script>
+
+    <!-- Swup & AOS Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://unpkg.com/swup@4"></script>
+    <script src="https://unpkg.com/@swup/scripts-plugin@3"></script>
+</body>
+</html>
