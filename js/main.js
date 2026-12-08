@@ -49,22 +49,3 @@ document.addEventListener("DOMContentLoaded", () => {
         document.head.appendChild(script);
     }
 })();
-
-// Initialize Swup for SPA page transitions
-document.addEventListener("DOMContentLoaded", () => {
-    if (typeof Swup !== 'undefined') {
-        const swup = new Swup({
-            plugins: [new SwupScriptsPlugin({ optin: true })]
-        });
-        
-        swup.hooks.on('page:view', () => {
-            AOS.refresh();
-            if (window.posthog && typeof window.posthog.capture === 'function') {
-                window.posthog.capture('$pageview');
-            }
-            if (typeof window.va === 'function') {
-                window.va('event', { name: 'page_view', data: { path: window.location.pathname } });
-            }
-        });
-    }
-});
