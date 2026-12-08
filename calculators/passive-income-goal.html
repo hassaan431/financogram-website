@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monthly Passive Income Goal Calculator | Financogram</title>
+    <meta name="description" content="Estimate the corpus and monthly SIP needed for a passive income goal in Pakistani rupees. Compare fixed and step-up contributions and account for inflation.">
+    <link rel="canonical" href="https://financogram.com/calculators/passive-income-goal.html">
+    <link rel="icon" type="image/png" href="../assets/favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Financogram Global Styles -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/passive-income-goal.css">
+
+    <!-- AOS & Alpine.js -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <!-- Vercel Web Analytics & Speed Insights -->
+    <script>
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+        window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script defer src="/_vercel/speed-insights/script.js"></script>
+    <!-- PostHog & Unified Analytics -->
+    <script src="../js/analytics.js"></script>
+</head>
+<body>
+
+        <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="logo-brand">
+                <span class="brand-name"><img src="../assets/financogram-logo.png" alt="Financogram"></span>
+            </a>
+            <button class="menu-toggle" id="mobile-menu" aria-label="Toggle Navigation">☰</button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="index.html">Calculators</a></li>
+                <li><a href="../learn/index.html">Articles</a></li>
+                <li><a href="../about.html">About Me</a></li>
+                <li><a href="../consultancy.html" class="nav-session-pill">1-1 Session</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container passive-income">
+        <a href="index.html" class="back-link">&larr; Back to all calculators</a>
+
+        <div class="card calc-container">
+            <header>
+                <h1>Monthly Passive Income Goal Calculator</h1>
+                <p class="sub">Set a monthly income goal and see how much you’d need to invest to reach it.</p>
+            </header>
+
+            <div class="calc-layout">
+                <section class="card-form" aria-label="Income and investing assumptions">
+                    <div class="field">
+                        <label for="inc">Monthly income goal</label>
+                        <div class="input-row">
+                            <span class="prefix" aria-hidden="true">Rs</span>
+                            <input id="inc" class="has-prefix" type="number" min="0" step="10000" value="1000000" inputmode="numeric">
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="mode">Measure the income goal in</label>
+                        <select id="mode">
+                            <option value="future">Future rupees</option>
+                            <option value="today">Today’s rupees</option>
+                        </select>
+                    </div>
+                    <div class="grid fields">
+                        <div class="field">
+                            <label for="yld">Yearly return on corpus</label>
+                            <div class="input-row">
+                                <input id="yld" class="has-suffix" type="number" min="0" step="any" value="10" inputmode="decimal">
+                                <span class="suffix" aria-hidden="true">%</span>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="ret">Yearly return while investing</label>
+                            <div class="input-row">
+                                <input id="ret" class="has-suffix" type="number" min="0" step="any" value="10" inputmode="decimal">
+                                <span class="suffix" aria-hidden="true">%</span>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="step">Yearly SIP step-up</label>
+                            <div class="input-row">
+                                <input id="step" class="has-suffix" type="number" min="0" step="any" value="10" inputmode="decimal">
+                                <span class="suffix" aria-hidden="true">%</span>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="inf">Yearly inflation</label>
+                            <div class="input-row">
+                                <input id="inf" class="has-suffix" type="number" min="0" step="any" value="8" inputmode="decimal">
+                                <span class="suffix" aria-hidden="true">%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="range-label">
+                            <label for="yrs">Time to invest</label>
+                            <output id="yrs-out" for="yrs">15 years</output>
+                        </div>
+                        <input id="yrs" type="range" min="1" max="30" value="15">
+                    </div>
+                </section>
+
+                <section id="results" aria-label="Passive income projections" hidden>
+                    <div class="headline" aria-live="polite">
+                        <h2 id="corpus-label">Corpus needed in year 15</h2>
+                        <div class="amount" id="corpus"></div>
+                        <p id="corpus-detail"></p>
+                    </div>
+
+                    <div class="grid plan-stats">
+                        <div class="stat">
+                            <span class="label">Fixed monthly SIP</span>
+                            <strong class="value" id="flat"></strong>
+                            <span class="label" id="flat-total"></span>
+                        </div>
+                        <div class="stat">
+                            <span class="label">Starting monthly SIP with step-up</span>
+                            <strong class="value" id="stepSip"></strong>
+                            <span class="label" id="step-total"></span>
+                        </div>
+                    </div>
+                    <div class="grid plan-stats">
+                        <div class="stat">
+                            <span class="label">Monthly income in today’s rupees</span>
+                            <strong class="value" id="realInc"></strong>
+                        </div>
+                        <div class="stat">
+                            <span class="label">Corpus in today’s rupees</span>
+                            <strong class="value" id="realCorpus"></strong>
+                        </div>
+                        <div class="stat">
+                            <span class="label">Monthly SIP in the final year of the step-up plan</span>
+                            <strong class="value" id="lastSip"></strong>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <section id="yearly-plan" aria-labelledby="yearly-plan-title" hidden>
+                <h2 id="yearly-plan-title">Step-up plan by year</h2>
+                <table aria-labelledby="yearly-plan-title">
+                    <thead>
+                        <tr>
+                            <th scope="col">Year</th>
+                            <th scope="col">Monthly SIP</th>
+                            <th scope="col">Total invested</th>
+                            <th scope="col">Year-end value</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rows"></tbody>
+                </table>
+            </section>
+
+            <p class="note">The model assumes the corpus generates the target income from returns, with the original amount left invested. SIP contributions are made at the end of each month. The monthly growth rate is the annual investing rate divided by 12. Figures are before tax and assume constant returns.</p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>"Financo provides educational information and calculators for informational purposes only. This content is not personalized financial, investment, tax, or legal advice."</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/passive-income-goal.js" data-swup-reload-script></script>
+
+    <!-- Swup & AOS Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://unpkg.com/swup@4"></script>
+    <script src="https://unpkg.com/@swup/scripts-plugin@3"></script>
+</body>
+</html>

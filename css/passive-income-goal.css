@@ -1,0 +1,214 @@
+.passive-income {
+    margin-block: 40px 60px;
+}
+
+.passive-income .back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+.passive-income .calc-container {
+    max-width: 1080px;
+    margin-inline: auto;
+    padding: clamp(14px, 3vw, 36px);
+}
+
+.passive-income .calc-container:hover {
+    transform: none;
+}
+
+.passive-income h1,
+.passive-income .amount {
+    font-family: 'Fraunces', Georgia, serif;
+}
+
+.passive-income h1 {
+    font-size: clamp(1.65rem, 4vw, 2.4rem);
+    margin-bottom: 8px;
+}
+
+.passive-income header {
+    margin-bottom: 24px;
+}
+
+.passive-income header p,
+.passive-income .headline p,
+.passive-income .note {
+    margin-bottom: 0;
+}
+
+.passive-income .calc-layout {
+    display: grid;
+    gap: 18px;
+    align-items: start;
+}
+
+.passive-income .card-form,
+.passive-income #results {
+    min-width: 0;
+}
+
+.passive-income .card-form {
+    padding: clamp(12px, 2vw, 20px);
+    border-radius: var(--border-radius);
+    border: 1px solid var(--border-color);
+    background: var(--bg-card-alt);
+}
+
+.passive-income .field + .field,
+.passive-income .fields + .field,
+.passive-income .fields {
+    margin-top: 14px;
+}
+
+.passive-income .field label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.passive-income .input-row {
+    position: relative;
+}
+
+.passive-income .prefix,
+.passive-income .suffix {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    pointer-events: none;
+}
+
+.passive-income .prefix { left: 12px; }
+.passive-income .suffix { right: 12px; }
+
+.passive-income :is(input[type="number"], select) {
+    width: 100%;
+    min-width: 0;
+    padding: 9px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    background: var(--bg-main);
+    color: var(--text-main);
+    color-scheme: dark;
+    font: inherit;
+}
+
+.passive-income input.has-prefix { padding-left: 34px; }
+.passive-income input.has-suffix { padding-right: 28px; }
+
+.passive-income :is(input, select):focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
+.passive-income .range-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.85rem;
+}
+
+.passive-income .range-label output { font-weight: 700; }
+
+.passive-income .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.passive-income .fields .field {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+}
+
+.passive-income .fields .input-row { margin-top: auto; }
+
+.passive-income .headline {
+    padding: clamp(12px, 2vw, 22px);
+    border-radius: var(--border-radius);
+    background: var(--primary-color);
+}
+
+.passive-income h2 {
+    font-size: 1rem;
+    margin-bottom: 7px;
+}
+
+.passive-income .amount {
+    margin-block: 4px;
+    font-size: clamp(1.7rem, 5vw, 2.6rem);
+    font-weight: 600;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.passive-income .plan-stats { margin-top: 10px; }
+
+.passive-income .stat {
+    padding: 11px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    background: var(--bg-main);
+}
+
+.passive-income .stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+.passive-income .stat span,
+.passive-income .stat strong { display: block; }
+
+.passive-income .label,
+.passive-income .note {
+    color: var(--text-muted);
+    font-size: 0.78rem;
+}
+
+.passive-income .value {
+    font-size: 1.05rem;
+    margin-block: 3px;
+    overflow-wrap: anywhere;
+}
+
+.passive-income #yearly-plan {
+    margin-top: 24px;
+}
+
+.passive-income table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: 0.83rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.passive-income :is(th, td) {
+    padding: 8px;
+    text-align: right;
+    overflow-wrap: anywhere;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.passive-income th:first-child {
+    width: 3rem;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.passive-income thead th { color: var(--text-muted); }
+.passive-income tbody tr:last-child { background: var(--primary-color); }
+.passive-income .note { margin-top: 18px; }
+
+@media (min-width: 800px) {
+    .passive-income .calc-layout {
+        grid-template-columns: minmax(300px, 2fr) minmax(0, 3fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .container.passive-income { padding-inline: 10px; }
+    .passive-income :is(th, td) { padding: 6px 4px; }
+    .passive-income th:first-child { width: 2.5rem; }
+}
