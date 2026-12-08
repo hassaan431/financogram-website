@@ -20,64 +20,77 @@
     <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
     <style>
-        .consult-wrapper {
-            max-width: 640px;
-            margin: 0 auto;
+        .consult-page {
+            width: calc(100% - 40px);
+            max-width: 1152px;
+            margin: 32px auto 48px;
         }
 
-        /* Progress Card */
+        .consult-intro {
+            margin-bottom: 24px;
+        }
+
+        .consult-intro h1 {
+            max-width: 12ch;
+            margin: 0;
+            font-size: clamp(36px, 5vw, 68px);
+            font-weight: 600;
+            line-height: 1.04;
+            letter-spacing: -0.055em;
+        }
+
+        .consult-intro p {
+            max-width: 40ch;
+            margin: 12px 0 0;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .consult-session-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 16px;
+            margin-top: 12px;
+            list-style: none;
+            font-size: 14px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .consult-session-options li {
+            display: flex;
+            gap: 6px;
+        }
+
+        .consult-session-options strong {
+            font-weight: 600;
+        }
+
         .progress-box {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 18px;
-            padding: 18px 20px;
-            margin-bottom: 20px;
+            margin-bottom: 16px;
         }
 
         .progress-meta {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 13px;
-            font-weight: 600;
+            margin-bottom: 8px;
             color: var(--text-muted);
-            margin-bottom: 10px;
-        }
-
-        .progress-meta .badge {
-            background: rgba(255, 255, 255, 0.12);
-            color: #ffffff;
-            padding: 4px 10px;
-            border-radius: 100px;
-            font-size: 12px;
-        }
-
-        [data-theme="dark"] .progress-meta .badge {
-            background: rgba(255, 255, 255, 0.12);
-            color: #ffffff;
+            font-size: 13px;
+            font-weight: 500;
         }
 
         .progress-track {
-            height: 7px;
-            background: var(--bg-main);
-            border-radius: 10px;
+            height: 4px;
             overflow: hidden;
-            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            background: #254134;
         }
 
         .progress-fill {
             height: 100%;
             width: 0%;
-            background: #ffffff;
-            border-radius: 10px;
-            transition: width 0.35s cubic-bezier(0.2, 0, 0, 1);
+            border-radius: 4px;
+            background: #b1cfb8;
         }
 
-        [data-theme="dark"] .progress-fill {
-            background: #ffffff;
-        }
-
-        .session-plan-option { min-height: 60px; }
+        .opt-chip.session-plan-option { min-height: 60px; }
         .session-plan-option b span { white-space: nowrap; }
         .session-plan-note {
             margin: 10px 0 0;
@@ -86,68 +99,82 @@
             line-height: 1.5;
         }
 
-        /* Question Card */
+        /* Question card */
         .step-card {
-            background: var(--bg-card);
+            padding: 20px 16px;
             border: 1px solid var(--border-color);
-            border-radius: 20px;
-            padding: 28px 24px;
-            animation: fadeIn 0.25s ease-out;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            border-radius: 12px;
+            background: var(--bg-card);
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .step-card h1 {
-            font-size: 26px;
-            font-weight: 700;
-            color: var(--text-main);
-            line-height: 1.25;
-            margin: 0 0 8px 0;
-            letter-spacing: -0.4px;
+        .step-card h2 {
+            margin: 0 0 8px;
+            font-size: clamp(22px, 3vw, 30px);
+            font-weight: 600;
+            line-height: 1.13;
+            letter-spacing: -0.035em;
+            scroll-margin-top: 88px;
         }
 
         .step-hint {
+            margin: 0 0 16px;
             color: var(--text-muted);
-            font-size: 14.5px;
+            font-size: 14px;
             line-height: 1.5;
-            margin: 0 0 22px 0;
         }
 
-        /* Selection Chips */
         .opt-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            margin-top: 10px;
+            gap: 8px;
+            margin-top: 8px;
         }
 
-        .opt-grid.g3 { grid-template-columns: repeat(3, 1fr); }
-        .opt-grid.g4 { grid-template-columns: repeat(4, 1fr); }
+        .opt-grid.g4 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
 
-        @media (max-width: 520px) {
-            .opt-grid:not(.g4) { grid-template-columns: 1fr; }
-            .opt-grid.g4 { grid-template-columns: 1fr 1fr; }
-            .step-card { padding: 22px 18px; }
-            .step-card h1 { font-size: 22px; }
+        @media (min-width: 360px) {
+            .opt-grid.g4 {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+        }
+
+        @media (min-width: 521px) {
+            .opt-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .opt-grid.g3 {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .opt-grid.session-plan-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (min-width: 1120px) {
+            .opt-grid.session-plan-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
         }
 
         .opt-chip {
-            text-align: left;
-            border: 1.5px solid var(--border-color);
-            background: var(--bg-main);
-            border-radius: 14px;
-            padding: 14px 16px;
-            color: var(--text-main);
-            cursor: pointer;
-            transition: all 0.15s ease;
-            position: relative;
-            user-select: none;
             display: flex;
             flex-direction: column;
+            justify-content: center;
+            min-height: 44px;
+            padding: 10px 8px;
+            text-align: left;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-main);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: background-color 0.2s ease-out, border-color 0.2s ease-out;
+        }
+
+        .opt-grid.g4 .opt-chip b {
             justify-content: center;
         }
 
@@ -198,24 +225,29 @@
         /* Form Inputs */
         .field-label {
             display: block;
-            font-size: 13.5px;
-            font-weight: 600;
+            margin: 12px 0 4px;
             color: var(--text-main);
-            margin: 18px 0 6px 0;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .field-hint {
+            display: block;
+            margin: 4px 0 0;
+            color: var(--text-muted);
+            font-size: 12px;
         }
 
         .text-input, .select-input, .textarea-input {
             width: 100%;
-            padding: 13px 15px;
-            border-radius: 12px;
-            border: 1.5px solid var(--border-color);
+            min-height: 48px;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
             background: var(--bg-main);
             color: var(--text-main);
             font-size: 16px;
             font-family: inherit;
-            outline: none;
-            transition: all 0.2s;
-            box-sizing: border-box;
         }
 
         .textarea-input {
@@ -332,33 +364,32 @@
 
         /* Error state */
         .step-error {
-            color: #e63946;
-            font-size: 13.5px;
-            font-weight: 600;
-            min-height: 20px;
-            margin-top: 14px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
+            margin: 12px 0;
+            padding: 8px 12px;
+            border-inline-start: 2px solid currentColor;
+            color: #ffb7b7;
+            font-size: 14px;
+            font-weight: 500;
+            scroll-margin-top: 88px;
         }
 
         /* Nav Buttons */
         .action-row {
             display: flex;
             gap: 12px;
-            margin-top: 24px;
+            margin-top: 20px;
         }
 
         .btn-prev {
             flex: 0 0 100px;
-            height: 50px;
-            border-radius: 12px;
+            min-height: 48px;
+            border-radius: 8px;
             background: transparent;
             border: 1.5px solid var(--border-color);
             color: var(--text-main);
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: background-color 0.2s ease-out;
         }
 
         .btn-prev:hover {
@@ -367,15 +398,15 @@
 
         .btn-next {
             flex: 1;
-            height: 50px;
-            border-radius: 12px;
+            min-height: 48px;
+            border-radius: 8px;
             background: var(--primary-color);
             border: none;
             color: #ffffff;
             font-weight: 600;
             font-size: 15.5px;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: background-color 0.2s ease-out;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -617,11 +648,41 @@
         }
 
         .page-footer-note {
-            font-size: 12.5px;
+            margin: 16px 0 0;
             color: var(--text-muted);
-            text-align: center;
-            margin-top: 24px;
+            font-size: 12px;
             line-height: 1.5;
+        }
+
+        .consult-page :focus-visible {
+            outline: 2px solid var(--text-main);
+            outline-offset: 3px;
+        }
+
+        @media (min-width: 800px) {
+            .consult-page {
+                width: calc(100% - 96px);
+                margin-block: 56px 64px;
+            }
+
+            .consult-wrapper {
+                display: grid;
+                grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+                align-items: start;
+                gap: clamp(24px, 4vw, 56px);
+            }
+
+            .consult-intro {
+                padding-top: 20px;
+            }
+
+            .consult-intro p {
+                font-size: 16px;
+            }
+
+            .step-card {
+                padding: 28px;
+            }
         }
     </style>
     <!-- Vercel Web Analytics & Speed Insights -->
@@ -637,54 +698,66 @@
 <body>
 
     <!-- Navigation Bar -->
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Main navigation" data-no-swup>
         <div class="nav-container">
             <a href="index.html" class="logo-brand">
-                <span class="brand-name"><img src="assets/financogram-logo.png" alt="Financogram"></span>
+                <img src="assets/financogram-logo.png" alt="" width="32" height="32">
+                <span>Financogram</span>
             </a>
-            
-            <button class="menu-toggle" id="mobile-menu" aria-label="Toggle Navigation">
-                ☰
+            <button class="menu-toggle" id="mobile-menu" type="button" aria-controls="nav-links" aria-expanded="false" hidden>
+                <span class="menu-toggle-icon" aria-hidden="true"></span>
+                <span class="menu-toggle-label">Menu</span>
             </button>
-
             <ul class="nav-links" id="nav-links">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="calculators/index.html">Calculators</a></li>
                 <li><a href="learn/index.html">Articles</a></li>
                 <li><a href="about.html">About Me</a></li>
-                <li><a href="consultancy.html" class="nav-session-pill">1-1 Session</a></li>
+                <li><a href="consultancy.html" class="nav-session-pill" aria-current="page">Book a 1-on-1 session <span aria-hidden="true">&rarr;</span></a></li>
             </ul>
         </div>
     </nav>
 
     <!-- Main Content Area -->
-    <main id="swup" class="container transition-fade" style="margin-top: 40px; margin-bottom: 60px;">
+    <main id="swup" class="consult-page transition-fade">
         <div class="consult-wrapper">
-            
-            <!-- Progress Tracker -->
-            <div class="progress-box">
-                <div class="progress-meta">
-                    <span id="progressStepText">Question 1 of 11</span>
-                    <span class="badge" id="progressPctText">9% complete</span>
+            <header class="consult-intro">
+                <h1>Book a 1-on-1 session</h1>
+                <p>Share your goals and financial situation so Hassaan can prepare for your session.</p>
+                <ul class="consult-session-options" id="consultSessionOptions" aria-label="Session lengths and fees"></ul>
+                <p>We’ll confirm the appointment time on WhatsApp.</p>
+            </header>
+
+            <div class="consult-form">
+                <div class="progress-box">
+                    <p class="progress-meta" id="progressStepText"></p>
+                    <div class="progress-track" aria-hidden="true">
+                        <div class="progress-fill" id="progressBar"></div>
+                    </div>
                 </div>
-                <div class="progress-track">
-                    <div class="progress-fill" id="progressBar"></div>
-                </div>
+
+                <div id="formMount"></div>
+                <p class="page-footer-note">You’ll have a chance to review your answers before you submit.</p>
             </div>
-
-            <!-- Dynamic Interactive Form Screen -->
-            <div id="formMount"></div>
-
-            <p class="page-footer-note">
-                🔒 <strong>Privacy First:</strong> Educational session onboarding. Your information is encrypted and kept strictly confidential.
-            </p>
         </div>
     </main>
 
     <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p>"Financo provides educational information and calculators for informational purposes only. This content is not personalized financial, investment, tax, or legal advice."</p>
+    <footer class="footer site-footer" data-no-swup>
+        <div class="site-footer-inner">
+            <div class="site-footer-top">
+                <a class="site-footer-brand" href="index.html">
+                    <img src="assets/financogram-logo.png" alt="" width="32" height="32">
+                    <span>Financogram</span>
+                </a>
+                <nav class="site-footer-links" aria-label="Footer navigation">
+                    <a href="calculators/index.html">Calculators</a>
+                    <a href="learn/index.html">Articles</a>
+                    <a href="about.html">About Me</a>
+                    <a href="consultancy.html">Book a 1-on-1 session</a>
+                </nav>
+            </div>
+            <p class="site-footer-disclaimer"><span>Financo provides educational information and calculators for informational purposes only. This content is not personalized financial, investment, tax, or legal advice.</span></p>
         </div>
     </footer>
 
@@ -710,6 +783,16 @@
         ];
 
         const fmt = n => Number(n).toLocaleString("en-PK");
+        const SESSION_OPTIONS = [
+            { minutes: "30", fee: 2000 },
+            { minutes: "60", fee: 4000 }
+        ];
+        const sessionFee = fee => `Rs. ${fmt(fee)}`;
+
+        function normalizePhone(value) {
+            const compact = value.replace(/[\s()-]/g, "");
+            return /^(?:\+92|0092|92|0)?3\d{9}$/.test(compact) ? `+92${compact.slice(-10)}` : "";
+        }
 
         const LABELS = {
             years: v => v == 0 ? "Less than 1 year" : v == 1 ? "1 year" : v + " years",
@@ -775,7 +858,7 @@
         // UI Builders
         const buildChip = (g, v, l, s, m, x) => {
             const on = m ? S[g].includes(v) : S[g] === v;
-            return `<button type="button" class="opt-chip${on ? " active" : ""}" data-g="${g}" data-v="${esc(v)}"${m ? ` data-m="1" data-x="${x || ""}"` : ""}>
+            return `<button type="button" class="opt-chip${on ? " active" : ""}" aria-pressed="${on}" data-g="${g}" data-v="${esc(v)}"${m ? ` data-m="1" data-x="${x || ""}"` : ""}>
                 <b>${l}</b>
                 ${s ? `<small>${s}</small>` : ""}
             </button>`;
@@ -787,10 +870,10 @@
             </div>
         `;
 
-        const buildRange = (k, min, max) => `
+        const buildRange = (k, min, max, label) => `
             <div class="range-container">
                 <div class="range-readout" id="out_${k}">${LABELS[k](S[k])}</div>
-                <input type="range" class="range-input" min="${min}" max="${max}" value="${S[k]}" data-k="${k}">
+                <input type="range" class="range-input" min="${min}" max="${max}" value="${S[k]}" data-k="${k}" aria-label="${label}" aria-valuetext="${LABELS[k](S[k])}">
             </div>
         `;
 
@@ -803,31 +886,31 @@
             if (t === "s") {
                 return `<label class="field-label">${l}<select class="select-input" data-a="${nameKey}"><option value="">Select an option</option>${o.map(x => `<option${v === x ? " selected" : ""}>${x}</option>`).join("")}</select></label>`;
             }
-            return `<div class="field-label">${l}</div><div class="opt-grid g3" style="margin-top:6px">${o.map(x => `<button type="button" class="opt-chip${(v || []).includes(x) ? " active" : ""}" data-am="${nameKey}" data-v="${x}"><b>${x}</b></button>`).join("")}</div>`;
+            return `<div class="field-label">${l}</div><div class="opt-grid g3" role="group" aria-label="${l}">${o.map(x => {
+                const selected = (v || []).includes(x);
+                return `<button type="button" class="opt-chip${selected ? " active" : ""}" aria-pressed="${selected}" data-am="${nameKey}" data-v="${x}"><b>${x}</b></button>`;
+            }).join("")}</div>`;
         };
 
-        // 11 Form Steps
         const STEPS = [
             {
-                t: "Let’s start with you",
-                h: "Eleven quick questions, about three minutes. Rough numbers are totally fine.",
+                t: "Tell us about yourself",
                 render: () => `
-                    <label class="field-label">Your Name</label>
-                    <input type="text" class="text-input" data-k="name" placeholder="Muhammad Ali" autocomplete="name" value="${esc(S.name || "")}">
-                    
-                    <label class="field-label">WhatsApp Number</label>
-                    <input type="tel" class="text-input" id="phoneInput" data-k="phone" placeholder="+923XXXXXXXXX" autocomplete="tel" value="${esc(S.phone || "+92")}">
-                    <small style="color:var(--text-muted); font-size:12px; display:block; margin-top:4px;">No space after +92 (e.g. +923071234567).</small>
-                    
-                    <div class="field-label">Your Age Range</div>
-                    ${buildGrid("age", ["20s", "30s", "40s", "50+"], 0, "", "g4")}
+                    <label class="field-label" for="bookingName">Full name</label>
+                    <input type="text" class="text-input" id="bookingName" data-k="name" autocomplete="name" value="${esc(S.name)}">
+
+                    <label class="field-label" for="phoneInput">WhatsApp number</label>
+                    <input type="tel" class="text-input" id="phoneInput" data-k="phone" autocomplete="tel" aria-describedby="bookingPhoneHint" value="${esc(S.phone)}">
+                    <small class="field-hint" id="bookingPhoneHint">Enter a Pakistani mobile number starting with 03 or +92. Spaces and hyphens are fine.</small>
+
+                    <div class="field-label" id="bookingAgeLabel">Age range</div>
+                    <div role="group" aria-labelledby="bookingAgeLabel">
+                        ${buildGrid("age", ["20s", "30s", "40s", "50+"], 0, "", "g4")}
+                    </div>
                 `,
                 validate: () => {
                     if (!(S.name || "").trim()) return "Please enter your name to continue.";
-                    const digits = (S.phone || "").replace(/\D/g, "");
-                    if (digits.length !== 12 || !digits.startsWith("923")) {
-                        return "Please enter a valid 10-digit WhatsApp number without spaces (e.g. +923071234567).";
-                    }
+                    if (!normalizePhone(S.phone)) return "Enter a Pakistani mobile number starting with 03 or +92.";
                     if (!S.age) return "Please pick your age range.";
                     return "";
                 }
@@ -862,9 +945,9 @@
                 t: "When will you need this money?",
                 h: "How many years from now do you expect to need this money? Enter a duration, not your age.",
                 render: () => `
-                    ${buildRange("years", 0, 50)}
-                    <label class="field-label">Rough target amount in PKR (optional)</label>
-                    <input type="number" class="text-input" inputmode="numeric" data-k="target" placeholder="e.g. 10000000" value="${esc(S.target || "")}">
+                    ${buildRange("years", 0, 50, "Years until you need the money")}
+                    <label class="field-label" for="bookingTarget">Rough target amount in PKR (optional)</label>
+                    <input type="number" class="text-input" id="bookingTarget" inputmode="numeric" data-k="target" placeholder="e.g. 10000000" value="${esc(S.target || "")}">
                 `,
                 validate: () => ""
             },
@@ -885,14 +968,14 @@
             {
                 t: "What can you set aside every month?",
                 h: "An amount you can comfortably invest without feeling pinched.",
-                render: () => buildRange("mi", 0, MONTHLY_AMOUNTS.length - 1),
+                render: () => buildRange("mi", 0, MONTHLY_AMOUNTS.length - 1, "Monthly amount you can invest"),
                 validate: () => ""
             },
             {
                 t: "What does your safety net look like?",
                 h: "If your income stopped today, how many months could you comfortably survive?",
                 render: () => `
-                    ${buildRange("mo", 0, 12)}
+                    ${buildRange("mo", 0, 12, "Months your savings can cover")}
                     <div class="field-label">Insurance policies you hold</div>
                     <div style="margin-top:6px">${buildGrid("ins", ["Health", "Life", "None yet"], 1, "None yet", "g3")}</div>
                 `,
@@ -904,8 +987,8 @@
                 render: () => `
                     ${buildGrid("debts", ["None", "Car loan", "House loan", "Credit card", "Personal loan", "Family loan"], 1, "None")}
                     ${(S.debts.length && !S.debts.includes("None")) ? `
-                        <label class="field-label">Highest annual interest rate you pay (%) (optional)</label>
-                        <input type="number" class="text-input" inputmode="decimal" data-k="rate" placeholder="e.g. 24" value="${esc(S.rate || "")}">
+                        <label class="field-label" for="bookingDebtRate">Highest annual interest rate you pay (%) (optional)</label>
+                        <input type="number" class="text-input" id="bookingDebtRate" inputmode="decimal" data-k="rate" placeholder="e.g. 24" value="${esc(S.rate || "")}">
                     ` : ""}
                 `,
                 validate: () => S.debts.length ? "" : "Please select at least one debt option."
@@ -947,7 +1030,7 @@
                     <div style="margin-top:6px">${buildGrid("fl", ["Filer", "Non-filer", "Not sure"], 0, "", "g3")}</div>
                     
                     <div class="field-label">Your investing experience</div>
-                    ${buildRange("exp", 0, 4)}
+                    ${buildRange("exp", 0, 4, "Investing experience")}
                 `,
                 validate: () => (S.sh && S.fl) ? "" : "Please answer the Shariah and Tax filer questions."
             },
@@ -955,7 +1038,7 @@
                 t: "What is your main wish for our session?",
                 h: "Optional. Tell us the #1 financial question or roadblock on your mind.",
                 render: () => `
-                    <textarea class="textarea-input" data-k="wish" placeholder="For example: I have 20 Lakhs sitting in a savings account and want a step-by-step mutual fund / PSX investment plan.">${esc(S.wish || "")}</textarea>
+                    <textarea class="textarea-input" data-k="wish" aria-labelledby="booking-step-title" aria-describedby="booking-step-hint" placeholder="For example: I have 20 Lakhs sitting in a savings account and want a step-by-step mutual fund / PSX investment plan.">${esc(S.wish || "")}</textarea>
                 `,
                 validate: () => ""
             },
@@ -963,10 +1046,10 @@
                 t: "Choose your session length",
                 h: "Select the duration and price that suit you. Your suggested time is optional; we’ll confirm the final appointment with you on WhatsApp.",
                 render: () => `
-                    <div class="opt-grid" role="group" aria-label="Session length and price">
-                        ${[["30", "30 minutes", "Rs. 2,000"], ["60", "60 minutes", "Rs. 4,000"]].map(([value, duration, price]) => `
-                            <button type="button" class="opt-chip session-plan-option${S.sessionDuration === value ? " active" : ""}" data-g="sessionDuration" data-v="${value}">
-                                <b><span>${duration}</span><span>${price}</span></b>
+                    <div class="opt-grid session-plan-grid" role="group" aria-label="Session length and price">
+                        ${SESSION_OPTIONS.map(({ minutes, fee }) => `
+                            <button type="button" class="opt-chip session-plan-option${S.sessionDuration === minutes ? " active" : ""}" aria-pressed="${S.sessionDuration === minutes}" data-g="sessionDuration" data-v="${minutes}">
+                                <b><span>${minutes} minutes</span><span>${sessionFee(fee)}</span></b>
                             </button>
                         `).join("")}
                     </div>
@@ -980,7 +1063,8 @@
         ];
 
         function sessionDurationLabel() {
-            return S.sessionDuration === "30" ? "30 minutes — Rs. 2,000" : S.sessionDuration === "60" ? "60 minutes — Rs. 4,000" : "Not selected";
+            const option = SESSION_OPTIONS.find(({ minutes }) => minutes === S.sessionDuration);
+            return option ? `${option.minutes} minutes — ${sessionFee(option.fee)}` : "Not selected";
         }
 
         function formatSuggestedDateTime(value) {
@@ -1038,35 +1122,28 @@
         }
 
         // Render current step
-        function render(animate = true) {
+        function render() {
             const mount = document.getElementById("formMount");
             if (!mount) return;
 
             const total = STEPS.length;
             const isFinished = currentStep >= total;
 
-            // Update Progress Bar
-            const pct = Math.round((isFinished ? total : currentStep) / total * 100);
+            const pct = Math.round(Math.min(currentStep + 1, total) / total * 100);
             const pBar = document.getElementById("progressBar");
             const pStep = document.getElementById("progressStepText");
-            const pPct = document.getElementById("progressPctText");
 
             if (pBar) pBar.style.width = pct + "%";
-            if (pStep) pStep.textContent = isFinished ? "Completed" : `Question ${currentStep + 1} of ${total}`;
-            if (pPct) pPct.textContent = isFinished ? "100% complete" : `${pct}% complete`;
+            if (pStep) pStep.textContent = isSubmitted ? "Request received" : isFinished ? "Review your answers" : `Question ${currentStep + 1} of ${total}`;
+            document.querySelector(".page-footer-note").hidden = isFinished;
 
             let cardHtml = "";
 
             if (isSubmitted) {
-                // Post-Submission Success Screen
-                if (pBar) pBar.style.width = "100%";
-                if (pStep) pStep.textContent = "Completed";
-                if (pPct) pPct.textContent = "100% complete";
-
                 cardHtml = `
                     <div class="step-card" style="text-align: center; padding: 44px 24px;">
-                        <div class="success-icon">✓</div>
-                        <h1 style="margin-bottom: 10px;">Snapshot Submitted!</h1>
+                        <div class="success-icon" aria-hidden="true">✓</div>
+                        <h2 id="booking-step-title" tabindex="-1">Session request received</h2>
                         <p class="step-hint" style="max-width: 480px; margin: 0 auto 28px; font-size: 15px; line-height: 1.6;">
                             Thank you, <strong>${esc(S.name.trim())}</strong>! Your Money Snapshot and request for <strong>${esc(sessionDurationLabel())}</strong> have been received. We’ll contact you on WhatsApp at <strong>${esc(S.phone.trim())}</strong> to confirm the final session time.
                         </p>
@@ -1088,14 +1165,14 @@
                 const s = STEPS[currentStep];
                 cardHtml = `
                     <div class="step-card">
-                        <h1>${s.t}</h1>
-                        <p class="step-hint">${s.h}</p>
+                        <h2 id="booking-step-title" tabindex="-1" aria-describedby="progressStepText">${s.t}</h2>
+                        ${s.h ? `<p class="step-hint" id="booking-step-hint">${s.h}</p>` : ""}
+                        <p class="step-error" id="stepError" tabindex="-1" hidden></p>
                         ${s.render()}
-                        <div class="step-error" id="stepError"></div>
                         <div class="action-row">
                             ${currentStep > 0 ? `<button type="button" class="btn-prev" data-nav="back">&larr; Back</button>` : ""}
                             <button type="button" class="btn-next" data-nav="next">
-                                ${currentStep === total - 1 ? "Review My Snapshot &rarr;" : "Next Question &rarr;"}
+                                ${currentStep === total - 1 ? "Review answers &rarr;" : "Continue &rarr;"}
                             </button>
                         </div>
                     </div>
@@ -1105,10 +1182,10 @@
                 const snapshotData = snap();
                 cardHtml = `
                     <div class="step-card">
-                        <h1>Your Money Snapshot</h1>
+                        <h2 id="booking-step-title" tabindex="-1">Your Money Snapshot</h2>
                         <p class="step-hint">Review your responses below before submitting. We’ll use these details to prepare your 1-1 session and confirm the final appointment time with you on WhatsApp.</p>
                         
-                        <div id="submitStatus" class="submission-status"></div>
+                        <div id="submitStatus" class="submission-status" tabindex="-1"></div>
                         <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;">
                             <label for="consultationWebsite">Leave this field empty</label>
                             <input type="text" id="consultationWebsite" name="website" tabindex="-1" autocomplete="off">
@@ -1141,62 +1218,45 @@
             }
 
             mount.innerHTML = cardHtml;
-            setupPhoneAutoFormat();
         }
 
-        // Preload and format phone number with +92 (no space)
-        function setupPhoneAutoFormat() {
-            const phoneInput = document.getElementById("phoneInput");
-            if (!phoneInput) return;
+        function showStep() {
+            render();
+            const title = document.getElementById("booking-step-title");
+            title.focus({ preventScroll: true });
+            title.scrollIntoView({ block: "nearest" });
+        }
 
-            phoneInput.addEventListener("focus", function() {
-                if (!this.value || this.value.trim() === "") {
-                    this.value = "+92";
-                }
-            });
-
-            phoneInput.addEventListener("input", function() {
-                let raw = this.value.replace(/\s+/g, ""); // Remove all spaces
-                if (!raw.startsWith("+92")) {
-                    const digitsOnly = raw.replace(/\D/g, "");
-                    if (digitsOnly.startsWith("92")) {
-                        raw = "+" + digitsOnly;
-                    } else if (digitsOnly.startsWith("0")) {
-                        raw = "+92" + digitsOnly.substring(1);
-                    } else {
-                        raw = "+92" + digitsOnly;
-                    }
-                } else {
-                    const digitsAfter = raw.substring(3).replace(/\D/g, "");
-                    raw = "+92" + digitsAfter;
-                }
-                if (raw.length > 13) {
-                    raw = raw.substring(0, 13);
-                }
-                this.value = raw;
-                S.phone = raw;
-            });
+        function updateChoices(button) {
+            const wasFocused = document.activeElement === button;
+            render();
+            if (wasFocused) {
+                const selected = Array.from(mount.querySelectorAll("button[data-v]")).find(choice =>
+                    choice.dataset.g === button.dataset.g && choice.dataset.am === button.dataset.am && choice.dataset.v === button.dataset.v
+                );
+                selected?.focus({ preventScroll: true });
+            }
         }
 
         // Navigation
         function navigate(dir) {
             if (dir === "back") {
                 if (currentStep > 0) currentStep--;
-                render();
-                window.scrollTo({ top: 120, behavior: "smooth" });
+                showStep();
                 return;
             }
             if (dir === "edit") {
                 currentStep = 0;
-                render();
-                window.scrollTo({ top: 120, behavior: "smooth" });
+                showStep();
                 return;
             }
             if (dir === "next") {
                 const err = STEPS[currentStep].validate();
-                const errBox = document.getElementById("stepError");
                 if (err) {
-                    if (errBox) errBox.innerHTML = `⚠️ ${err}`;
+                    const errBox = document.getElementById("stepError");
+                    errBox.textContent = err;
+                    errBox.hidden = false;
+                    errBox.focus();
                     return;
                 }
                 if (window.FinancoAnalytics) {
@@ -1206,8 +1266,7 @@
                     });
                 }
                 currentStep++;
-                render();
-                window.scrollTo({ top: 120, behavior: "smooth" });
+                showStep();
             }
         }
 
@@ -1232,7 +1291,11 @@
                 if (d.k) {
                     S[d.k] = t.type === "range" ? Number(t.value) : t.value;
                     const out = document.getElementById("out_" + d.k);
-                    if (out && LABELS[d.k]) out.textContent = LABELS[d.k](S[d.k]);
+                    if (out && LABELS[d.k]) {
+                        const valueLabel = LABELS[d.k](S[d.k]);
+                        out.textContent = valueLabel;
+                        t.setAttribute("aria-valuetext", valueLabel);
+                    }
                 } else if (d.a) {
                     const [k, f] = d.a.split(".");
                     S.ad[k] = S.ad[k] || {};
@@ -1273,7 +1336,7 @@
                         // Single-select
                         S[group] = val;
                     }
-                    render(false);
+                    updateChoices(b);
                     return;
                 }
 
@@ -1285,7 +1348,7 @@
                     S.ad[k][f] = currentArr.includes(d.v)
                         ? currentArr.filter(z => z !== d.v)
                         : [...currentArr, d.v];
-                    render(false);
+                    updateChoices(b);
                     return;
                 }
 
@@ -1344,12 +1407,13 @@
             }
 
             try {
+                const phone = normalizePhone(S.phone);
                 const payload = {
-                    _subject: `New Money Snapshot: ${S.name.trim()} (${S.phone.trim()})`,
+                    _subject: `New Money Snapshot: ${S.name.trim()} (${phone})`,
                     _template: "table",
                     _captcha: "false",
                     "Client Name": S.name.trim(),
-                    "WhatsApp": S.phone.trim(),
+                    "WhatsApp": phone,
                     "Age Range": S.age,
                     "Primary Goal": S.goal,
                     "Investment Horizon": LABELS.years(S.years),
@@ -1403,6 +1467,7 @@
                     statusBox.style.display = "block";
                     statusBox.innerHTML = `⚠️ We couldn't confirm whether your snapshot was saved. It may already be in the sheet. Retrying here is safe; duplicate submissions are detected. You can also send it on WhatsApp (WhatsApp submissions are not added to the sheet):<br><br>
                         <button type="button" class="btn-action-wa" id="btnSubmitWa">💬 Message on WhatsApp</button>`;
+                    statusBox.focus();
                 }
                 if (btn) {
                     btn.disabled = false;
@@ -1421,8 +1486,7 @@
                 shariah: S.sh,
                 income: S.inc
             });
-            render();
-            window.scrollTo({ top: 80, behavior: "smooth" });
+            showStep();
         }
 
         // WhatsApp message generator
@@ -1460,7 +1524,12 @@
             a.click();
         }
 
-        // Initial render
+        const options = document.getElementById("consultSessionOptions");
+        if (options) {
+            options.innerHTML = SESSION_OPTIONS.map(({ minutes, fee }) =>
+                `<li><span>${minutes} minutes</span> <strong>${sessionFee(fee)}</strong></li>`
+            ).join("");
+        }
         render();
     })();
     </script>

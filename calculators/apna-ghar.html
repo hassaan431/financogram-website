@@ -433,50 +433,73 @@
 <body>
 
         <!-- Navigation Bar -->
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Main navigation" data-no-swup>
         <div class="nav-container">
             <a href="../index.html" class="logo-brand">
-                <span class="brand-name"><img src="../assets/financogram-logo.png" alt="Financogram"></span>
+                <img src="../assets/financogram-logo.png" alt="" width="32" height="32">
+                <span>Financogram</span>
             </a>
-            <button class="menu-toggle" id="mobile-menu" aria-label="Toggle Navigation">☰</button>
+            <button class="menu-toggle" id="mobile-menu" type="button" aria-controls="nav-links" aria-expanded="false" hidden>
+                <span class="menu-toggle-icon" aria-hidden="true"></span>
+                <span class="menu-toggle-label">Menu</span>
+            </button>
             <ul class="nav-links" id="nav-links">
                 <li><a href="../index.html">Home</a></li>
-                <li><a href="index.html">Calculators</a></li>
+                <li><a href="index.html" aria-current="location">Calculators</a></li>
                 <li><a href="../learn/index.html">Articles</a></li>
                 <li><a href="../about.html">About Me</a></li>
-                <li><a href="../consultancy.html" class="nav-session-pill">1-1 Session</a></li>
+                <li><a href="../consultancy.html" class="nav-session-pill">Book a 1-on-1 session <span aria-hidden="true">&rarr;</span></a></li>
             </ul>
         </div>
     </nav>
 
     <!-- Main Content Area -->
-    <main id="swup" class="container transition-fade" style="margin-top: 40px; margin-bottom: 60px;">
-        <div class="calc-container">
-            <a href="index.html" style="display: inline-block; margin-bottom: 20px; font-weight: 500;">&larr; Back to all calculators</a>
+    <main id="swup" class="container transition-fade calculator-page calculator-compact">
+        <a href="index.html" class="calculator-back" data-no-swup>&larr; Back to all calculators</a>
+
+        <div class="calc-container card calculator-surface">
+
 
             <!-- Header -->
-            <header class="calc-header">
-                <div>
-                    <p class="kicker">Financogram &middot; Real Estate</p>
-                    <h1>Apna Ghar Loan Calculator</h1>
-                    <p class="sub">Adjust your loan amount and see your real monthly installment for both phases of the PM Apna Ghar scheme.</p>
-                </div>
-                <div class="scheme-badge" title="PM Apna Ghar Programme">
+            <header class="calculator-heading">
+                <h1>PM Apna Ghar loan calculator</h1>
+                <p>Compare estimated monthly payments across the loan phases.</p>
+            <div class="scheme-badge" title="PM Apna Ghar Programme">
                     <img src="../assets/apna-ghar.png" alt="Apna Ghar Programme">
                 </div>
             </header>
+            <section class="calculator-result" aria-labelledby="installmentTitle">
+            <div class="calc-section-title" id="installmentTitle">Your monthly installment</div>
+            <div class="phase-card" id="twoPhaseCard" data-aos="fade-up" data-aos-duration="600">
+                <div class="phase">
+                    <div class="phase-tag" id="phase1Tag">Years 1–10</div>
+                    <div class="phase-rate">Fixed at 5%</div>
+                    <div class="phase-num" id="outEmi1">Rs 65,996<span>per month</span></div>
+                </div>
+                <div class="phase second">
+                    <div class="phase-tag" id="phase2Tag">Years 11–20</div>
+                    <div class="phase-rate" id="phase2RateLabel">At 13.0%</div>
+                    <div class="phase-num" id="outEmi2">Rs 92,919<span>per month</span></div>
+                </div>
+            </div>
+            <div class="phase-single" id="singlePhaseCard" style="display:none;" data-aos="fade-up" data-aos-duration="600">
+                <div class="phase-tag" id="singlePhaseTag">Years 1–10</div>
+                <div class="phase-rate">Fixed at 5% the whole way — no KIBOR risk</div>
+                <div class="phase-num" id="outEmiSingle">Rs 1,06,066<span>per month</span></div>
+            </div>
+            </section>
 
             <!-- Loan Amount Card -->
             <div class="calc-card" data-aos="fade-up" data-aos-duration="600">
                 <div class="card-label">Loan amount you want to avail</div>
                 <div class="readout" id="loanReadout">Rs 1,00,00,000</div>
                 <div class="chips">
-                    <div class="chip" data-value="2500000">25L</div>
-                    <div class="chip" data-value="5000000">50L</div>
-                    <div class="chip" data-value="7500000">75L</div>
-                    <div class="chip active" data-value="10000000">1Cr</div>
+                    <button type="button" class="chip" data-value="2500000" aria-pressed="false">25L</button>
+                    <button type="button" class="chip" data-value="5000000" aria-pressed="false">50L</button>
+                    <button type="button" class="chip" data-value="7500000" aria-pressed="false">75L</button>
+                    <button type="button" class="chip active" data-value="10000000" aria-pressed="true">1Cr</button>
                 </div>
-                <input type="range" class="calc-range" id="loanSlider" min="1000000" max="10000000" step="50000" value="10000000">
+                <input type="range" class="calc-range" id="loanSlider" aria-label="Loan amount in rupees" min="1000000" max="10000000" step="50000" value="10000000">
                 <div class="range-caption"><span>Rs 10L</span><span>Rs 1Cr (scheme max)</span></div>
             </div>
 
@@ -485,12 +508,12 @@
                 <div class="card-label">Years to repay</div>
                 <div class="readout small" id="tenureReadout">20 years</div>
                 <div class="chips" id="tenureChips">
-                    <div class="chip" data-tenure="5">5 yrs</div>
-                    <div class="chip" data-tenure="10">10 yrs</div>
-                    <div class="chip" data-tenure="15">15 yrs</div>
-                    <div class="chip active" data-tenure="20">20 yrs</div>
+                    <button type="button" class="chip" data-tenure="5" aria-pressed="false">5 yrs</button>
+                    <button type="button" class="chip" data-tenure="10" aria-pressed="false">10 yrs</button>
+                    <button type="button" class="chip" data-tenure="15" aria-pressed="false">15 yrs</button>
+                    <button type="button" class="chip active" data-tenure="20" aria-pressed="true">20 yrs</button>
                 </div>
-                <input type="range" class="calc-range" id="tenureSlider" min="1" max="20" step="1" value="20">
+                <input type="range" class="calc-range" id="tenureSlider" aria-label="Repayment term in years" min="1" max="20" step="1" value="20">
                 <div class="range-caption"><span>1 yr</span><span>20 yrs (scheme max)</span></div>
                 <p class="kibor-note" id="tenureNote">Years 1–10 fixed at 5%. Years 11–20 float with KIBOR.</p>
             </div>
@@ -499,7 +522,7 @@
             <div class="calc-card compact" id="kiborCard" data-aos="fade-up" data-aos-duration="600">
                 <div class="card-label">Years 11–20 rate assumption (optional)</div>
                 <div class="readout small" id="kiborReadout">10.0% KIBOR</div>
-                <input type="range" class="calc-range" id="kiborSlider" min="5" max="20" step="0.5" value="10">
+                <input type="range" class="calc-range" id="kiborSlider" aria-label="KIBOR rate assumption" min="5" max="20" step="0.5" value="10">
                 <div class="range-caption"><span>5%</span><span>20%</span></div>
                 <p class="kibor-note">Rate resets to <b>1-yr KIBOR + 3%</b> after year 10. Combined: <b id="combinedRate">13.0%</b></p>
             </div>
@@ -522,27 +545,10 @@
             </div>
 
             <!-- Monthly Installment -->
-            <div class="calc-section-title" id="installmentTitle">Your monthly installment</div>
-            <div class="phase-card" id="twoPhaseCard" data-aos="fade-up" data-aos-duration="600">
-                <div class="phase">
-                    <div class="phase-tag" id="phase1Tag">Years 1–10</div>
-                    <div class="phase-rate">Fixed at 5%</div>
-                    <div class="phase-num" id="outEmi1">Rs 65,996<span>per month</span></div>
-                </div>
-                <div class="phase second">
-                    <div class="phase-tag" id="phase2Tag">Years 11–20</div>
-                    <div class="phase-rate" id="phase2RateLabel">At 13.0%</div>
-                    <div class="phase-num" id="outEmi2">Rs 92,919<span>per month</span></div>
-                </div>
-            </div>
-            <div class="phase-single" id="singlePhaseCard" style="display:none;" data-aos="fade-up" data-aos-duration="600">
-                <div class="phase-tag" id="singlePhaseTag">Years 1–10</div>
-                <div class="phase-rate">Fixed at 5% the whole way — no KIBOR risk</div>
-                <div class="phase-num" id="outEmiSingle">Rs 1,06,066<span>per month</span></div>
-            </div>
+
 
             <!-- Total Cost Hero -->
-            <div class="calc-section-title">Total actual cost, <span id="totalYearsLabel">20</span> years</div>
+            <div class="calc-section-title">Estimated total repaid over <span id="totalYearsLabel">20</span> years</div>
             <div class="calc-card" data-aos="fade-up" data-aos-duration="600">
                 <div class="total-hero" id="outTotalPaid">Rs 1.91 Cr<span>total repaid on your loan</span></div>
             </div>
@@ -555,9 +561,21 @@
     </main>
 
     <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p>"Financo provides educational information and calculators for informational purposes only. This content is not personalized financial, investment, tax, or legal advice."</p>
+    <footer class="footer site-footer" data-no-swup>
+        <div class="site-footer-inner">
+            <div class="site-footer-top">
+                <a class="site-footer-brand" href="../index.html">
+                    <img src="../assets/financogram-logo.png" alt="" width="32" height="32">
+                    <span>Financogram</span>
+                </a>
+                <nav class="site-footer-links" aria-label="Footer navigation">
+                    <a href="../calculators/index.html">Calculators</a>
+                    <a href="../learn/index.html">Articles</a>
+                    <a href="../about.html">About Me</a>
+                    <a href="../consultancy.html">Book a 1-on-1 session</a>
+                </nav>
+            </div>
+            <p class="site-footer-disclaimer"><span>Financo provides educational information and calculators for informational purposes only. This content is not personalized financial, investment, tax, or legal advice.</span></p>
         </div>
     </footer>
 
@@ -606,12 +624,12 @@
 
         if(!loanSlider || !kiborSlider || !tenureSlider) return;
 
-        function syncChips(val){
-            loanChips.forEach(c => c.classList.toggle('active', Number(c.dataset.value) === val));
-        }
-
-        function syncTenureChips(val){
-            tenureChips.forEach(c => c.classList.toggle('active', Number(c.dataset.tenure) === val));
+        function syncChips(chips, key, value){
+            chips.forEach(chip => {
+                const selected = Number(chip.dataset[key]) === value;
+                chip.classList.toggle('active', selected);
+                chip.setAttribute('aria-pressed', String(selected));
+            });
         }
 
         function recalc(){
@@ -704,8 +722,8 @@
             const outTotalPaid = document.getElementById('outTotalPaid');
             if(outTotalPaid) outTotalPaid.innerHTML = 'Rs ' + fmtCompact(totalPaid) + '<span>total repaid on your loan</span>';
 
-            syncChips(loan);
-            syncTenureChips(tenure);
+            syncChips(loanChips, 'value', loan);
+            syncChips(tenureChips, 'tenure', tenure);
         }
 
         loanSlider.addEventListener('input', recalc);

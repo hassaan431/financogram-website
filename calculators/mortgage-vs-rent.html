@@ -120,78 +120,39 @@
 <body>
 
         <!-- Navigation Bar -->
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Main navigation" data-no-swup>
         <div class="nav-container">
             <a href="../index.html" class="logo-brand">
-                <span class="brand-name"><img src="../assets/financogram-logo.png" alt="Financogram"></span>
+                <img src="../assets/financogram-logo.png" alt="" width="32" height="32">
+                <span>Financogram</span>
             </a>
-            <button class="menu-toggle" id="mobile-menu" aria-label="Toggle Navigation">☰</button>
+            <button class="menu-toggle" id="mobile-menu" type="button" aria-controls="nav-links" aria-expanded="false" hidden>
+                <span class="menu-toggle-icon" aria-hidden="true"></span>
+                <span class="menu-toggle-label">Menu</span>
+            </button>
             <ul class="nav-links" id="nav-links">
                 <li><a href="../index.html">Home</a></li>
-                <li><a href="index.html">Calculators</a></li>
+                <li><a href="index.html" aria-current="location">Calculators</a></li>
                 <li><a href="../learn/index.html">Articles</a></li>
                 <li><a href="../about.html">About Me</a></li>
-                <li><a href="../consultancy.html" class="nav-session-pill">1-1 Session</a></li>
+                <li><a href="../consultancy.html" class="nav-session-pill">Book a 1-on-1 session <span aria-hidden="true">&rarr;</span></a></li>
             </ul>
         </div>
     </nav>
 
     <!-- Main Content Area -->
-    <main class="container" style="margin-top: 40px; min-height: 60vh; margin-bottom: 60px;">
+    <main class="container calculator-page">
         
-        <a href="index.html" style="display: inline-block; margin-bottom: 20px;">&larr; Back to all calculators</a>
+        <a href="index.html" class="calculator-back" data-no-swup>&larr; Back to all calculators</a>
 
-        <div class="card calc-container">
-            <div class="e2-header">
-                <div class="e2-eyebrow">Pakistan Real Estate Calculator</div>
-                <div class="e2-title">Mortgage vs Rent & Invest in PSX</div>
-                <div class="e2-subtitle">Should you take a mortgage, or rent and invest the difference?</div>
-            </div>
+        <div class="card calc-container calculator-surface">
+            <header class="calculator-heading">
+                <h1>Mortgage vs rent</h1>
+                <p>Compare buying with a mortgage against renting and investing the difference.</p>
+            </header>
 
-            <div class="e2-card">
-                <div class="e2-section-label">Inputs</div>
-                <div class="e2-grid">
-                <div class="e2-field">
-                    <label>House Price (Crore PKR)</label>
-                    <input type="number" id="e2-price" value="3" step="0.1" min="0" oninput="e2Preview()"/>
-                </div>
-                <div class="e2-field">
-                    <label>Down Payment (%)</label>
-                    <input type="number" id="e2-down" value="20" step="1" min="0" max="100" oninput="e2Preview()"/>
-                </div>
-                <div class="e2-field">
-                    <label>Mortgage Rate (%/yr)</label>
-                    <input type="number" id="e2-mrate" value="17" step="0.1" min="0" oninput="e2Preview()"/>
-                </div>
-                <div class="e2-field">
-                    <label>Mortgage Term (Years)</label>
-                    <input type="number" id="e2-mterm" value="20" step="1" min="1" oninput="e2Preview()"/>
-                </div>
-                <div class="e2-field">
-                    <label>PSX Annual Return (%)</label>
-                    <input type="number" id="e2-psx" value="15" step="0.1" min="0"/>
-                </div>
-                <div class="e2-field">
-                    <label>Property Appreciation (%/yr)</label>
-                    <input type="number" id="e2-app" value="10" step="0.1" min="0"/>
-                </div>
-                <div class="e2-field">
-                    <label>Annual Rent Yield (% of value)</label>
-                    <input type="number" id="e2-rent" value="5" step="0.1" min="0" oninput="e2Preview()"/>
-                </div>
-                <div class="e2-field">
-                    <label>Annual Maintenance (% of value)</label>
-                    <input type="number" id="e2-maint" value="1.5" step="0.1" min="0"/>
-                </div>
-                <div class="e2-field">
-                    <label>Comparison Period (Years)</label>
-                    <input type="number" id="e2-period" value="30" step="1" min="1" max="50"/>
-                </div>
-                </div>
-
-                <!-- Live Preview -->
-                <div class="e2-preview" id="e2-preview">
-                <div class="e2-preview-label">Live Preview</div>
+            <div class="e2-preview calculator-result" id="e2-preview">
+                <div class="e2-preview-label">Financing preview</div>
                 <div class="e2-preview-grid">
                     <div class="e2-preview-item">
                     <div class="e2-pv-label">Loan Amount</div>
@@ -212,22 +173,73 @@
                 </div>
                 </div>
 
+            <div class="e2-card calculator-inputs">
+                <h2 class="calculator-section-title">Property and financing</h2>
+
+                <div class="e2-grid calculator-field-grid">
+                <div class="e2-field">
+                    <label for="e2-price">House Price (Crore PKR)</label>
+                    <input type="number" id="e2-price" value="3" step="0.1" min="0" oninput="e2Preview()"/>
+                </div>
+                <div class="e2-field">
+                    <label for="e2-down">Down Payment (%)</label>
+                    <input type="number" id="e2-down" value="20" step="1" min="0" max="100" oninput="e2Preview()"/>
+                </div>
+                <div class="e2-field">
+                    <label for="e2-mrate">Mortgage Rate (%/yr)</label>
+                    <input type="number" id="e2-mrate" value="17" step="0.1" min="0" oninput="e2Preview()"/>
+                </div>
+                <div class="e2-field">
+                    <label for="e2-mterm">Mortgage Term (Years)</label>
+                    <input type="number" id="e2-mterm" value="20" step="1" min="1" oninput="e2Preview()"/>
+                </div>
+
+                </div>
+                <details class="calculator-assumptions">
+                    <summary>Investment and property assumptions</summary>
+                    <div class="e2-grid calculator-field-grid calculator-assumptions-content">
+                        <div class="e2-field">
+                    <label for="e2-psx">PSX Annual Return (%)</label>
+                    <input type="number" id="e2-psx" value="15" step="0.1" min="0"/>
+                </div>
+                <div class="e2-field">
+                    <label for="e2-app">Property Appreciation (%/yr)</label>
+                    <input type="number" id="e2-app" value="10" step="0.1" min="0"/>
+                </div>
+                <div class="e2-field">
+                    <label for="e2-rent">Annual Rent Yield (% of value)</label>
+                    <input type="number" id="e2-rent" value="5" step="0.1" min="0" oninput="e2Preview()"/>
+                </div>
+                <div class="e2-field">
+                    <label for="e2-maint">Annual Maintenance (% of value)</label>
+                    <input type="number" id="e2-maint" value="1.5" step="0.1" min="0"/>
+                </div>
+                <div class="e2-field">
+                    <label for="e2-period">Comparison Period (Years)</label>
+                    <input type="number" id="e2-period" value="30" step="1" min="1" max="50"/>
+                </div>
+                    </div>
+                </details>
+
+                <!-- Live Preview -->
+
+
                 <button class="e2-btn" onclick="e2Calculate()">Calculate →</button>
             </div>
 
-            <div id="e2-results">
+            <div id="e2-results" class="calculator-comparison">
                 <div class="e2-result-cards" id="e2-cards"></div>
                 <div class="e2-card">
                 <div class="e2-insight" id="e2-insight"></div>
                 <div class="e2-legend" id="e2-legend"></div>
                 <div class="e2-chart-wrap">
-                    <canvas id="e2-chart"></canvas>
+                    <canvas id="e2-chart" role="img" aria-label="Projected value of buying with a mortgage and renting over time"></canvas>
                 </div>
                 </div>
                 <div class="e2-card">
                 <div class="e2-section-label">Breakdown</div>
                 <div class="e2-table-wrap">
-                    <table class="e2-table" id="e2-table"></table>
+                    <table class="e2-table" id="e2-table" aria-label="Mortgage versus rent comparison breakdown"></table>
                 </div>
                 </div>
             </div>
@@ -235,10 +247,21 @@
     </main>
 
     <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p>"Financo provides educational information and calculators for informational purposes only. This content is not personalized financial, investment, tax, or legal advice."</p>
-            
+    <footer class="footer site-footer" data-no-swup>
+        <div class="site-footer-inner">
+            <div class="site-footer-top">
+                <a class="site-footer-brand" href="../index.html">
+                    <img src="../assets/financogram-logo.png" alt="" width="32" height="32">
+                    <span>Financogram</span>
+                </a>
+                <nav class="site-footer-links" aria-label="Footer navigation">
+                    <a href="../calculators/index.html">Calculators</a>
+                    <a href="../learn/index.html">Articles</a>
+                    <a href="../about.html">About Me</a>
+                    <a href="../consultancy.html">Book a 1-on-1 session</a>
+                </nav>
+            </div>
+            <p class="site-footer-disclaimer"><span>Financo provides educational information and calculators for informational purposes only. This content is not personalized financial, investment, tax, or legal advice.</span></p>
         </div>
     </footer>
 

@@ -32,33 +32,38 @@
 <body>
 
         <!-- Navigation Bar -->
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Main navigation" data-no-swup>
         <div class="nav-container">
             <a href="../index.html" class="logo-brand">
-                <span class="brand-name"><img src="../assets/financogram-logo.png" alt="Financogram"></span>
+                <img src="../assets/financogram-logo.png" alt="" width="32" height="32">
+                <span>Financogram</span>
             </a>
-            <button class="menu-toggle" id="mobile-menu" aria-label="Toggle Navigation">☰</button>
+            <button class="menu-toggle" id="mobile-menu" type="button" aria-controls="nav-links" aria-expanded="false" hidden>
+                <span class="menu-toggle-icon" aria-hidden="true"></span>
+                <span class="menu-toggle-label">Menu</span>
+            </button>
             <ul class="nav-links" id="nav-links">
                 <li><a href="../index.html">Home</a></li>
-                <li><a href="index.html">Calculators</a></li>
+                <li><a href="index.html" aria-current="location">Calculators</a></li>
                 <li><a href="../learn/index.html">Articles</a></li>
                 <li><a href="../about.html">About Me</a></li>
-                <li><a href="../consultancy.html" class="nav-session-pill">1-1 Session</a></li>
+                <li><a href="../consultancy.html" class="nav-session-pill">Book a 1-on-1 session <span aria-hidden="true">&rarr;</span></a></li>
             </ul>
         </div>
     </nav>
 
-    <main class="container passive-income">
-        <a href="index.html" class="back-link">&larr; Back to all calculators</a>
+    <main class="container passive-income calculator-page">
+        <a href="index.html" class="calculator-back" data-no-swup>&larr; Back to all calculators</a>
 
-        <div class="card calc-container">
-            <header>
-                <h1>Monthly Passive Income Goal Calculator</h1>
-                <p class="sub">Set a monthly income goal and see how much you’d need to invest to reach it.</p>
+        <div class="card calc-container calculator-surface">
+            <header class="calculator-heading">
+                <h1>Monthly passive income goal</h1>
+                <p>Estimate how much to invest to reach a monthly income target.</p>
             </header>
 
             <div class="calc-layout">
-                <section class="card-form" aria-label="Income and investing assumptions">
+                <section class="card-form calculator-inputs" aria-label="Income and investing assumptions">
+                <h2 class="calculator-section-title">Income goal</h2>
                     <div class="field">
                         <label for="inc">Monthly income goal</label>
                         <div class="input-row">
@@ -73,7 +78,17 @@
                             <option value="today">Today’s rupees</option>
                         </select>
                     </div>
-                    <div class="grid fields">
+                    <div class="field">
+                        <div class="range-label">
+                            <label for="yrs">Time to invest</label>
+                            <output id="yrs-out" for="yrs">15 years</output>
+                        </div>
+                        <input id="yrs" type="range" min="1" max="30" value="15">
+                    </div>
+            <details class="calculator-assumptions">
+                    <summary>Return, step-up, and inflation assumptions</summary>
+                    <div class="calculator-assumptions-content">
+                        <div class="grid fields">
                         <div class="field">
                             <label for="yld">Yearly return on corpus</label>
                             <div class="input-row">
@@ -103,19 +118,16 @@
                             </div>
                         </div>
                     </div>
-                    <div class="field">
-                        <div class="range-label">
-                            <label for="yrs">Time to invest</label>
-                            <output id="yrs-out" for="yrs">15 years</output>
-                        </div>
-                        <input id="yrs" type="range" min="1" max="30" value="15">
                     </div>
+                </details>
+
                 </section>
 
-                <section id="results" aria-label="Passive income projections" hidden>
+                <section id="results" aria-label="Passive income projections" hidden class="calculator-result">
                     <div class="headline" aria-live="polite">
                         <h2 id="corpus-label">Corpus needed in year 15</h2>
                         <div class="amount" id="corpus"></div>
+                        <p id="corpus-mode" class="calculator-context"></p>
                         <p id="corpus-detail"></p>
                     </div>
 
@@ -168,9 +180,21 @@
     </main>
 
     <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p>"Financo provides educational information and calculators for informational purposes only. This content is not personalized financial, investment, tax, or legal advice."</p>
+    <footer class="footer site-footer" data-no-swup>
+        <div class="site-footer-inner">
+            <div class="site-footer-top">
+                <a class="site-footer-brand" href="../index.html">
+                    <img src="../assets/financogram-logo.png" alt="" width="32" height="32">
+                    <span>Financogram</span>
+                </a>
+                <nav class="site-footer-links" aria-label="Footer navigation">
+                    <a href="../calculators/index.html">Calculators</a>
+                    <a href="../learn/index.html">Articles</a>
+                    <a href="../about.html">About Me</a>
+                    <a href="../consultancy.html">Book a 1-on-1 session</a>
+                </nav>
+            </div>
+            <p class="site-footer-disclaimer"><span>Financo provides educational information and calculators for informational purposes only. This content is not personalized financial, investment, tax, or legal advice.</span></p>
         </div>
     </footer>
 

@@ -368,80 +368,106 @@
 
     <main id="swup" class="transition-fade">
 
-        <section class="section container" id="popular-tools" style="padding-top: 60px;">
-            <h2 class="section-title" style="font-family: var(--font-display); font-size: clamp(36px, 5vw, 56px); letter-spacing: 0.02em; text-transform: uppercase;">Popular Tools</h2>
-            <div class="grid">
-                <div class="card" data-aos="fade-up" data-aos-duration="600" style="text-align: center;">
-                    <div style="font-size: 2.5rem; margin-bottom: 1rem;">📈</div>
-                    <h3 style="font-family: var(--font-display); font-size: 28px; letter-spacing: 0.02em; text-transform: uppercase; margin-bottom: 0.5rem;">Early SIP Calculator</h3>
-                    <p>Calculate the future value of your Systematic Investment Plan based on your monthly contributions.</p>
-                    <a href="calculators/sip.html" class="btn" style="width: 100%; margin-top: 1rem;">Run the Numbers &rarr;</a>
-                </div>
-                
-                <div class="card" data-aos="fade-up" data-aos-duration="600" style="text-align: center;">
-                    <div style="font-size: 2.5rem; margin-bottom: 1rem;">🏠</div>
-                    <h3 style="font-family: var(--font-display); font-size: 28px; letter-spacing: 0.02em; text-transform: uppercase; margin-bottom: 0.5rem;">Buy vs Rent</h3>
-                    <p>Compare the long-term financial impact of buying a house versus renting and investing the difference.</p>
-                    <a href="calculators/buy-vs-rent.html" class="btn" style="width: 100%; margin-top: 1rem;">Run the Numbers &rarr;</a>
-                </div>
-                
-                <div class="card" data-aos="fade-up" data-aos-duration="600" style="text-align: center;">
-                    <div style="font-size: 2.5rem; margin-bottom: 1rem;">🏖️</div>
-                    <h3 style="font-family: var(--font-display); font-size: 28px; letter-spacing: 0.02em; text-transform: uppercase; margin-bottom: 0.5rem;">Retire Today</h3>
-                    <p>Find out exactly how much you need invested today to quit your job and retire indefinitely.</p>
-                    <a href="calculators/retire-today.html" class="btn" style="width: 100%; margin-top: 1rem;">Run the Numbers &rarr;</a>
-                </div>
-            </div>
+        <section class="popular-tools" id="popular-tools" aria-labelledby="popular-tools-title">
+            <h2 class="popular-tools-title" id="popular-tools-title">Popular tools</h2>
+            <ul class="popular-tools-list">
+                <li>
+                    <a class="popular-tools-link" href="calculators/sip.html" aria-labelledby="popular-sip-title" aria-describedby="popular-sip-description">
+                        <div>
+                            <h3 id="popular-sip-title">Early SIP calculator</h3>
+                            <p id="popular-sip-description">See how your monthly investments could grow over time.</p>
+                        </div>
+                        <span class="popular-tools-arrow" aria-hidden="true">&rarr;</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="popular-tools-link" href="calculators/buy-vs-rent.html" aria-labelledby="popular-buy-title" aria-describedby="popular-buy-description">
+                        <div>
+                            <h3 id="popular-buy-title">Buy vs rent</h3>
+                            <p id="popular-buy-description">Compare buying a home with renting and investing the difference.</p>
+                        </div>
+                        <span class="popular-tools-arrow" aria-hidden="true">&rarr;</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="popular-tools-link" href="calculators/retire-today.html" aria-labelledby="popular-retire-title" aria-describedby="popular-retire-description">
+                        <div>
+                            <h3 id="popular-retire-title">Retire Today calculator</h3>
+                            <p id="popular-retire-description">Estimate how much you’d need invested to retire today.</p>
+                        </div>
+                        <span class="popular-tools-arrow" aria-hidden="true">&rarr;</span>
+                    </a>
+                </li>
+            </ul>
         </section>
 
-        <section class="section container" style="margin-top: 2rem;">
-            <div style="background: var(--bg-card); border-radius: var(--border-radius); padding: 4rem; box-shadow: var(--shadow-sm); border: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; gap: 4rem; flex-wrap: wrap;">
-                <div style="flex: 1; min-width: 300px;">
-                    <div class="filter-chip">Financo Learn</div>
-                    <h2 style="font-family: var(--font-display); font-size: clamp(32px, 4vw, 48px); letter-spacing: 0.02em; text-transform: uppercase; margin-bottom: 1.25rem;">Financial Education That Actually Makes Sense</h2>
-                    <p style="font-size: 1.1rem; margin-bottom: 2rem;">Stop reading boring banking blogs. We break down complex financial concepts into simple, actionable 3-minute guides designed for young professionals.</p>
-                    <a href="learn/index.html" class="btn">Start Reading &rarr;</a>
+        <section class="money-guides" id="money-guides" aria-labelledby="money-guides-title">
+            <div class="money-guides-header">
+                <div>
+                    <h2 id="money-guides-title">Money guides</h2>
+                    <p>Short guides to investing, home ownership, and retirement in Pakistan.</p>
                 </div>
-                <div style="flex: 1; min-width: 300px;">
-                    <div style="display: flex; flex-direction: column; gap: 1rem;">
-                        <a href="learn/invest-in-psx-from-phone.html" class="card" data-aos="fade-up" data-aos-duration="600" style="padding: 1.5rem; display: flex; align-items: center; gap: 1rem; text-decoration: none; border-color: rgba(42, 157, 143, 0.4);">
-                            <div style="background: rgba(42, 157, 143, 0.15); padding: 1rem; border-radius: 12px; font-size: 1.5rem;">📈</div>
+                <a class="money-guides-browse" href="learn/index.html">
+                    Browse all articles <span class="money-guides-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+            </div>
+
+            <div class="money-guides-stories">
+                <a class="money-guides-feature" href="learn/invest-in-psx-from-phone.html" aria-labelledby="featured-guide-title" aria-describedby="featured-guide-description">
+                    <span class="money-guides-time">4 min read</span>
+                    <h3 id="featured-guide-title">Invest in the Pakistan Stock Exchange from your phone</h3>
+                    <p id="featured-guide-description">A step-by-step guide to opening a brokerage account with Nafa.</p>
+                    <span class="money-guides-read" aria-hidden="true">Read the guide <span class="money-guides-arrow">&rarr;</span></span>
+                </a>
+                <ul class="money-guides-list" aria-label="More articles">
+                    <li>
+                        <a href="learn/apni-chhat-apna-ghar.html">
                             <div>
-                                <h4 style="margin: 0; color: var(--text-main); font-weight: 700;">Invest in PSX From Your Phone</h4>
-                                <span style="color: #2A9D8F; font-size: 0.9rem; font-weight: 600;">4 min read &middot; Step-by-step Nafa guide</span>
+                                <h3>Apni Chhat Apna Ghar explained</h3>
+                                <span class="money-guides-time">6 min read</span>
                             </div>
+                            <span class="money-guides-arrow" aria-hidden="true">&rarr;</span>
                         </a>
-                        <a href="learn/apni-chhat-apna-ghar.html" class="card" data-aos="fade-up" data-aos-duration="600" style="padding: 1.5rem; display: flex; align-items: center; gap: 1rem; text-decoration: none;">
-                            <div style="background: rgba(255,255,255,0.08); padding: 1rem; border-radius: 12px; font-size: 1.5rem;">🏠</div>
+                    </li>
+                    <li>
+                        <a href="learn/retirement-planning.html">
                             <div>
-                                <h4 style="margin: 0; color: var(--text-main); font-weight: 700;">Apni Chhat Apna Ghar Explained</h4>
-                                <span style="color: var(--text-muted); font-size: 0.9rem;">6 min read &middot; 0% markup loan</span>
+                                <h3>How to plan your retirement</h3>
+                                <span class="money-guides-time">4 min read</span>
                             </div>
+                            <span class="money-guides-arrow" aria-hidden="true">&rarr;</span>
                         </a>
-                        <a href="learn/retirement-planning.html" class="card" data-aos="fade-up" data-aos-duration="600" style="padding: 1.5rem; display: flex; align-items: center; gap: 1rem; text-decoration: none;">
-                            <div style="background: rgba(255,255,255,0.08); padding: 1rem; border-radius: 12px; font-size: 1.5rem;">🌱</div>
+                    </li>
+                    <li>
+                        <a href="learn/before-investing.html">
                             <div>
-                                <h4 style="margin: 0; color: var(--text-main); font-weight: 700;">How to Plan Your Retirement</h4>
-                                <span style="color: var(--text-muted); font-size: 0.9rem;">4 min read</span>
+                                <h3>5 things to do before investing</h3>
+                                <span class="money-guides-time">3 min read</span>
                             </div>
+                            <span class="money-guides-arrow" aria-hidden="true">&rarr;</span>
                         </a>
-                        <a href="learn/before-investing.html" class="card" data-aos="fade-up" data-aos-duration="600" style="padding: 1.5rem; display: flex; align-items: center; gap: 1rem; text-decoration: none;">
-                            <div style="background: rgba(255,255,255,0.08); padding: 1rem; border-radius: 12px; font-size: 1.5rem;">🛡️</div>
-                            <div>
-                                <h4 style="margin: 0; color: var(--text-main); font-weight: 700;">5 Things Before Investing</h4>
-                                <span style="color: var(--text-muted); font-size: 0.9rem;">3 min read</span>
-                            </div>
-                        </a>
-                    </div>
-                </div>
+                    </li>
+                </ul>
             </div>
         </section>
 
     </main>
 
-    <footer class="footer">
-        <div class="container">
-            <p>"Financo provides educational information and calculators for informational purposes only. This content is not personalized financial, investment, tax, or legal advice."</p>
+    <footer class="footer site-footer" data-no-swup>
+        <div class="site-footer-inner">
+            <div class="site-footer-top">
+                <a class="site-footer-brand" href="index.html">
+                    <img src="assets/financogram-logo.png" alt="" width="32" height="32">
+                    <span>Financogram</span>
+                </a>
+                <nav class="site-footer-links" aria-label="Footer navigation">
+                    <a href="calculators/index.html">Calculators</a>
+                    <a href="learn/index.html">Articles</a>
+                    <a href="about.html">About Me</a>
+                    <a href="consultancy.html">Book a 1-on-1 session</a>
+                </nav>
+            </div>
+            <p class="site-footer-disclaimer"><span>Financo provides educational information and calculators for informational purposes only. This content is not personalized financial, investment, tax, or legal advice.</span></p>
         </div>
     </footer>
 

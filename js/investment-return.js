@@ -129,6 +129,7 @@
         chart.replaceChildren(...entries.map(entry => {
             const bar = document.createElement('div');
             bar.className = 'investment-bar';
+            bar.toggleAttribute('data-mix', Boolean(entry.mix));
             bar.innerHTML = `<span class="investment-bar-name"></span>
                 <div class="investment-bar-track"><div class="investment-bar-fill"></div></div>
                 <span class="investment-bar-value"></span>`;
@@ -136,7 +137,6 @@
             bar.querySelector('.investment-bar-value').textContent = formatShort(entry.value);
             const fill = bar.querySelector('.investment-bar-fill');
             fill.style.setProperty('--asset-size', entry.value / scale * 100 + '%');
-            if (entry.color) fill.style.setProperty('--asset-color', entry.color);
             return bar;
         }));
     }

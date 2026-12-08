@@ -14,48 +14,139 @@
     <link rel="icon" type="image/png" href="assets/favicon.png">
     
     <style>
-        .about-container {
-            max-width: 800px;
-            margin: 0 auto;
-            text-align: center;
+        .about-page {
+            width: calc(100% - 48px);
+            max-width: 1152px;
+            margin-inline: auto;
+            padding-block: 40px 56px;
         }
-        .about-mission {
-            font-size: 1.4rem;
-            color: #FFFFFF;
-            margin-bottom: 2.5rem;
-            line-height: 1.5;
+
+        .about-intro h1 {
+            max-width: 11ch;
+            margin: 0;
+            font-size: clamp(42px, 5.6vw, 76px);
             font-weight: 600;
+            line-height: 1.04;
+            letter-spacing: -0.055em;
         }
-        .about-bio {
-            text-align: left;
-            padding: 3rem;
-            margin-bottom: 2.5rem;
+
+        .about-intro p {
+            max-width: 400px;
+            margin: 16px 0 0;
         }
-        .about-bio h2 {
-            margin-bottom: 1.5rem;
-            color: var(--text-main);
-            font-size: 1.8rem;
+
+        .about-portrait {
+            margin: 24px 0 0;
         }
-        .about-bio p {
-            margin-bottom: 1.25rem;
-            line-height: 1.8;
-            font-size: 1.05rem;
-            color: var(--text-main);
+
+        .about-portrait img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
         }
-        .emoji-list {
-            list-style: none;
-            padding: 0;
-            margin-top: 2rem;
-            text-align: left;
+
+        .about-portrait figcaption {
+            margin-top: 8px;
+            color: var(--text-muted);
+            font-size: 12px;
         }
-        .emoji-list li {
-            font-size: 1.1rem;
-            margin-bottom: 1rem;
-            display: flex;
+
+        .about-details {
+            margin-top: 36px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .about-details section {
+            padding-block: 24px;
+        }
+
+        .about-details section + section {
+            border-top: 1px solid var(--border-color);
+        }
+
+        .about-details h2 {
+            margin: 0 0 12px;
+            font-size: clamp(25px, 3vw, 36px);
+            font-weight: 600;
+            letter-spacing: -0.035em;
+        }
+
+        .about-details p {
+            max-width: 51ch;
+            margin: 0;
+        }
+
+        .about-details p + p {
+            margin-top: 12px;
+        }
+
+        .about-instagram {
+            display: inline-flex;
             align-items: center;
-            gap: 14px;
-            font-weight: 500;
-            color: var(--text-main);
+            gap: 12px;
+            min-height: 44px;
+            margin-top: 8px;
+            padding: 8px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background-color: var(--bg-card);
+            font-size: 14px;
+            transition: background-color 0.2s ease-out;
+        }
+
+        .about-instagram span {
+            color: var(--text-muted);
+            font: 20px/1 system-ui, sans-serif;
+        }
+
+        .about-instagram:hover {
+            background-color: var(--hero-green);
+            opacity: 1;
+        }
+
+        .about-instagram:focus-visible {
+            outline: 2px solid var(--text-main);
+            outline-offset: 4px;
+        }
+
+        @media (min-width: 800px) {
+            .about-page {
+                width: calc(100% - 96px);
+                padding-block: 56px 64px;
+            }
+
+            .about-lead,
+            .about-details {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 56px;
+            }
+
+            .about-lead {
+                align-items: center;
+            }
+
+            .about-intro p {
+                margin-top: 20px;
+                font-size: 18px;
+            }
+
+            .about-portrait {
+                margin: 0;
+            }
+
+            .about-details {
+                margin-top: 48px;
+            }
+
+            .about-details section {
+                padding-block: 28px;
+            }
+
+            .about-details section + section {
+                border-top: 0;
+            }
         }
     </style>
     <meta name="description" content="Financogram provides simple money lessons, financial calculators, and investment guides for the youth of Pakistan.">
@@ -81,77 +172,72 @@
 <body>
 
     <!-- Navigation Bar -->
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Main navigation" data-no-swup>
         <div class="nav-container">
             <a href="index.html" class="logo-brand">
-                <span class="brand-name"><img src="assets/financogram-logo.png" alt="Financogram"></span>
+                <img src="assets/financogram-logo.png" alt="" width="32" height="32">
+                <span>Financogram</span>
             </a>
-            <button class="menu-toggle" id="mobile-menu" aria-label="Toggle Navigation">
-                ☰
+            <button class="menu-toggle" id="mobile-menu" type="button" aria-controls="nav-links" aria-expanded="false" hidden>
+                <span class="menu-toggle-icon" aria-hidden="true"></span>
+                <span class="menu-toggle-label">Menu</span>
             </button>
             <ul class="nav-links" id="nav-links">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="calculators/index.html">Calculators</a></li>
                 <li><a href="learn/index.html">Articles</a></li>
-                <li><a href="about.html">About Me</a></li>
-                <li><a href="consultancy.html" class="nav-session-pill">1-1 Session</a></li>
+                <li><a href="about.html" aria-current="page">About Me</a></li>
+                <li><a href="consultancy.html" class="nav-session-pill">Book a 1-on-1 session <span aria-hidden="true">&rarr;</span></a></li>
             </ul>
         </div>
     </nav>
 
     <!-- Main Content Area -->
-    <main class="container about-container" style="margin-top: 50px; min-height: 60vh; margin-bottom: 80px;">
-        
-        <div class="page-hero-banner">
-            <h1>Teaching What School Never Did</h1>
-            <p>Our mission is to educate the youth of Pakistan about personal finance, investing, and long-term wealth building.</p>
-        </div>
-
-        <div class="card about-bio">
-            <h2 style="font-family: var(--font-display); font-size: 2.2rem; letter-spacing: 0.02em; text-transform: uppercase;">The Story Behind Financogram</h2>
-            <p>
-                Money dictates almost every aspect of our lives, yet the vast majority of us graduate from school without a single lesson on how to manage it. We are taught complex calculus, but we aren't taught how to budget, save, or invest.
-            </p>
-            <p>
-                <strong>Financogram</strong> was built to fix that gap. We believe that financial literacy shouldn't be a privilege reserved for a few. It should be accessible, easy to understand, and highly actionable. By breaking down complex financial concepts into simple, jargon-free lessons, we aim to empower the youth of Pakistan to take control of their financial future.
-            </p>
-
-            <ul class="emoji-list">
-                <li><span style="font-size: 1.5rem;">🇵🇰</span> Teaching finance school never did</li>
-                <li><span style="font-size: 1.5rem;">💰</span> Simple money lessons for beginners</li>
-                <li><span style="font-size: 1.5rem;">📚</span> Breaking down saving & investing</li>
-            </ul>
-        </div>
-
-        <div class="card" style="padding: 3rem; display: flex; gap: 3.5rem; align-items: center; flex-wrap: wrap; margin-bottom: 3rem;">
-            <div style="flex: 1; min-width: 250px; text-align: center;">
-                <img src="assets/founder.jpg" alt="Hassaan bin Jalil" style="width: 100%; max-width: 300px; border-radius: 16px; margin-bottom: 1.25rem; display: inline-block; border: 2px solid rgba(255,255,255,0.2);">
-                <p style="font-size: 1rem; font-weight: 700; color: #FFFFFF; line-height: 1.5; padding: 0 10px;">
-                    Aerospace Engineer turned MBA.<br>Corporate Analyst.<br>Finance Educator.
-                </p>
+    <main class="about-page">
+        <div class="about-lead">
+            <div class="about-intro">
+                <h1>The money lessons school skipped</h1>
+                <p>Financogram helps young Pakistanis learn to budget, save, and invest.</p>
             </div>
-            <div style="flex: 1.8; min-width: 300px;">
-                <h2 style="margin-bottom: 1.25rem; font-family: var(--font-display); font-size: 2.4rem; letter-spacing: 0.02em; text-transform: uppercase;">Meet the Founder</h2>
-                <p style="margin-bottom: 1.25rem; line-height: 1.8; font-size: 1.05rem;">
-                    While I've spent years dealing with complex data and systems, my true passion lies in something much simpler: understanding money. I absolutely love to learn and educate others about personal finance.
-                </p>
-                <p style="line-height: 1.8; font-size: 1.05rem;">
-                    I started Financogram because I realized that the foundational rules of saving, investing, and growing wealth aren't taught in school, leaving millions of smart young people to figure it out the hard way. My goal is to change that.
-                </p>
-            </div>
+            <figure class="about-portrait">
+                <img src="assets/founder.jpg" alt="Hassaan bin Jalil at his desk" width="1024" height="819">
+                <figcaption>Hassaan bin Jalil, founder of Financogram</figcaption>
+            </figure>
         </div>
-        
-        <a href="https://www.instagram.com/financo.gram/" target="_blank" class="btn" style="font-size: 1.05rem; padding: 14px 32px;">
-            Join Our Community on Instagram &rarr;
+
+        <div class="about-details">
+            <section aria-labelledby="about-story">
+                <h2 id="about-story">Why Financogram exists</h2>
+                <p>We learn plenty in school, but most of us leave without knowing how to manage money. Financogram fills that gap with straightforward lessons, calculators, and guides on saving, investing, and building wealth over time.</p>
+            </section>
+            <section aria-labelledby="about-founder">
+                <h2 id="about-founder">Meet the founder</h2>
+                <p>I’m Hassaan bin Jalil, a corporate analyst and finance educator with a background in aerospace engineering and an MBA.</p>
+                <p>I started Financogram to share the money lessons I wish I’d learned sooner and help others get started.</p>
+            </section>
+        </div>
+
+        <a class="about-instagram" href="https://www.instagram.com/financo.gram/" target="_blank" rel="noopener">
+            Follow Financogram on Instagram <span aria-hidden="true">&rarr;</span>
         </a>
-
     </main>
 
     <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p>"Financo provides educational information and calculators for informational purposes only. This content is not personalized financial, investment, tax, or legal advice."</p>
-            
+    <footer class="footer site-footer" data-no-swup>
+        <div class="site-footer-inner">
+            <div class="site-footer-top">
+                <a class="site-footer-brand" href="index.html">
+                    <img src="assets/financogram-logo.png" alt="" width="32" height="32">
+                    <span>Financogram</span>
+                </a>
+                <nav class="site-footer-links" aria-label="Footer navigation">
+                    <a href="calculators/index.html">Calculators</a>
+                    <a href="learn/index.html">Articles</a>
+                    <a href="about.html">About Me</a>
+                    <a href="consultancy.html">Book a 1-on-1 session</a>
+                </nav>
+            </div>
+            <p class="site-footer-disclaimer"><span>Financo provides educational information and calculators for informational purposes only. This content is not personalized financial, investment, tax, or legal advice.</span></p>
         </div>
     </footer>
 

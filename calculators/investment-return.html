@@ -33,34 +33,39 @@
 <body>
 
         <!-- Navigation Bar -->
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Main navigation" data-no-swup>
         <div class="nav-container">
             <a href="../index.html" class="logo-brand">
-                <span class="brand-name"><img src="../assets/financogram-logo.png" alt="Financogram"></span>
+                <img src="../assets/financogram-logo.png" alt="" width="32" height="32">
+                <span>Financogram</span>
             </a>
-            <button class="menu-toggle" id="mobile-menu" aria-label="Toggle Navigation">☰</button>
+            <button class="menu-toggle" id="mobile-menu" type="button" aria-controls="nav-links" aria-expanded="false" hidden>
+                <span class="menu-toggle-icon" aria-hidden="true"></span>
+                <span class="menu-toggle-label">Menu</span>
+            </button>
             <ul class="nav-links" id="nav-links">
                 <li><a href="../index.html">Home</a></li>
-                <li><a href="index.html">Calculators</a></li>
+                <li><a href="index.html" aria-current="location">Calculators</a></li>
                 <li><a href="../learn/index.html">Articles</a></li>
                 <li><a href="../about.html">About Me</a></li>
-                <li><a href="../consultancy.html" class="nav-session-pill">1-1 Session</a></li>
+                <li><a href="../consultancy.html" class="nav-session-pill">Book a 1-on-1 session <span aria-hidden="true">&rarr;</span></a></li>
             </ul>
         </div>
     </nav>
 
     <!-- Main Wrapper (Must use container class and card class) -->
-    <main class="container investment-page">
-        <a href="index.html" class="investment-back">&larr; Back to all calculators</a>
+    <main class="container investment-page calculator-page">
+        <a href="index.html" class="calculator-back" data-no-swup>&larr; Back to all calculators</a>
 
-        <div class="card calc-container">
-            <header class="investment-header">
-                <h1>Investment Return Calculator</h1>
-                <p>See how the same investment could grow across asset classes. Adjust the returns and allocation to compare your own assumptions.</p>
+        <div class="card calc-container calculator-surface">
+            <header class="calculator-heading">
+                <h1>Investment return calculator</h1>
+                <p>Compare how investments could grow across asset classes and check them against inflation.</p>
             </header>
 
             <div class="investment-layout">
-                <section class="investment-inputs" aria-label="Investment inputs">
+                <section class="investment-inputs calculator-inputs" aria-label="Investment inputs">
+                <h2 class="calculator-section-title">Investment inputs</h2>
                     <div class="investment-field">
                         <label for="amt">One-time investment</label>
                         <div class="investment-input">
@@ -93,7 +98,10 @@
                         <div class="investment-ticks" id="ticks" aria-label="Time period shortcuts"></div>
                     </div>
 
-                    <div class="investment-assets">
+                    <details class="calculator-assumptions">
+                    <summary>Asset assumptions and portfolio mix</summary>
+                    <div class="calculator-assumptions-content">
+                        <div class="investment-assets">
                         <h2>Asset classes</h2>
                         <p>Choose assets to compare. The annual return compounds over time. The split allocates your money across the mix.</p>
                         <div class="investment-asset-head" aria-hidden="true">
@@ -107,9 +115,11 @@
                         </label>
                         <div id="total-split" class="investment-allocation" role="status"></div>
                     </div>
+                    </div>
+                </details>
                 </section>
 
-                <section id="results" class="investment-results" aria-labelledby="investment-result-title" hidden>
+                <section id="results" class="investment-results calculator-result" aria-labelledby="investment-result-title" hidden>
                     <div class="headline">
                         <h2 id="investment-result-title">Value after 15 years</h2>
                         <p id="investment-summary"></p>
@@ -149,9 +159,21 @@
     </main>
 
     <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p>"Financo provides educational information and calculators for informational purposes only. This content is not personalized financial, investment, tax, or legal advice."</p>
+    <footer class="footer site-footer" data-no-swup>
+        <div class="site-footer-inner">
+            <div class="site-footer-top">
+                <a class="site-footer-brand" href="../index.html">
+                    <img src="../assets/financogram-logo.png" alt="" width="32" height="32">
+                    <span>Financogram</span>
+                </a>
+                <nav class="site-footer-links" aria-label="Footer navigation">
+                    <a href="../calculators/index.html">Calculators</a>
+                    <a href="../learn/index.html">Articles</a>
+                    <a href="../about.html">About Me</a>
+                    <a href="../consultancy.html">Book a 1-on-1 session</a>
+                </nav>
+            </div>
+            <p class="site-footer-disclaimer"><span>Financo provides educational information and calculators for informational purposes only. This content is not personalized financial, investment, tax, or legal advice.</span></p>
         </div>
     </footer>
 

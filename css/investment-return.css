@@ -361,7 +361,7 @@
 
 .investment-bar-track {
     position: relative;
-    height: 18px;
+    height: 12px;
     background: var(--bg-main);
     border-radius: 4px;
 }
@@ -369,8 +369,12 @@
 .investment-bar-fill {
     height: 100%;
     width: var(--asset-size);
-    background: var(--asset-color, var(--accent-color));
+    background: color-mix(in srgb, var(--hero-green) 55%, var(--text-main));
     border-radius: inherit;
+}
+
+.investment-bar[data-mix] .investment-bar-fill {
+    background: color-mix(in srgb, var(--hero-green) 25%, var(--text-main));
 }
 
 .investment-chart[data-benchmark] .investment-bar-track::after {

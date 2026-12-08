@@ -304,31 +304,38 @@
 <body>
 
         <!-- Navigation Bar -->
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Main navigation" data-no-swup>
         <div class="nav-container">
             <a href="../index.html" class="logo-brand">
-                <span class="brand-name"><img src="../assets/financogram-logo.png" alt="Financogram"></span>
+                <img src="../assets/financogram-logo.png" alt="" width="32" height="32">
+                <span>Financogram</span>
             </a>
-            <button class="menu-toggle" id="mobile-menu" aria-label="Toggle Navigation">☰</button>
+            <button class="menu-toggle" id="mobile-menu" type="button" aria-controls="nav-links" aria-expanded="false" hidden>
+                <span class="menu-toggle-icon" aria-hidden="true"></span>
+                <span class="menu-toggle-label">Menu</span>
+            </button>
             <ul class="nav-links" id="nav-links">
                 <li><a href="../index.html">Home</a></li>
-                <li><a href="index.html">Calculators</a></li>
+                <li><a href="index.html" aria-current="location">Calculators</a></li>
                 <li><a href="../learn/index.html">Articles</a></li>
                 <li><a href="../about.html">About Me</a></li>
-                <li><a href="../consultancy.html" class="nav-session-pill">1-1 Session</a></li>
+                <li><a href="../consultancy.html" class="nav-session-pill">Book a 1-on-1 session <span aria-hidden="true">&rarr;</span></a></li>
             </ul>
         </div>
     </nav>
 
-<div class="calc-wrap">
+<main class="calc-wrap container calculator-page calculator-compact">
+        <a href="index.html" class="calculator-back" data-no-swup>&larr; Back to all calculators</a>
+        <div class="card calc-container calculator-surface">
 
-  <header>
-    <p class="kicker">Financogram &middot; FY 2026-27</p>
-    <h1>Salary tax calculator</h1>
-    <p class="sub">Enter your monthly pay and we'll work out your annual income, your income tax under the Finance Act 2026 slabs, and what actually lands in your account each month.</p>
-  </header>
+  <header class="calculator-heading">
+                <h1>Salary tax calculator</h1>
+                <p>Estimate salary tax and take-home pay under the tax year shown below.</p>
+                <p class="calculator-context">FY 2026–27</p>
+            </header>
 
-  <div class="card-form">
+  <div class="card-form calculator-inputs">
+                <h2 class="calculator-section-title">Salary details</h2>
     <div class="field">
       <label for="monthlyPay">Monthly gross pay</label>
       <div class="input-row">
@@ -338,7 +345,10 @@
       <p class="hint">Your basic pay plus all fixed allowances, before any deductions.</p>
     </div>
 
-    <div class="field">
+    <details class="calculator-assumptions">
+                    <summary>Provident fund and bonus</summary>
+                    <div class="calculator-assumptions-content">
+                        <div class="field">
       <label for="monthlyPF">Monthly provident fund contribution</label>
       <div class="input-row">
         <span class="rs">Rs</span>
@@ -387,13 +397,15 @@
       </select>
       <p class="hint">Which month the bonus actually lands in — used for the month-by-month breakdown below.</p>
     </div>
+                    </div>
+                </details>
   </div>
 
   <button class="calc" onclick="calculate()">Calculate my tax</button>
 
   <div id="results" style="margin-top:20px;">
 
-    <div class="headline">
+    <div class="headline calculator-result">
       <div class="label" id="outMonthlyTaxLabel">Monthly tax on salary</div>
       <div class="amount" id="outMonthlyTax">Rs 0</div>
       <div class="subtext" id="outEffRate">—</div>
@@ -429,12 +441,25 @@
 
   <div class="footer-note">Based on Finance Act 2026 slabs (Tax Year 2027, effective 1 Jul 2026). Withholding under Section 149 is calculated similarly by employers, but your actual monthly deduction may vary slightly if your employer re-estimates annual income mid-year.</div>
 
-</div>
+    </div>
+</main>
 
 <!-- Footer -->
-<footer class="footer">
-    <div class="container">
-        <p>"Financo provides educational information and calculators for informational purposes only. This content is not personalized financial, investment, tax, or legal advice."</p>
+<footer class="footer site-footer" data-no-swup>
+    <div class="site-footer-inner">
+        <div class="site-footer-top">
+            <a class="site-footer-brand" href="../index.html">
+                <img src="../assets/financogram-logo.png" alt="" width="32" height="32">
+                <span>Financogram</span>
+            </a>
+            <nav class="site-footer-links" aria-label="Footer navigation">
+                <a href="../calculators/index.html">Calculators</a>
+                <a href="../learn/index.html">Articles</a>
+                <a href="../about.html">About Me</a>
+                <a href="../consultancy.html">Book a 1-on-1 session</a>
+            </nav>
+        </div>
+        <p class="site-footer-disclaimer"><span>Financo provides educational information and calculators for informational purposes only. This content is not personalized financial, investment, tax, or legal advice.</span></p>
     </div>
 </footer>
 

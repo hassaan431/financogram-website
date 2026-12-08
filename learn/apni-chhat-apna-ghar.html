@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" class="guide-document" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,7 +13,7 @@
     <!-- Link to global styles -->
     <link rel="stylesheet" href="../css/style.css">
 
-    <meta name="description" content="Who qualifies for Punjab’s Apni Chhat Apna Ghar loan, what you repay each month, and how to apply on the official portal. Simple math and a calculator included.">
+    <meta name="description" content="Who can apply, how repayments work, and where to apply for Punjab’s housing loan.">
     <meta name="keywords" content="Apni Chhat Apna Ghar, ACAG, Punjab interest-free loan, house loan Pakistan, Maryam Nawaz housing scheme, PHATA loan, 15 lakh loan">
     <meta property="og:title" content="Apni Chhat Apna Ghar: Punjab’s Rs 15 Lakh Interest-Free House Loan | Financogram">
     <meta property="og:description" content="Eligibility, monthly installment, a repayment calculator and how to apply, from Financogram.">
@@ -21,56 +21,6 @@
     <meta property="og:type" content="article">
 
     <style>
-        .article-container {
-            max-width: 780px;
-            margin: 0 auto;
-        }
-
-        .article-card-main {
-            background: var(--bg-card);
-            border-radius: var(--border-radius);
-            padding: 2.75rem 3rem;
-            border: 1px solid var(--border-color);
-            box-shadow: var(--shadow-md);
-        }
-
-        .article-header {
-            margin-bottom: 2rem;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 2rem;
-        }
-
-        .article-kicker {
-            font-size: 0.85rem;
-            color: #2A9D8F;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            font-weight: 700;
-            margin-bottom: 0.75rem;
-        }
-
-        .article-header h1 {
-            font-family: 'Fraunces', Georgia, serif;
-            font-size: clamp(2rem, 3.8vw, 2.75rem);
-            line-height: 1.18;
-            color: var(--text-main);
-            margin-bottom: 1rem;
-            letter-spacing: -0.02em;
-        }
-
-        .standfirst {
-            font-size: 1.18rem;
-            line-height: 1.6;
-            color: var(--text-muted);
-            margin-bottom: 1.25rem;
-        }
-
-        .meta {
-            font-size: 0.88rem;
-            color: rgba(255, 255, 255, 0.55);
-            margin: 0;
-        }
-
         .article-content h2 {
             font-family: 'Fraunces', Georgia, serif;
             font-size: 1.65rem;
@@ -605,14 +555,74 @@
         }
 
         @media (max-width: 650px) {
-            .article-card-main {
-                padding: 1.75rem 1.25rem;
-            }
-            .article-header h1 {
-                font-size: 2rem;
-            }
             .calc {
                 padding: 20px 16px;
+            }
+        }
+        .guide-page .summary {
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            box-shadow: none;
+        }
+
+        .guide-page .summary h2 {
+            font-family: var(--font-family);
+            font-weight: 600;
+        }
+
+        .acag-source {
+            margin: 8px 0 16px;
+            font-size: 14px;
+        }
+
+        .acag-source a {
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        .guide-page .calc .fields input[type="number"] {
+            min-height: 44px;
+        }
+
+        .guide-page .calc .big div span {
+            text-transform: none;
+            letter-spacing: normal;
+        }
+
+        .guide-page .calc .big div b {
+            font-family: var(--font-family);
+            font-variant-numeric: tabular-nums;
+        }
+
+        @media (max-width: 600px) {
+            .guide-page .calc,
+            .guide-page .calc .results {
+                padding-inline: 12px;
+            }
+
+            .guide-page .calc .row output {
+                font-size: 1.1rem;
+            }
+
+            .guide-page .calc .big {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+
+            .guide-page .calc .big div b {
+                font-size: 1.1rem;
+            }
+
+            .guide-page .tablewrap table {
+                min-width: 0;
+                font-size: 13px;
+            }
+
+            .guide-page .tablewrap :is(th, td) {
+                padding: 8px 6px;
+                font-size: inherit;
+                white-space: normal;
             }
         }
     </style>
@@ -633,39 +643,48 @@
 <body>
 
     <!-- Navigation Bar -->
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Main navigation" data-no-swup>
         <div class="nav-container">
             <a href="../index.html" class="logo-brand">
-                <span class="brand-name"><img src="../assets/financogram-logo.png" alt="Financogram"></span>
+                <img src="../assets/financogram-logo.png" alt="" width="32" height="32">
+                <span>Financogram</span>
             </a>
-            <button class="menu-toggle" id="mobile-menu" aria-label="Toggle Navigation">☰</button>
+            <button class="menu-toggle" id="mobile-menu" type="button" aria-controls="nav-links" aria-expanded="false" hidden>
+                <span class="menu-toggle-icon" aria-hidden="true"></span>
+                <span class="menu-toggle-label">Menu</span>
+            </button>
             <ul class="nav-links" id="nav-links">
                 <li><a href="../index.html">Home</a></li>
                 <li><a href="../calculators/index.html">Calculators</a></li>
-                <li><a href="index.html">Articles</a></li>
+                <li><a href="index.html" aria-current="location">Articles</a></li>
                 <li><a href="../about.html">About Me</a></li>
-                <li><a href="../consultancy.html" class="nav-session-pill">1-1 Session</a></li>
+                <li><a href="../consultancy.html" class="nav-session-pill">Book a 1-on-1 session <span aria-hidden="true">&rarr;</span></a></li>
             </ul>
         </div>
     </nav>
 
     <!-- Main Content Area -->
-    <main class="container article-container" style="margin-top: 40px; min-height: 60vh; margin-bottom: 60px;">
-        
-        <a href="index.html" style="display: inline-flex; align-items: center; gap: 8px; margin-bottom: 24px; font-weight: 600; color: #2A9D8F; text-decoration: none;">&larr; Back to all articles</a>
-        
-        <article class="article-card-main">
-            
-            <header class="article-header">
-                <div class="article-kicker">Housing & Government Schemes</div>
-                <h1>Apni Chhat Apna Ghar: Punjab’s Interest-Free House Loan, Explained</h1>
-                <p class="standfirst">Up to Rs 15 lakh, strictly 0% markup, for citizens who already own a plot. Who qualifies, what you repay, and how to apply on the official portal.</p>
-                <p class="meta">By <strong>Financogram</strong> &nbsp;&middot;&nbsp; Updated 29 October 2026 &nbsp;&middot;&nbsp; 6 min read</p>
+    <main class="guide-page guide-page-wide">
+        <a href="index.html" class="guide-back">&larr; Back to all articles</a>
+
+        <article class="guide-article">
+            <header class="guide-header">
+                <p class="guide-topic">Housing guide</p>
+                <h1>Apni Chhat Apna Ghar explained</h1>
+                <p class="guide-intro">Who can apply, how repayments work, and where to apply for Punjab’s housing loan.</p>
+                <p class="guide-byline">By Financogram <span aria-hidden="true">·</span> Updated <time datetime="2026-10-29">29 October 2026</time> <span aria-hidden="true">·</span> 6 min read</p>
             </header>
+
+            <nav class="guide-jumps" aria-label="In this guide" data-no-swup>
+                <a href="#eligibility">Eligibility</a>
+                <a href="#repay">Repayments</a>
+                <a href="#apply">How to apply</a>
+            </nav>
 
             <!-- Key Summary Box -->
             <section class="summary" aria-labelledby="short">
-                <h2 id="short">The Short Version</h2>
+                <h2 id="short">The short version</h2>
+                <p class="acag-source">Guide updated <time datetime="2026-10-29">29 October 2026</time>. Check the <a href="https://acag.punjab.gov.pk/" target="_blank" rel="noopener">official Punjab application portal</a> for current terms.</p>
                 <dl>
                     <dt>What it is</dt>
                     <dd>An interest-free loan to build a house on a plot you already own. Not a free house, and it doesn’t buy land.</dd>
@@ -675,12 +694,12 @@
                     <dd>No markup, over 9 years. Exactly Rs 13,889 a month on the full Rs 15 lakh.</dd>
                     <dt>Plot size</dt>
                     <dd>Up to 5 marla (city or town), up to 10 marla (village).</dd>
-                    <dt>Official Portal</dt>
-                    <dd><a href="https://acag.punjab.gov.pk/" target="_blank" rel="noopener">acag.punjab.gov.pk</a> (the only authentic site). Official Helpline: <strong>0800-09100</strong>.</dd>
+                    <dt>Official helpline</dt>
+                    <dd><strong>0800-09100</strong></dd>
                 </dl>
             </section>
 
-            <div class="article-content">
+            <div class="article-content guide-body">
                 
                 <h2 id="what">What it is</h2>
                 <p>Many families in Pakistan own a small plot or family land but simply cannot afford the soaring upfront cost of bricks, cement, steel, and labor to construct a house. Commercial bank mortgages typically carry 12% to 22% annual markup, turning a Rs 15 lakh loan into over Rs 25 to 30 lakh in total repayments over a decade.</p>
@@ -694,7 +713,7 @@
 
                 <p>Chief Minister Maryam Nawaz announced the scheme in August 2024, and the first disbursement cheques were handed over on 2 October 2024. By late September 2026, official dashboard metrics indicated that over <strong>212,531 loans</strong> worth roughly <strong>Rs 274 billion</strong> had been disbursed across Punjab—averaging approximately <strong>Rs 12.9 lakh</strong> per loan—with more than 119,800 houses already completed. On 19 October 2026, the Punjab Cabinet approved a fresh allocation of Rs 60 billion to fund an additional 40,000 loans.</p>
 
-                <h2 id="eligibility">Who Can Apply</h2>
+                <h2 id="eligibility" tabindex="-1">Who Can Apply</h2>
                 <ul>
                     <li><strong>Punjab Domicile:</strong> You must be a permanent resident of Punjab (verified via your CNIC).</li>
                     <li><strong>Plot Ownership:</strong> You must be the <strong>sole owner</strong> of a plot up to 5 marla in urban areas or up to 10 marla in rural areas. If the plot was inherited, the official transfer (inteqal/fard) must already be completed in your name.</li>
@@ -707,18 +726,18 @@
                     <p>Documentation across partner agencies shows slight discrepancies regarding the official age brackets (the ACAG portal guide lists ages 21 to 60, whereas one microfinance partner listed ages 18 to 45). Similarly, whether a poverty PMT (Proxy Means Test) score of 60 or below applies strictly to roof repair loans or also to new house builds can be verified via the official helpline at <strong>0800-09100</strong>.</p>
                 </div>
 
-                <h2 id="repay">What You Will Repay</h2>
+                <h2 id="repay" tabindex="-1">What You Will Repay</h2>
                 <p>Because the loan is 100% interest-free, the repayment mathematics is straightforward and predictable:</p>
                 
                 <div class="formula">Monthly Installment = Total Loan Amount &divide; 108 Months (9 Years)</div>
 
-                <div class="tablewrap">
+                <div class="tablewrap" role="region" aria-label="Repayment amounts by loan size" tabindex="0">
                     <table>
                         <thead>
                             <tr>
-                                <th>If You Borrow</th>
-                                <th class="num">Monthly Installment</th>
-                                <th class="num">Total Amount Repaid</th>
+                                <th scope="col">Loan amount</th>
+                                <th scope="col" class="num">Monthly payment</th>
+                                <th scope="col" class="num">Total repaid</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -753,7 +772,7 @@
                 <!-- Interactive Repayment Calculator Component -->
                 <div class="calc" id="calc">
                     <h3>ACAG Repayment & Savings Calculator</h3>
-                    <p class="sub">Drag the slider to adjust your loan amount and see your exact monthly installment compared against commercial bank financing.</p>
+                    <p class="sub">Choose a loan amount to compare estimated monthly payments under the scheme and commercial bank financing.</p>
                     
                     <div>
                         <div class="row">
@@ -827,7 +846,7 @@
                     <figcaption>The official Punjab Government Apni Chhat Apna Ghar portal (acag.punjab.gov.pk). Always check the exact .gov.pk URL to safeguard personal information.</figcaption>
                 </figure>
 
-                <h2 id="apply">Step-by-Step: How to Apply Online</h2>
+                <h2 id="apply" tabindex="-1">Step-by-Step: How to Apply Online</h2>
                 <ol>
                     <li><strong>Visit the Official Portal:</strong> Open your web browser and go to <a href="https://acag.punjab.gov.pk/" target="_blank" rel="noopener"><strong>acag.punjab.gov.pk</strong></a>. Select <em>“Apply for Construction of New House”</em>.</li>
                     <li><strong>Create Your Account:</strong> Register with your full legal name (matching your CNIC), CNIC number, district/tehsil, and mobile number. Confirm your registration using the SMS OTP code sent to your phone.</li>
@@ -909,9 +928,21 @@
     </main>
 
     <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p>"Financogram provides educational information and calculators for informational purposes only. This content is not personalized financial, investment, tax, or legal advice."</p>
+    <footer class="footer site-footer" data-no-swup>
+        <div class="site-footer-inner">
+            <div class="site-footer-top">
+                <a class="site-footer-brand" href="../index.html">
+                    <img src="../assets/financogram-logo.png" alt="" width="32" height="32">
+                    <span>Financogram</span>
+                </a>
+                <nav class="site-footer-links" aria-label="Footer navigation">
+                    <a href="../calculators/index.html">Calculators</a>
+                    <a href="../learn/index.html">Articles</a>
+                    <a href="../about.html">About Me</a>
+                    <a href="../consultancy.html">Book a 1-on-1 session</a>
+                </nav>
+            </div>
+            <p class="site-footer-disclaimer"><span>Financogram provides educational information and calculators for informational purposes only. This content is not personalized financial, investment, tax, or legal advice.</span></p>
         </div>
     </footer>
 

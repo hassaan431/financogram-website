@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" class="guide-document" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,99 +15,6 @@
     <style>
         html, body {
             overflow-x: hidden;
-        }
-
-        .article-container {
-            max-width: 780px;
-            margin: 0 auto;
-            padding: 0 16px;
-        }
-
-        .article-card-main {
-            background: var(--bg-card);
-            padding: 34px 30px;
-            border-radius: 18px;
-            box-shadow: var(--shadow-md);
-            border: 1px solid var(--border-color);
-            word-break: break-word;
-            overflow-wrap: break-word;
-        }
-
-        @media (max-width: 640px) {
-            .article-container {
-                padding: 0 12px;
-            }
-            .article-card-main {
-                padding: 20px 14px;
-            }
-        }
-
-        .article-header {
-            margin-bottom: 1.75rem;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 1.5rem;
-        }
-
-        .article-kicker-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-bottom: 0.75rem;
-        }
-
-        .article-kicker {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            color: #2A9D8F;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            background: rgba(42, 157, 143, 0.12);
-            padding: 4px 10px;
-            border-radius: 999px;
-            border: 1px solid rgba(42, 157, 143, 0.25);
-        }
-
-        .article-channel-tag {
-            font-size: 0.78rem;
-            font-weight: 600;
-            color: #E9C46A;
-            letter-spacing: 0.4px;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .article-header h1 {
-            font-family: 'Fraunces', Georgia, serif;
-            font-size: clamp(1.45rem, 2.8vw, 2rem);
-            color: var(--text-main);
-            margin-bottom: 0.75rem;
-            line-height: 1.22;
-            letter-spacing: -0.015em;
-            word-break: break-word;
-            overflow-wrap: break-word;
-        }
-
-        .standfirst {
-            font-size: 0.98rem;
-            line-height: 1.6;
-            color: var(--text-muted);
-            margin-bottom: 1rem;
-        }
-
-        .meta {
-            font-size: 0.8rem;
-            color: rgba(255, 255, 255, 0.55);
-            margin: 0;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
         }
 
         /* Hero Action Banner / Referral Box */
@@ -371,18 +278,6 @@
             display: flex;
             align-items: center;
             gap: 8px;
-        }
-
-        .checklist-badge {
-            font-size: 0.72rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            background: rgba(233, 196, 106, 0.15);
-            color: #E9C46A;
-            border: 1px solid rgba(233, 196, 106, 0.3);
-            padding: 3px 9px;
-            border-radius: 999px;
         }
 
         .checklist-grid {
@@ -831,19 +726,133 @@
         }
 
         /* Print Styles */
+        .guide-page .referral-banner {
+            margin: 0 0 28px;
+            padding: 16px;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            border-color: var(--border-color);
+            border-radius: 12px;
+            background: var(--bg-card);
+            box-shadow: none;
+        }
+
+        .guide-page .referral-info h2 {
+            margin: 0 0 4px;
+            font-size: 21px;
+            font-weight: 600;
+        }
+
+        .guide-page .referral-info p {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .referral-banner .referral-action-group {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .referral-banner .code-box {
+            grid-column: 1 / -1;
+            width: 100%;
+            padding: 4px 8px 4px 12px;
+            justify-content: space-between;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-main);
+        }
+
+        .referral-banner .code-label,
+        .referral-banner .code-val {
+            color: var(--text-main);
+            text-transform: none;
+            letter-spacing: normal;
+        }
+
+        .referral-banner .code-label {
+            color: var(--text-muted);
+        }
+
+        .referral-banner .btn-copy,
+        .referral-banner .referral-action-group a {
+            min-width: 0;
+            min-height: 44px;
+            justify-content: center;
+            padding: 4px 8px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            box-shadow: none;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .referral-banner .btn-copy {
+            background: var(--bg-card);
+            color: var(--text-main);
+        }
+
+        .referral-banner .btn-download-app {
+            background: #f4f5eb;
+            color: #142c22 !important;
+        }
+
+        .referral-banner .btn-download-app:hover {
+            background: #e8ece1;
+        }
+
+        .guide-page .checklist-card {
+            padding: 16px;
+            border-color: var(--border-color);
+            border-radius: 12px;
+        }
+
+        .guide-page .checklist-card h2 {
+            margin: 0;
+        }
+
+        .guide-page .path-tab-btn {
+            min-height: 44px;
+            border-radius: 8px;
+            white-space: normal;
+        }
+
+        .guide-page .path-tab-btn.active {
+            border-color: var(--text-muted);
+        }
+
+        .guide-page .table-wrap {
+            max-width: 100%;
+        }
+
+        @media (max-width: 479px) {
+            .guide-page .checklist-item {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .guide-page .checklist-target {
+                margin-inline-start: 32px;
+            }
+        }
+
+        @media (min-width: 800px) {
+            .guide-page .referral-banner {
+                grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+                gap: 32px;
+                padding: 24px;
+            }
+        }
+
         @media print {
-            .navbar, .footer, .path-nav, .btn-download-pdf, .toast, a[href="index.html"] {
+            .navbar, .footer, .guide-jumps, .path-nav, .btn-download-pdf, .toast, a[href="index.html"] {
                 display: none !important;
             }
             body {
                 background: #FFFFFF !important;
                 color: #000000 !important;
-            }
-            .article-card-main {
-                border: none !important;
-                box-shadow: none !important;
-                padding: 0 !important;
-                background: transparent !important;
             }
             .referral-banner, .pillar-card, .step-card, .table-wrap, details.faq, .ready-box {
                 background: #F8F9FA !important;
@@ -853,7 +862,7 @@
             h1, h2, h3, h4, .step-title, details.faq summary {
                 color: #000000 !important;
             }
-            .standfirst, p, .step-desc, details.faq p {
+            .guide-intro, p, .step-desc, details.faq p {
                 color: #333333 !important;
             }
             .code-val {
@@ -862,7 +871,7 @@
         }
     </style>
 
-    <meta name="description" content="Step-by-step guide to opening a Pakistan Stock Exchange (PSX) brokerage account on your phone using Nafa. SECP-regulated, CDC custody, with steps for resident and overseas Pakistanis.">
+    <meta name="description" content="How to open a brokerage account with Nafa if you live in Pakistan or abroad.">
     <meta name="keywords" content="PSX, Pakistan Stock Exchange, Nafa, Chase Securities, investing in Pakistan, CGP portal, CDC, NRP, Roshan Digital Account">
     <meta property="og:title" content="Start Investing in the Pakistan Stock Exchange (PSX) From Your Phone | Financo">
     <meta property="og:description" content="A complete walkthrough to investing in Pakistan's top companies directly from your smartphone via Nafa & Chase Securities.">
@@ -885,56 +894,49 @@
 <body>
 
     <!-- Navigation Bar -->
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Main navigation" data-no-swup>
         <div class="nav-container">
             <a href="../index.html" class="logo-brand">
-                <span class="brand-name"><img src="../assets/financogram-logo.png" alt="Financogram"></span>
+                <img src="../assets/financogram-logo.png" alt="" width="32" height="32">
+                <span>Financogram</span>
             </a>
-            <button class="menu-toggle" id="mobile-menu" aria-label="Toggle Navigation">☰</button>
+            <button class="menu-toggle" id="mobile-menu" type="button" aria-controls="nav-links" aria-expanded="false" hidden>
+                <span class="menu-toggle-icon" aria-hidden="true"></span>
+                <span class="menu-toggle-label">Menu</span>
+            </button>
             <ul class="nav-links" id="nav-links">
                 <li><a href="../index.html">Home</a></li>
                 <li><a href="../calculators/index.html">Calculators</a></li>
-                <li><a href="index.html">Articles</a></li>
+                <li><a href="index.html" aria-current="location">Articles</a></li>
                 <li><a href="../about.html">About Me</a></li>
-                <li><a href="../consultancy.html" class="nav-session-pill">1-1 Session</a></li>
+                <li><a href="../consultancy.html" class="nav-session-pill">Book a 1-on-1 session <span aria-hidden="true">&rarr;</span></a></li>
             </ul>
         </div>
     </nav>
 
     <!-- Main Content Area -->
-    <main class="container article-container" style="margin-top: 40px; min-height: 60vh; margin-bottom: 60px;">
-        
-        <a href="index.html" style="display: inline-flex; align-items: center; gap: 8px; margin-bottom: 24px; font-weight: 600; color: #2A9D8F; text-decoration: none;">&larr; Back to all articles</a>
-        
-        <article class="article-card-main">
-            
-            <header class="article-header">
-                <div class="article-kicker-row">
-                    <span class="article-kicker">📊 Exclusive Investor Guide</span>
-                    <a href="https://instagram.com/financo.gram" target="_blank" rel="noopener" class="article-channel-tag">
-                        <span>Instagram:</span> @financo.gram ↗
-                    </a>
-                </div>
-                
-                <h1>Start Investing in the Pakistan Stock Exchange (PSX) From Your Phone</h1>
-                <p class="standfirst">Nafa puts the stock market in your hands. Invest in Pakistan’s top companies straight from your phone in minutes—with full CDC security, SECP compliance, and frictionless onboarding.</p>
-                
-                <div class="meta">
-                    <span>By <strong>Financogram</strong></span>
-                    <span>&bull;</span>
-                    <span>Updated November 2026</span>
-                    <span>&bull;</span>
-                    <span>4 min read</span>
-                    <span>&bull;</span>
-                    <span style="color: #2A9D8F;">Verified SECP/CDC Guidelines</span>
-                </div>
+    <main class="guide-page guide-page-wide">
+        <a href="index.html" class="guide-back">&larr; Back to all articles</a>
+
+        <article class="guide-article">
+            <header class="guide-header">
+                <p class="guide-topic">Investing guide</p>
+                <h1>Open a PSX account from your phone</h1>
+                <p class="guide-intro">How to open a brokerage account with Nafa if you live in Pakistan or abroad.</p>
+                <p class="guide-byline">By Financogram <span aria-hidden="true">·</span> Updated November 2026 <span aria-hidden="true">·</span> 4 min read <span aria-hidden="true">·</span> <a href="https://instagram.com/financo.gram" target="_blank" rel="noopener">@financo.gram</a></p>
             </header>
+
+            <nav class="guide-jumps" aria-label="In this guide" data-no-swup>
+                <a href="#readiness">Checklist</a>
+                <a href="#paths">Account setup</a>
+                <a href="#frequently-asked">FAQs</a>
+            </nav>
 
             <!-- Hero Action / Referral Card -->
             <section class="referral-banner" aria-label="Nafa Download and Referral Box">
                 <div class="referral-info">
-                    <h3>📲 Download Nafa & Open Your Account Today</h3>
-                    <p>Sign up with referral code <strong>9G532N7X</strong> during registration to get started seamlessly with zero account opening fee.</p>
+                    <h2>Nafa app and setup guide</h2>
+                    <p>Download the app or keep a copy of the PDF while you set up your account.</p>
                 </div>
 
                 <div class="referral-action-group">
@@ -943,13 +945,13 @@
                             <span class="code-label">Referral Code</span>
                             <span class="code-val" id="referralCode">9G532N7X</span>
                         </div>
-                        <button class="btn-copy" id="copyBtn" onclick="copyReferralCode()" aria-label="Copy Referral Code">
-                            📋 Copy Code
+                        <button type="button" class="btn-copy" id="copyBtn" onclick="copyReferralCode()">
+                            Copy code
                         </button>
                     </div>
 
                     <a href="https://nafa.com.pk/download" target="_blank" rel="noopener" class="btn-download-app">
-                        Download Nafa App &rarr;
+                        Download app
                     </a>
 
                     <a href="../assets/nafa-psx-account-guide.pdf" download="Nafa-PSX-Account-Opening-Guide-Financo.pdf" class="btn-download-pdf">
@@ -958,24 +960,21 @@
                             <polyline points="7 10 12 15 17 10"></polyline>
                             <line x1="12" y1="15" x2="12" y2="3"></line>
                         </svg>
-                        Download Original PDF Guide
+                        Download PDF
                     </a>
                 </div>
             </section>
 
             <!-- Core Content -->
-            <div class="article-content">
+            <div class="article-content guide-body">
                 
                 <!-- 5-Point Pre-Investing Checklist -->
-                <section class="checklist-card" aria-label="5-Point Pre-Investing Readiness Checklist">
+                <section class="checklist-card" id="readiness" tabindex="-1" aria-labelledby="readiness-title">
                     <div class="checklist-header">
-                        <h2 class="checklist-title" style="margin: 0; font-size: 1.15rem; gap: 8px;">
-                            <span>📋</span> Checklist Before Investing: Are You Ready?
-                        </h2>
-                        <span class="checklist-badge">5 Non-Negotiables</span>
+                        <h2 class="checklist-title" id="readiness-title">Readiness checklist</h2>
                     </div>
                     <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.9rem; line-height: 1.5;">
-                        Investing in equities creates generational wealth, but entering the market unprepared leads to panic-selling during dips. Tap each item to verify your readiness before opening an account:
+                        Use this checklist to review each item before opening an account.
                     </p>
 
                     <div class="checklist-grid">
@@ -1036,7 +1035,7 @@
                     </div>
                 </section>
 
-                <h2>🛡️ Before You Begin: How Nafa Works</h2>
+                <h2>How Nafa works</h2>
                 <p>For decades, investing in the Pakistan Stock Exchange meant visiting a brokerage branch, filling out endless stacks of paperwork, waiting weeks for manual verification, and calling a broker desk on the phone to execute orders. Nafa digitizes the entire experience on your smartphone while preserving institutional-grade safety.</p>
 
                 <div class="pillars-grid">
@@ -1054,14 +1053,14 @@
                 </div>
 
                 <!-- Path Selector / Filter -->
-                <h2 id="paths">📍 Step-by-Step Guide: Choose Your Investor Path</h2>
+                <h2 id="paths" tabindex="-1">Choose your account setup path</h2>
                 <p>Select your profile below to highlight the exact registration flow for your situation:</p>
 
-                <div class="path-nav" role="tablist">
-                    <button class="path-tab-btn active" onclick="filterPath('all', this)">All Paths</button>
-                    <button class="path-tab-btn" onclick="filterPath('path-resident-new', this)">🇵🇰 Resident (New to Stocks)</button>
-                    <button class="path-tab-btn" onclick="filterPath('path-resident-existing', this)">🔄 Resident (Existing Broker)</button>
-                    <button class="path-tab-btn" onclick="filterPath('path-nrp', this)">🌍 Overseas Pakistani (NRP)</button>
+                <div class="path-nav" role="group" aria-label="Account setup paths">
+                    <button class="path-tab-btn active" type="button" aria-pressed="true" aria-controls="path-resident-new path-resident-existing path-nrp" onclick="filterPath('all', this)">All paths</button>
+                    <button class="path-tab-btn" type="button" aria-pressed="false" aria-controls="path-resident-new" onclick="filterPath('path-resident-new', this)">Resident · New investor</button>
+                    <button class="path-tab-btn" type="button" aria-pressed="false" aria-controls="path-resident-existing" onclick="filterPath('path-resident-existing', this)">Resident · Existing broker</button>
+                    <button class="path-tab-btn" type="button" aria-pressed="false" aria-controls="path-nrp" onclick="filterPath('path-nrp', this)">Overseas Pakistani</button>
                 </div>
 
                 <!-- Section 1: Resident Pakistanis -->
@@ -1180,7 +1179,7 @@
                 </div>
 
                 <!-- Quick Summary Cheat Sheet -->
-                <h2 id="cheat-sheet">⚡ Quick Summary Cheat Sheet</h2>
+                <h2 id="cheat-sheet">Account setup at a glance</h2>
                 <p>Not sure which path applies to you? Use this handy quick-reference matrix:</p>
 
                 <div class="table-wrap">
@@ -1263,7 +1262,7 @@
                 </div>
 
                 <!-- Frequently Asked Questions -->
-                <h2>❓ Frequently Asked Questions</h2>
+                <h2 id="frequently-asked" tabindex="-1">Frequently asked questions</h2>
 
                 <details class="faq">
                     <summary>Are my shares safe? What happens if Nafa goes down?</summary>
@@ -1331,91 +1330,82 @@
     </main>
 
     <!-- Toast Component -->
-    <div id="toast" class="toast" role="status" aria-live="polite">
-        <span>✅</span>
-        <span>Referral code <strong>9G532N7X</strong> copied to clipboard!</span>
-    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
     <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p>"Financo provides educational information and calculators for informational purposes only. This content is not personalized financial, investment, tax, or legal advice."</p>
+    <footer class="footer site-footer" data-no-swup>
+        <div class="site-footer-inner">
+            <div class="site-footer-top">
+                <a class="site-footer-brand" href="../index.html">
+                    <img src="../assets/financogram-logo.png" alt="" width="32" height="32">
+                    <span>Financogram</span>
+                </a>
+                <nav class="site-footer-links" aria-label="Footer navigation">
+                    <a href="../calculators/index.html">Calculators</a>
+                    <a href="../learn/index.html">Articles</a>
+                    <a href="../about.html">About Me</a>
+                    <a href="../consultancy.html">Book a 1-on-1 session</a>
+                </nav>
+            </div>
+            <p class="site-footer-disclaimer"><span>Financo provides educational information and calculators for informational purposes only. This content is not personalized financial, investment, tax, or legal advice.</span></p>
         </div>
     </footer>
 
     <script src="../js/main.js"></script>
 
     <script>
-        // Checklist Toggle Logic
-        function toggleChecklistItem(el) {
-            el.classList.toggle('checked');
-            const isChecked = el.classList.contains('checked');
-            el.setAttribute('aria-checked', isChecked ? 'true' : 'false');
-            
-            const allItems = document.querySelectorAll('.checklist-item');
-            const checkedItems = document.querySelectorAll('.checklist-item.checked');
-            if (checkedItems.length === allItems.length) {
-                showToast("🎉 All 5 pre-investing criteria checked! You are ready to onboard.");
+        let toastTimer;
+        let copyTimer;
+
+        function toggleChecklistItem(item) {
+            const checked = item.classList.toggle('checked');
+            item.setAttribute('aria-checked', String(checked));
+            if (checked && !document.querySelector('.checklist-item:not(.checked)')) {
+                showToast('All five checklist items marked complete.');
             }
         }
 
-        // Copy Referral Code logic
-        function copyReferralCode() {
-            const code = "9G532N7X";
-            navigator.clipboard.writeText(code).then(() => {
-                showToast("Referral code " + code + " copied to clipboard!");
-                const copyBtn = document.getElementById("copyBtn");
-                if (copyBtn) {
-                    copyBtn.innerHTML = "✅ Copied!";
-                    setTimeout(() => {
-                        copyBtn.innerHTML = "📋 Copy Code";
-                    }, 2500);
-                }
-            }).catch(err => {
-                showToast("Referral code: " + code);
+        document.getElementById('readiness').addEventListener('keydown', event => {
+            const item = event.target.closest('.checklist-item');
+            if (item && (event.key === ' ' || event.key === 'Enter')) {
+                event.preventDefault();
+                toggleChecklistItem(item);
+            }
+        });
+
+        async function copyReferralCode() {
+            const code = document.getElementById('referralCode').textContent.trim();
+            const button = document.getElementById('copyBtn');
+            try {
+                await navigator.clipboard.writeText(code);
+                showToast('Referral code copied.');
+                button.textContent = 'Copied';
+                clearTimeout(copyTimer);
+                copyTimer = setTimeout(() => { button.textContent = 'Copy code'; }, 2500);
+            } catch {
+                showToast('Copy the referral code manually: ' + code);
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        function filterPath(targetId, selected) {
+            document.querySelectorAll('.path-tab-btn').forEach(button => {
+                const pressed = button === selected;
+                button.classList.toggle('active', pressed);
+                button.setAttribute('aria-pressed', String(pressed));
             });
-        }
-
-        function showToast(msg) {
-            const toast = document.getElementById("toast");
-            if (!toast) return;
-            toast.classList.add("show");
-            setTimeout(() => {
-                toast.classList.remove("show");
-            }, 3000);
-        }
-
-        // Path Filter Tabs logic
-        function filterPath(targetId, btn) {
-            // Update active tab button
-            const buttons = document.querySelectorAll('.path-tab-btn');
-            buttons.forEach(b => b.classList.remove('active'));
-            if (btn) btn.classList.add('active');
-
-            const newResident = document.getElementById('path-resident-new');
-            const existingResident = document.getElementById('path-resident-existing');
-            const nrp = document.getElementById('path-nrp');
-
-            if (targetId === 'all') {
-                if (newResident) newResident.style.display = 'block';
-                if (existingResident) existingResident.style.display = 'block';
-                if (nrp) nrp.style.display = 'block';
-            } else if (targetId === 'path-resident-new') {
-                if (newResident) newResident.style.display = 'block';
-                if (existingResident) existingResident.style.display = 'none';
-                if (nrp) nrp.style.display = 'none';
-                newResident.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            } else if (targetId === 'path-resident-existing') {
-                if (newResident) newResident.style.display = 'none';
-                if (existingResident) existingResident.style.display = 'block';
-                if (nrp) nrp.style.display = 'none';
-                existingResident.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            } else if (targetId === 'path-nrp') {
-                if (newResident) newResident.style.display = 'none';
-                if (existingResident) existingResident.style.display = 'none';
-                if (nrp) nrp.style.display = 'block';
-                nrp.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            const all = targetId === 'all';
+            for (const id of ['path-resident-new', 'path-resident-existing', 'path-nrp']) {
+                document.getElementById(id).hidden = !all && id !== targetId;
             }
+            document.getElementById('path-resident-wrapper').hidden = targetId === 'path-nrp';
         }
     </script>
 

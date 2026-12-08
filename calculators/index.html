@@ -35,157 +35,208 @@
 <body>
 
     <!-- Navigation Bar -->
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Main navigation" data-no-swup>
         <div class="nav-container">
             <a href="../index.html" class="logo-brand">
-                <span class="brand-name"><img src="../assets/financogram-logo.png" alt="Financogram"></span>
+                <img src="../assets/financogram-logo.png" alt="" width="32" height="32">
+                <span>Financogram</span>
             </a>
-            
-            <button class="menu-toggle" id="mobile-menu" aria-label="Toggle Navigation">
-                ☰
+            <button class="menu-toggle" id="mobile-menu" type="button" aria-controls="nav-links" aria-expanded="false" hidden>
+                <span class="menu-toggle-icon" aria-hidden="true"></span>
+                <span class="menu-toggle-label">Menu</span>
             </button>
-
             <ul class="nav-links" id="nav-links">
                 <li><a href="../index.html">Home</a></li>
-                <li><a href="index.html">Calculators</a></li>
+                <li><a href="index.html" aria-current="page">Calculators</a></li>
                 <li><a href="../learn/index.html">Articles</a></li>
                 <li><a href="../about.html">About Me</a></li>
-                <li><a href="../consultancy.html" class="nav-session-pill">1-1 Session</a></li>
+                <li><a href="../consultancy.html" class="nav-session-pill">Book a 1-on-1 session <span aria-hidden="true">&rarr;</span></a></li>
             </ul>
         </div>
     </nav>
 
     <!-- Main Content Area -->
-    <main class="container" style="margin-top: 50px; min-height: 60vh;">
-        
-        <div class="page-hero-banner">
-            <h1>Financial Calculators</h1>
-            <p>Stop guessing. Run the numbers on your retirement, investments, and real estate to make data-driven decisions.</p>
-        </div>
+    <main class="calculator-directory">
+        <h1>Calculators</h1>
+        <p class="calculator-directory-intro">Explore tools for investing, retirement, home buying, and salary tax in Pakistan.</p>
 
-        <!-- Calculators Grid -->
-        <div class="grid" style="margin-bottom: var(--spacing-xl);">
+        <nav class="calculator-directory-topics" aria-label="Jump to a calculator topic">
+            <a href="#investing">Investing <span aria-hidden="true">&darr;</span></a>
+            <a href="#planning">Planning <span aria-hidden="true">&darr;</span></a>
+            <a href="#retirement">Retirement <span aria-hidden="true">&darr;</span></a>
+            <a href="#housing">Housing <span aria-hidden="true">&darr;</span></a>
+            <a href="#tax">Tax <span aria-hidden="true">&darr;</span></a>
+        </nav>
 
-            <div class="card">
-                <span style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); font-weight: 700;">Investing</span>
-                <h3 style="color: #FFFFFF; margin-top: 5px;">Investment Return Calculator</h3>
-                <p>Compare how a lump sum and monthly SIP could grow across assets, a portfolio mix, and an inflation benchmark.</p>
-                <a href="investment-return.html" class="btn btn-outline" style="width: 100%;">Compare Returns</a>
-            </div>
-
-            <div class="card">
-                <span style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); font-weight: 700;">Planning</span>
-                <h3 style="color: #FFFFFF; margin-top: 5px;">Monthly Passive Income Goal Calculator</h3>
-                <p>Estimate the corpus you need for a monthly passive income goal and compare fixed and step-up SIPs.</p>
-                <a href="passive-income-goal.html" class="btn btn-outline" style="width: 100%;">Calculate Income Goal</a>
-            </div>
-
-            <!-- Category: Planning -->
-            <div class="card">
-                <span style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); font-weight: 700;">Planning</span>
-                <h3 style="color: #FFFFFF; margin-top: 5px;">Education SIP</h3>
-                <p>See exactly how much to put away each month to fund university fees, considering inflation and compounding.</p>
-                <a href="education.html" class="btn btn-outline" style="width: 100%;">Calculate</a>
-            </div>
-
-            <!-- Category: Investing -->
-            <div class="card">
-                <!-- Tiny category label above the title -->
-                <span style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); font-weight: 700;">Investing</span>
-                <h3 style="color: #FFFFFF; margin-top: 5px;">Early SIP Calculator</h3>
-                <p>Calculate the future value of your Systematic Investment Plan (SIP) based on your monthly contributions.</p>
-                <a href="sip.html" class="btn btn-outline" style="width: 100%;">Calculate</a>
-            </div>
-
-            <!-- Category: Investing -->
-            <div class="card">
-                <span style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); font-weight: 700;">Investing</span>
-                <h3 style="color: #FFFFFF; margin-top: 5px;">Salary Advance Profit</h3>
-                <p>Find out exactly how much net profit you can earn by investing a lump-sum salary advance.</p>
-                <a href="advance.html" class="btn btn-outline" style="width: 100%;">Calculate</a>
-            </div>
-
-            <!-- Category: Retirement -->
-            <div class="card">
-                <span style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); font-weight: 700;">Retirement</span>
-                <h3 style="color: #FFFFFF; margin-top: 5px;">Step-Up SIP Calculator</h3>
-                <p>Plan your retirement by starting small and increasing your monthly SIP every year.</p>
-                <a href="step-up-retirement.html" class="btn btn-outline" style="width: 100%;">Calculate</a>
-            </div>
-
-            <!-- Category: Retirement -->
-            <div class="card">
-                <span style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); font-weight: 700;">Retirement</span>
-                <h3 style="color: #FFFFFF; margin-top: 5px;">EOBI Pension Calculator</h3>
-                <p>Estimate your monthly EOBI pension, qualification threshold, and minimum wage inflation impact.</p>
-                <a href="eobi.html" class="btn btn-outline" style="width: 100%;">Calculate</a>
-            </div>
-            
-            <!-- Category: Real Estate -->
-            <div class="card">
-                <span style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); font-weight: 700;">Real Estate</span>
-                <h3 style="color: #FFFFFF; margin-top: 5px;">Buy vs Invest & Rent</h3>
-                <p>Compare buying a property versus renting and investing your lump sum in the PSX.</p>
-                <a href="buy-vs-rent.html" class="btn btn-outline" style="width: 100%;">Calculate</a>
-            </div>
-            
-            <!-- Category: Retirement -->
-            <div class="card">
-                <span style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); font-weight: 700;">Retirement</span>
-                <h3 style="color: #FFFFFF; margin-top: 5px;">Lump Sum Retirement</h3>
-                <p>Find out how much you need to invest today as a single one-time amount to fund your retirement.</p>
-                <a href="lumpsum-retirement.html" class="btn btn-outline" style="width: 100%;">Calculate</a>
-            </div>
-
-            <!-- Category: Real Estate -->
-            <div class="card">
-                <span style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); font-weight: 700;">Real Estate</span>
-                <h3 style="color: #FFFFFF; margin-top: 5px;">Mortgage vs Rent</h3>
-                <p>Should you take a mortgage, or rent a house and invest the difference? Find out the math.</p>
-                <a href="mortgage-vs-rent.html" class="btn btn-outline" style="width: 100%;">Calculate</a>
-            </div>
-
-            <!-- Category: Retirement -->
-            <div class="card">
-                <span style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); font-weight: 700;">Retirement</span>
-                <h3 style="color: #FFFFFF; margin-top: 5px;">Retire Today Calculator</h3>
-                <p>Discover how much corpus you need right now to stop working and retire today.</p>
-                <a href="retire-today.html" class="btn btn-outline" style="width: 100%;">Calculate</a>
-            </div>
-
-            <!-- Category: Real Estate -->
-            <div class="card">
-                <span style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); font-weight: 700;">Real Estate</span>
-                <h3 style="color: #FFFFFF; margin-top: 5px;">Cash vs Installments</h3>
-                <p>Compare the financial outcome of buying a house on cash versus paying in installments.</p>
-                <a href="cash-vs-installments.html" class="btn btn-outline" style="width: 100%;">Calculate</a>
-            </div>
-
-            <!-- Category: Real Estate -->
-            <div class="card">
-                <span style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); font-weight: 700;">Real Estate</span>
-                <h3 style="color: #FFFFFF; margin-top: 5px;">PM Apna Ghar Scheme</h3>
-                <p>Calculate your real monthly installments for both phases of the government's 5% subsidized housing loan.</p>
-                <a href="apna-ghar.html" class="btn btn-outline" style="width: 100%;">Calculate</a>
-            </div>
-
-            <!-- Category: Taxation -->
-            <div class="card">
-                <span style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); font-weight: 700;">Taxation</span>
-                <h3 style="color: #FFFFFF; margin-top: 5px;">Salary Tax Calculator</h3>
-                <p>Calculate your annual income tax, net take-home salary, and effective tax rate for FY2026-27.</p>
-                <a href="salary.html" class="btn btn-outline" style="width: 100%;">Calculate</a>
-            </div>
-
-        </div>
-
+        <section class="calculator-directory-group" id="investing" aria-labelledby="investing-title" tabindex="-1">
+            <h2 id="investing-title">Investing</h2>
+            <ul class="calculator-directory-list">
+                <li>
+                    <a class="calculator-directory-link" href="investment-return.html">
+                        <div>
+                            <h3>Investment return</h3>
+                            <p>Compare a lump sum and monthly SIP across assets, portfolios, and inflation.</p>
+                        </div>
+                        <span aria-hidden="true">&rarr;</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="calculator-directory-link" href="sip.html">
+                        <div>
+                            <h3>Early SIP calculator</h3>
+                            <p>Project how your monthly contributions could grow.</p>
+                        </div>
+                        <span aria-hidden="true">&rarr;</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="calculator-directory-link" href="advance.html">
+                        <div>
+                            <h3>Salary advance profit</h3>
+                            <p>Estimate the net return from investing a salary advance.</p>
+                        </div>
+                        <span aria-hidden="true">&rarr;</span>
+                    </a>
+                </li>
+            </ul>
+        </section>
+        <section class="calculator-directory-group" id="planning" aria-labelledby="planning-title" tabindex="-1">
+            <h2 id="planning-title">Planning</h2>
+            <ul class="calculator-directory-list">
+                <li>
+                    <a class="calculator-directory-link" href="passive-income-goal.html">
+                        <div>
+                            <h3>Monthly passive income goal</h3>
+                            <p>Work out how much to invest for a monthly income target.</p>
+                        </div>
+                        <span aria-hidden="true">&rarr;</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="calculator-directory-link" href="education.html">
+                        <div>
+                            <h3>Education SIP</h3>
+                            <p>Estimate your monthly savings target for university fees.</p>
+                        </div>
+                        <span aria-hidden="true">&rarr;</span>
+                    </a>
+                </li>
+            </ul>
+        </section>
+        <section class="calculator-directory-group" id="retirement" aria-labelledby="retirement-title" tabindex="-1">
+            <h2 id="retirement-title">Retirement</h2>
+            <ul class="calculator-directory-list">
+                <li>
+                    <a class="calculator-directory-link" href="step-up-retirement.html">
+                        <div>
+                            <h3>Step-up SIP</h3>
+                            <p>Model a monthly contribution that increases each year.</p>
+                        </div>
+                        <span aria-hidden="true">&rarr;</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="calculator-directory-link" href="eobi.html">
+                        <div>
+                            <h3>EOBI pension</h3>
+                            <p>Estimate your pension and check when you qualify.</p>
+                        </div>
+                        <span aria-hidden="true">&rarr;</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="calculator-directory-link" href="lumpsum-retirement.html">
+                        <div>
+                            <h3>Lump sum retirement</h3>
+                            <p>Estimate the one-time investment needed for retirement.</p>
+                        </div>
+                        <span aria-hidden="true">&rarr;</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="calculator-directory-link" href="retire-today.html">
+                        <div>
+                            <h3>Retire Today</h3>
+                            <p>Estimate how much you’d need invested to retire now.</p>
+                        </div>
+                        <span aria-hidden="true">&rarr;</span>
+                    </a>
+                </li>
+            </ul>
+        </section>
+        <section class="calculator-directory-group" id="housing" aria-labelledby="housing-title" tabindex="-1">
+            <h2 id="housing-title">Housing</h2>
+            <ul class="calculator-directory-list">
+                <li>
+                    <a class="calculator-directory-link" href="buy-vs-rent.html">
+                        <div>
+                            <h3>Buy vs rent</h3>
+                            <p>Compare buying with renting and investing your lump sum.</p>
+                        </div>
+                        <span aria-hidden="true">&rarr;</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="calculator-directory-link" href="mortgage-vs-rent.html">
+                        <div>
+                            <h3>Mortgage vs rent</h3>
+                            <p>Compare taking a mortgage with renting and investing the difference.</p>
+                        </div>
+                        <span aria-hidden="true">&rarr;</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="calculator-directory-link" href="cash-vs-installments.html">
+                        <div>
+                            <h3>Cash vs installments</h3>
+                            <p>Compare paying for a home upfront with paying in installments.</p>
+                        </div>
+                        <span aria-hidden="true">&rarr;</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="calculator-directory-link" href="apna-ghar.html">
+                        <div>
+                            <h3>PM Apna Ghar scheme</h3>
+                            <p>Estimate installments across both phases of the housing loan.</p>
+                        </div>
+                        <span aria-hidden="true">&rarr;</span>
+                    </a>
+                </li>
+            </ul>
+        </section>
+        <section class="calculator-directory-group" id="tax" aria-labelledby="tax-title" tabindex="-1">
+            <h2 id="tax-title">Tax</h2>
+            <ul class="calculator-directory-list">
+                <li>
+                    <a class="calculator-directory-link" href="salary.html">
+                        <div>
+                            <h3>Salary tax</h3>
+                            <p>Estimate income tax, take-home pay, and your effective tax rate.</p>
+                        </div>
+                        <span aria-hidden="true">&rarr;</span>
+                    </a>
+                </li>
+            </ul>
+        </section>
     </main>
 
     <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p>"Financo provides educational information and calculators for informational purposes only. This content is not personalized financial, investment, tax, or legal advice."</p>
-            
+    <footer class="footer site-footer" data-no-swup>
+        <div class="site-footer-inner">
+            <div class="site-footer-top">
+                <a class="site-footer-brand" href="../index.html">
+                    <img src="../assets/financogram-logo.png" alt="" width="32" height="32">
+                    <span>Financogram</span>
+                </a>
+                <nav class="site-footer-links" aria-label="Footer navigation">
+                    <a href="../calculators/index.html">Calculators</a>
+                    <a href="../learn/index.html">Articles</a>
+                    <a href="../about.html">About Me</a>
+                    <a href="../consultancy.html">Book a 1-on-1 session</a>
+                </nav>
+            </div>
+            <p class="site-footer-disclaimer"><span>Financo provides educational information and calculators for informational purposes only. This content is not personalized financial, investment, tax, or legal advice.</span></p>
         </div>
     </footer>
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" class="guide-document" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,34 +13,6 @@
     <link rel="stylesheet" href="../css/style.css">
 
     <style>
-        .article-container {
-            max-width: 760px;
-            margin: 0 auto;
-            background: var(--bg-card);
-            padding: 40px;
-            border-radius: 20px;
-            box-shadow: var(--shadow-md);
-            border: 1px solid var(--border-color);
-        }
-        .article-header {
-            margin-bottom: 2rem;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 2rem;
-        }
-        .article-header h1 {
-            font-family: 'Fraunces', serif;
-            font-size: 2.5rem;
-            color: var(--text-main);
-            margin-bottom: 1rem;
-            line-height: 1.2;
-        }
-        .article-meta {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-weight: 600;
-        }
         .article-content h2 {
             color: #FFFFFF;
             margin-top: 2.5rem;
@@ -109,12 +81,6 @@
         }
     
     @media (max-width: 600px) {
-        .article-container {
-            padding: 20px 16px;
-        }
-        .article-header h1 {
-            font-size: 2rem;
-        }
         .card-form {
             padding: 16px;
         }
@@ -138,8 +104,6 @@
         
         header { margin-bottom: 28px; }
         .kicker { font-size: 13px; font-weight: 600; color: rgba(255, 255, 255, 0.72); margin: 0 0 6px; letter-spacing: 0.02em; text-transform: uppercase; }
-        h1 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 32px; line-height: 1.15; margin: 0 0 8px; color: var(--text-main); }
-        h1 em { font-style: italic; color: #FFFFFF; text-decoration: underline; }
         .sub { font-size: 14.5px; color: var(--text-muted); line-height: 1.5; margin: 0; }
 
         .hero-stat {
@@ -184,11 +148,75 @@
         .stat.gold .value { color: #E9C46A; }
         .stat.stocks .value { color: #FFFFFF; }
         .stat.inflation .value { color: #E76F51; }
-        .stat.inflation .value { color: #E76F51; }
 
         .notes { font-size: 13px; color: var(--text-muted); border-top: 1px solid var(--border-color); padding-top: 16px; line-height: 1.6; }
         .notes p { margin-bottom: 8px; }
         .notes strong { color: var(--text-main); }
+        .chart-figure {
+            margin-bottom: 24px;
+        }
+
+        .chart-figure figcaption {
+            color: var(--text-muted);
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .chart-key {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 16px;
+            list-style: none;
+            padding: 0;
+            margin: 0 0 12px;
+            font-size: 13px;
+        }
+
+        .chart-key li {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0;
+        }
+
+        .chart-key li span {
+            width: 20px;
+            border-top: 2px solid var(--series-color);
+        }
+
+        .chart-key [data-series="gold"] { --series-color: #E9C46A; }
+        .chart-key [data-series="stocks"] { --series-color: #2A9D8F; }
+        .chart-key [data-series="inflation"] { --series-color: #E76F51; }
+        .chart-key [data-dashed="true"] span { border-top-style: dashed; }
+
+        .chart-assumption-heading {
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .guide-page .reset-btn {
+            min-height: 44px;
+        }
+
+        .guide-page .custom-flag {
+            text-transform: none;
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .guide-page .card-form {
+                padding: 16px;
+            }
+
+            .guide-page .chart-box {
+                height: 280px;
+            }
+
+            .guide-page .field {
+                min-width: 0;
+            }
+        }
+
     </style>
 
     <!-- AOS & Alpine.js -->
@@ -207,50 +235,62 @@
 <body>
 
         <!-- Navigation Bar -->
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Main navigation" data-no-swup>
         <div class="nav-container">
             <a href="../index.html" class="logo-brand">
-                <span class="brand-name"><img src="../assets/financogram-logo.png" alt="Financogram"></span>
+                <img src="../assets/financogram-logo.png" alt="" width="32" height="32">
+                <span>Financogram</span>
             </a>
-            <button class="menu-toggle" id="mobile-menu" aria-label="Toggle Navigation">☰</button>
+            <button class="menu-toggle" id="mobile-menu" type="button" aria-controls="nav-links" aria-expanded="false" hidden>
+                <span class="menu-toggle-icon" aria-hidden="true"></span>
+                <span class="menu-toggle-label">Menu</span>
+            </button>
             <ul class="nav-links" id="nav-links">
                 <li><a href="../index.html">Home</a></li>
                 <li><a href="../calculators/index.html">Calculators</a></li>
-                <li><a href="index.html">Articles</a></li>
+                <li><a href="index.html" aria-current="location">Articles</a></li>
                 <li><a href="../about.html">About Me</a></li>
-                <li><a href="../consultancy.html" class="nav-session-pill">1-1 Session</a></li>
+                <li><a href="../consultancy.html" class="nav-session-pill">Book a 1-on-1 session <span aria-hidden="true">&rarr;</span></a></li>
             </ul>
         </div>
     </nav>
 
-    <main class="container" style="margin-top: 40px; margin-bottom: 60px;">
-        <a href="index.html" style="display: inline-block; margin-bottom: 20px;">&larr; Back to all articles</a>
-        
-        <article class="article-container">
-            <header class="article-header">
-                <div class="article-meta">Investing 101</div>
-                <h1>Gold vs Stocks: What 20 Years of Real Pakistani Data Actually Shows</h1>
+    <main class="guide-page">
+        <a href="index.html" class="guide-back">&larr; Back to all articles</a>
+
+        <article class="guide-article">
+            <header class="guide-header">
+                <p class="guide-topic">Investing analysis</p>
+                <h1>Gold vs stocks in Pakistan: 20 years of data</h1>
+                <p class="guide-intro">Compare gold and the KSE-100 over different periods, then explore the same data in the interactive chart.</p>
+                <p class="guide-byline">By Financogram</p>
             </header>
+
+            <nav class="guide-jumps" aria-label="In this guide" data-no-swup>
+                <a href="#comparison">20-year comparison</a>
+                <a href="#inflation">Inflation</a>
+                <a href="#interactive-chart">Interactive chart</a>
+            </nav>
             
-            <div class="article-content">
+            <div class="article-content guide-body">
                 <p>Every family in Pakistan has an opinion on this one. Your uncle swears by gold. Your cousin who "plays the market" swears by stocks. Who's actually right?</p>
                 <p>We pulled 20 years of real numbers — gold prices and the KSE-100 — to find out.</p>
 
-                <h2>The 20-year scoreboard</h2>
+                <h2 id="comparison" tabindex="-1">The 20-year comparison</h2>
                 <p>Put Rs 100,000 into gold in 2005, and by 2025 it's worth roughly <strong>Rs 18.7 lakh</strong>.</p>
                 <p>Put that same Rs 100,000 into the KSE-100 in 2005, and it's worth roughly <strong>Rs 18.2 lakh</strong>.</p>
                 <p>That's basically a tie — about 15–16% a year, either way. If that's all you looked at, you'd conclude it doesn't matter which one you pick.</p>
                 <p>You'd be wrong.</p>
 
-                <h2>Zoom into any 10-year window and the story flips</h2>
-                <p>The 20-year average hides two very different decades:</p>
+                <h2>How the time period changes the comparison</h2>
+                <p>The 20-year average hides differences across shorter periods:</p>
                 <ul>
-                    <li><strong>2010–2020:</strong> stocks grew about <strong>13.8% a year</strong>. Gold managed just <strong>6.4% a year</strong> — it barely moved for long stretches.</li>
-                    <li><strong>2020–2025:</strong> gold roared back with <strong>29.5% a year</strong>, edging out stocks' still-strong <strong>31.8%</strong>.</li>
+                    <li><strong>2010–2020:</strong> stocks grew about <strong>14.0% a year</strong>. Gold managed just <strong>6.4% a year</strong> — it barely moved for long stretches.</li>
+                    <li><strong>2020–2025:</strong> the KSE-100 grew about <strong>31.4% a year</strong> and the article’s gold series grew about <strong>29.4% a year</strong>.</li>
                 </ul>
                 <p>So "gold vs stocks" isn't really a 20-year question. It's a "which decade are you living through" question — and nobody knows that in advance.</p>
 
-                <h2>The one number both of them beat</h2>
+                <h2 id="inflation" tabindex="-1">The inflation benchmark</h2>
                 <p>Here's the actually reassuring part: inflation over the same 20 years needed your money to grow about <strong>10.3% a year</strong> just to keep its value. Both gold and stocks cleared that bar by a wide margin. The real risk in Pakistan has never been "gold vs stocks" — it's <strong>sitting in cash and letting inflation eat it</strong>.</p>
 
                 <h2>What this means for you</h2>
@@ -262,8 +302,8 @@
 
                 
     <div style="margin-top: 40px; padding-top: 40px; border-top: 1px solid var(--border-color);">
-        <h2>Try it yourself</h2>
-        <p style="margin-bottom: 24px;">Drag the time period and watch this play out — pick any window from 2005 to 2025 and see what really happened, not just the smoothed-out average. You can also plug in your own "what if" return assumptions to test different scenarios.</p>
+        <h2 id="interactive-chart" tabindex="-1">Explore the historical data</h2>
+        <p style="margin-bottom: 24px;">Pick a start and end year from 2005 to 2025. The chart starts with historical series. Entering your own annual return switches that series to a hypothetical projection.</p>
         <div class="hero-stat" id="heroStat">Loading…</div>
 
             <div class="card-form">
@@ -283,23 +323,30 @@
                 </div>
             </div>
 
-            <div class="chart-box">
-                <canvas id="chart"></canvas>
-            </div>
+            <figure class="chart-figure">
+                <figcaption id="chart-caption">Historical series use solid lines. Custom projections and the inflation benchmark use dashed lines.</figcaption>
+                <ul class="chart-key" aria-label="Chart legend">
+                    <li data-series="gold"><span></span><strong id="chartGoldLabel">Gold · historical</strong></li>
+                    <li data-series="stocks"><span></span><strong id="chartStocksLabel">KSE-100 · historical</strong></li>
+                    <li data-series="inflation" data-dashed="true"><span></span><strong>Inflation benchmark</strong></li>
+                </ul>
+                <div class="chart-box"><canvas id="chart" role="img" aria-label="Growth of gold, the KSE-100, and the inflation benchmark" aria-describedby="chart-caption"></canvas></div>
+                <p id="chart-unavailable" hidden>The chart couldn’t load. The comparison figures below still update.</p>
+            </figure>
 
             <div class="card-form">
-                <label style="margin-bottom: 12px;">Assumed annual return (auto-filled from real data, editable for what-ifs)</label>
+                <p class="chart-assumption-heading">Annual return assumptions (optional)</p>
                 <div class="controls-row">
                     <div class="field">
                         <div class="rate-inline">
                             <div>
                                 <label for="goldRate">Gold % / yr</label>
-                                <input type="number" id="goldRate" step="0.1">
+                                <input type="number" id="goldRate" step="0.1" aria-describedby="goldActualNote goldFlag">
                             </div>
                             <div style="padding-top: 24px;">
                                 <span class="actual-note" id="goldActualNote"></span>
                                 <br><button type="button" class="reset-btn" id="goldReset">Reset</button>
-                                <span class="custom-flag" id="goldFlag" style="display:none">Custom</span>
+                                <span class="custom-flag" id="goldFlag" style="display:none">Projected</span>
                             </div>
                         </div>
                     </div>
@@ -307,12 +354,12 @@
                         <div class="rate-inline">
                             <div>
                                 <label for="stockRate">Stocks % / yr</label>
-                                <input type="number" id="stockRate" step="0.1">
+                                <input type="number" id="stockRate" step="0.1" aria-describedby="stockActualNote stockFlag">
                             </div>
                             <div style="padding-top: 24px;">
                                 <span class="actual-note" id="stockActualNote"></span>
                                 <br><button type="button" class="reset-btn" id="stockReset">Reset</button>
-                                <span class="custom-flag" id="stockFlag" style="display:none">Custom</span>
+                                <span class="custom-flag" id="stockFlag" style="display:none">Projected</span>
                             </div>
                         </div>
                     </div>
@@ -341,7 +388,7 @@
                 <p><strong>What "actual" means here:</strong> the gold line uses annual average 24K gold price per tola; the stocks line uses KSE-100 year-end close — both from 2005 to 2025. Editing a return % switches that line from real history to a smooth custom projection (dashed), useful for what-if scenarios.</p>
                 <p><strong>On dividends:</strong> unlike the S&P 500 (where the quoted number is price-only), the standard KSE-100 — used here — is a total return index by design. PSX adjusts it for cash dividends, bonus shares and rights issues, so dividend income is already built into these numbers. The price-only version, KSE100PR, is a separate, newer index PSX introduced later.</p>
                 <p><strong>Caveat on gold data:</strong> unlike KSE-100 (PSX official data), there's no single authoritative historical archive for Pakistani gold prices — secondary sources disagree by 10–15% for some years, especially pre-2015. These are directional/consensus averages; verify exact figures against Sarafa Association or Business Recorder archives before quoting a specific year on camera.</p>
-                <p><strong>Sources:</strong> KSE-100 — Pakistan Stock Exchange year-end closes. Gold — market-average 24K tola rates compiled from Pakistani gold-rate trackers. Inflation — Pakistan Bureau of Statistics / World Bank CPI annual averages.</p>
+                <p><strong>Sources:</strong> KSE-100 year-end closes from <a href="https://dps.psx.com.pk/progress-report">Pakistan Stock Exchange</a>, with the <a href="https://www.icmainternational.com/News_Pdf/Monthly_TechnicalUpdates_TSPD_Dec_2020.pdf#page=8">2020</a>, <a href="https://www.brecorder.com/news/40217659/psx-witnesses-bullish-session-on-last-trading-day-of-2022">2022</a>, and <a href="https://www.icmap.com.pk/News_Pdf/Monthly_Technical_Updates_by_TSPD_Dec23-Jan24.pdf#page=8">2023</a> closes cross-checked against dated market reports. Gold — market-average 24K tola rates compiled from Pakistani gold-rate trackers. Inflation — Pakistan Bureau of Statistics / World Bank CPI annual averages.</p>
             </div>
         
     </div>
@@ -358,9 +405,21 @@
         </article>
     </main>
 
-    <footer class="footer">
-        <div class="container">
-            <p>"Financo provides educational information and calculators for informational purposes only. This content is not personalized financial, investment, tax, or legal advice."</p>
+    <footer class="footer site-footer" data-no-swup>
+        <div class="site-footer-inner">
+            <div class="site-footer-top">
+                <a class="site-footer-brand" href="../index.html">
+                    <img src="../assets/financogram-logo.png" alt="" width="32" height="32">
+                    <span>Financogram</span>
+                </a>
+                <nav class="site-footer-links" aria-label="Footer navigation">
+                    <a href="../calculators/index.html">Calculators</a>
+                    <a href="../learn/index.html">Articles</a>
+                    <a href="../about.html">About Me</a>
+                    <a href="../consultancy.html">Book a 1-on-1 session</a>
+                </nav>
+            </div>
+            <p class="site-footer-disclaimer"><span>Financo provides educational information and calculators for informational purposes only. This content is not personalized financial, investment, tax, or legal advice.</span></p>
         </div>
     </footer>
 
@@ -378,7 +437,7 @@
         2005:9556.61, 2006:10040.50, 2007:14075.83, 2008:5865.01, 2009:9386.92,
         2010:12022.46, 2011:11347.66, 2012:16905.33, 2013:25261.14, 2014:32131.28,
         2015:32816.31, 2016:47806.97, 2017:40471.48, 2018:37066.67, 2019:40735.08,
-        2020:43755.38, 2021:44596.07, 2022:40420.45, 2023:64661.78, 2024:115127, 2025:174054
+        2020:44434.80, 2021:44596.07, 2022:40420.45, 2023:62451.04, 2024:115126.90, 2025:174054.32
       };
 
       var CPI_RATE = {
@@ -478,13 +537,16 @@
         };
       }
 
-      function render(){
-        var d = buildSeries();
+      function drawComparison(d) {
+        const unavailable = typeof Chart === 'undefined';
+        els.canvas.parentElement.hidden = unavailable;
+        document.getElementById('chart-unavailable').hidden = !unavailable;
+        if (unavailable) return;
 
         var ctx = els.canvas.getContext('2d');
         var datasets = [
           {
-            label: 'Gold' + (d.goldUsingActual ? '' : ' (custom rate)'),
+            label: 'Gold' + (d.goldUsingActual ? ' (historical)' : ' (projected)'),
             data: d.gold,
             borderColor: '#E9C46A',
             backgroundColor: '#E9C46A',
@@ -498,7 +560,7 @@
             fill: false
           },
           {
-            label: 'Stocks (KSE-100)' + (d.stockUsingActual ? '' : ' (custom rate)'),
+            label: 'KSE-100' + (d.stockUsingActual ? ' (historical)' : ' (projected)'),
             data: d.stock,
             borderColor: '#2A9D8F',
             backgroundColor: '#2A9D8F',
@@ -510,7 +572,7 @@
             fill: false
           },
           {
-            label: 'Just keeping up with inflation',
+            label: 'Inflation benchmark',
             data: d.inflation,
             borderColor: '#E76F51',
             backgroundColor: '#E76F51',
@@ -522,52 +584,6 @@
           }
         ];
 
-        // Custom plugin to draw legend natively since we hid the Chart.js one
-        const customLegend = {
-            id: 'customLegend',
-            afterDraw: (chart) => {
-                const ctx = chart.ctx;
-                ctx.save();
-                ctx.font = "12px Inter";
-                ctx.fillStyle = getComputedStyle(document.body).getPropertyValue('--text-muted').trim() || "#888";
-                
-                // Manual Legend Drawing
-                const drawLegendItem = (x, y, color, label, dashed) => {
-                    ctx.beginPath();
-                    if(dashed) ctx.setLineDash([4, 4]);
-                    ctx.moveTo(x, y-4);
-                    ctx.lineTo(x + 20, y-4);
-                    ctx.strokeStyle = color;
-                    ctx.lineWidth = 3;
-                    ctx.stroke();
-                    ctx.setLineDash([]);
-                    
-                    ctx.fillText(label, x + 28, y);
-                    return x + 28 + ctx.measureText(label).width + 20;
-                };
-
-                const width = chart.width;
-                const height = chart.height;
-                
-                // Responsive legend positioning
-                if (width < 400) {
-                    let startX = 10;
-                    drawLegendItem(startX, height - 24, '#E9C46A', 'Gold', !d.goldUsingActual);
-                    drawLegendItem(startX + 100, height - 24, '#2A9D8F', 'Stocks', !d.stockUsingActual);
-                    drawLegendItem(startX, height - 6, '#E76F51', 'Inflation', true);
-                } else {
-                    let startX = width / 2 - 160; 
-                    if (startX < 10) startX = 10;
-                    let curX = startX;
-                    curX = drawLegendItem(curX, height - 10, '#E9C46A', 'Gold', !d.goldUsingActual);
-                    curX = drawLegendItem(curX, height - 10, '#2A9D8F', 'Stocks (KSE-100)', !d.stockUsingActual);
-                    drawLegendItem(curX, height - 10, '#E76F51', 'Inflation', true);
-                }
-
-                ctx.restore();
-            }
-        };
-
         if(chart){ chart.destroy(); }
         Chart.defaults.color = getComputedStyle(document.body).getPropertyValue('--text-muted').trim() || "#888";
         Chart.defaults.font.family = 'Inter';
@@ -575,13 +591,9 @@
         chart = new Chart(ctx, {
           type: 'line',
           data: { labels: d.years, datasets: datasets },
-          plugins: [customLegend],
           options: {
             responsive: true,
             maintainAspectRatio: false,
-            layout: {
-                padding: { bottom: window.innerWidth < 400 ? 50 : 30 }
-            },
             interaction: { mode: 'index', intersect: false },
             plugins: {
               legend: { display: false },
@@ -617,17 +629,32 @@
           }
         });
 
+      }
+
+      function updateChartKey(id, label, historical) {
+        const entry = document.getElementById(id);
+        entry.textContent = label + (historical ? ' · historical' : ' · projected');
+        entry.parentElement.dataset.dashed = String(!historical);
+      }
+
+      function render(){
+        var d = buildSeries();
+        updateChartKey('chartGoldLabel', 'Gold', d.goldUsingActual);
+        updateChartKey('chartStocksLabel', 'KSE-100', d.stockUsingActual);
+        drawComparison(d);
+
         var goldEnd = d.gold[d.gold.length-1];
         var stockEnd = d.stock[d.stock.length-1];
-        els.hero.innerHTML =
-          fmtPKR(state.investment) + ' put into <span class="g">gold</span> in ' + state.startYear +
-          ' would be worth <b class="g">' + fmtLakhCrore(goldEnd) + '</b> by ' + state.endYear +
-          '. The same amount in <span class="s">PSX stocks</span> (KSE-100)? <b class="s">' + fmtLakhCrore(stockEnd) + '</b>.';
+        const goldMode = d.goldUsingActual ? 'historical' : 'projected';
+        const stockMode = d.stockUsingActual ? 'historical' : 'projected';
+        els.hero.innerHTML = fmtPKR(state.investment) + ' from ' + state.startYear + ' to ' + state.endYear +
+          ': <span class="g">Gold</span> <b class="g">' + fmtLakhCrore(goldEnd) + '</b> (' + goldMode +
+          '), <span class="s">KSE-100</span> <b class="s">' + fmtLakhCrore(stockEnd) + '</b> (' + stockMode + ').';
 
         if(!state.goldDirty) els.goldRate.value = (d.goldAuto*100).toFixed(1);
         if(!state.stockDirty) els.stockRate.value = (d.stockAuto*100).toFixed(1);
-        els.goldActualNote.textContent = 'actual: ' + fmtPct(d.goldAuto);
-        els.stockActualNote.textContent = 'actual: ' + fmtPct(d.stockAuto);
+        els.goldActualNote.textContent = 'Historical CAGR: ' + fmtPct(d.goldAuto);
+        els.stockActualNote.textContent = 'Historical CAGR: ' + fmtPct(d.stockAuto);
         els.goldFlag.style.display = state.goldDirty ? 'inline' : 'none';
         els.stockFlag.style.display = state.stockDirty ? 'inline' : 'none';
 
@@ -635,10 +662,10 @@
         var realStock = (1+d.stockRate)/(1+d.cpiAuto) - 1;
 
         els.sumGoldValue.textContent = fmtPKR(goldEnd);
-        els.sumGoldSub.textContent = 'CAGR ' + fmtPct(d.goldRate) + ' · real return ' + fmtPct(realGold) + ' above inflation';
+        els.sumGoldSub.textContent = 'CAGR ' + fmtPct(d.goldRate) + ' · real return ' + fmtPct(realGold) + ' after inflation';
 
         els.sumStockValue.textContent = fmtPKR(stockEnd);
-        els.sumStockSub.textContent = 'CAGR ' + fmtPct(d.stockRate) + ' · real return ' + fmtPct(realStock) + ' above inflation (dividends included)';
+        els.sumStockSub.textContent = 'CAGR ' + fmtPct(d.stockRate) + ' · real return ' + fmtPct(realStock) + ' after inflation';
 
         els.sumInflValue.textContent = fmtPKR(d.inflation[d.inflation.length-1]);
         els.sumInflSub.textContent = 'CAGR ' + fmtPct(d.cpiAuto) + ' · what it took just to stand still';

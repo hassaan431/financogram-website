@@ -52,6 +52,7 @@
         write('yrs-out', years + (years === 1 ? ' year' : ' years'));
         write('corpus-label', 'Corpus needed in year ' + years);
         write('corpus', available ? formatMoney(corpus) : unavailable);
+        write('corpus-mode', isToday ? 'Income goal entered in today’s rupees' : 'Income goal entered in future rupees');
         let detail = 'To earn ' + formatMoney(goal) + ' a month at ' + yieldRate + '% a year.';
         if (yieldRate === 0) detail = 'Enter a yearly return above 0% to calculate the required corpus.';
         else if (!available) detail = 'These inputs produce a projection outside the calculator’s range.';

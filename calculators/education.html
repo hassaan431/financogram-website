@@ -460,37 +460,52 @@
 <body>
 
     <!-- Navigation Bar -->
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Main navigation" data-no-swup>
         <div class="nav-container">
             <a href="../index.html" class="logo-brand">
-                <span class="brand-name"><img src="../assets/financogram-logo.png" alt="Financogram"></span>
+                <img src="../assets/financogram-logo.png" alt="" width="32" height="32">
+                <span>Financogram</span>
             </a>
-            <button class="menu-toggle" id="mobile-menu" aria-label="Toggle Navigation">☰</button>
+            <button class="menu-toggle" id="mobile-menu" type="button" aria-controls="nav-links" aria-expanded="false" hidden>
+                <span class="menu-toggle-icon" aria-hidden="true"></span>
+                <span class="menu-toggle-label">Menu</span>
+            </button>
             <ul class="nav-links" id="nav-links">
                 <li><a href="../index.html">Home</a></li>
-                <li><a href="index.html">Calculators</a></li>
+                <li><a href="index.html" aria-current="location">Calculators</a></li>
                 <li><a href="../learn/index.html">Articles</a></li>
                 <li><a href="../about.html">About Me</a></li>
-                <li><a href="../consultancy.html" class="nav-session-pill">1-1 Session</a></li>
+                <li><a href="../consultancy.html" class="nav-session-pill">Book a 1-on-1 session <span aria-hidden="true">&rarr;</span></a></li>
             </ul>
         </div>
     </nav>
 
     <!-- Main Content Area -->
-    <main class="container" style="margin-top: 40px; margin-bottom: 60px;">
-        <div class="calc-wrapper">
-            <a href="index.html" style="display: inline-block; margin-bottom: 20px; color: var(--text-muted); font-weight: 500;">&larr; Back to all calculators</a>
+    <main class="container calculator-page">
+        <a href="index.html" class="calculator-back" data-no-swup>&larr; Back to all calculators</a>
 
-            <header class="calc-hero">
-                <p class="kicker">Financogram &middot; Education Planning</p>
-                <h1>What will it take to send them to university?</h1>
-                <p>Set today's semester fee, pick where you'll invest, and see exactly how much to put away each month — starting now, so compounding does most of the work.</p>
+        <div class="calc-wrapper card calc-container calculator-surface">
+
+
+            <header class="calculator-heading">
+                <h1>Education SIP calculator</h1>
+                <p>Estimate the monthly savings needed to cover future university fees.</p>
             </header>
+
+            <div class="warn" id="warn">Not enough time left for a monthly plan — showing the lump sum you'd need to invest today instead.</div>
+            <div class="results-top calculator-result">
+                        <p class="results-label">Put away every month, starting today</p>
+                        <p class="hero-number" id="sip-out">Rs. 0<small>/month</small></p>
+                        <p class="hero-sub" id="sip-sub">This grows at your chosen return until the first semester is due, then keeps working while you draw it down.</p>
+
+
+                    </div>
 
             <div class="calc-grid">
 
                 <!-- INPUTS CARD -->
-                <div class="inputs-card" id="inputs-card">
+                <div class="inputs-card calculator-inputs" id="inputs-card">
+                <h2 class="calculator-section-title">Education costs</h2>
 
                     <div class="field">
                         <label for="fee">Semester fee today</label>
@@ -516,7 +531,10 @@
                         </div>
                     </div>
 
-                    <div class="field">
+                    <details class="calculator-assumptions">
+                    <summary>Inflation, returns, and other costs</summary>
+                    <div class="calculator-assumptions-content">
+                        <div class="field">
                         <label for="inflation">Expected fee inflation</label>
                         <div class="input-row">
                             <input type="number" id="inflation" value="7" min="0" step="0.5">
@@ -558,18 +576,17 @@
                             <input type="number" id="initial" value="0" min="0" step="1000">
                         </div>
                     </div>
+                    </div>
+                </details>
 
                 </div>
 
                 <!-- RESULTS COLUMN -->
                 <div>
-                    <div class="warn" id="warn">Not enough time left for a monthly plan — showing the lump sum you'd need to invest today instead.</div>
 
-                    <div class="results-top">
-                        <p class="results-label">Put away every month, starting today</p>
-                        <p class="hero-number" id="sip-out">Rs. 0<small>/month</small></p>
-                        <p class="hero-sub" id="sip-sub">This grows at your chosen return until the first semester is due, then keeps working while you draw it down.</p>
 
+
+                    <div class="calculator-result calculator-result-detail">
                         <div class="stat-row">
                             <div class="stat">
                                 <div class="k">You'll invest in total</div>
@@ -584,8 +601,7 @@
                         <div class="alt-path">
                             <span class="txt">Prefer one lump sum instead of monthly?</span>
                             <span class="num" id="lumpsum-out">Rs. 0</span>
-                        </div>
-                    </div>
+                        </div></div>
 
                     <details class="table-card">
                         <summary>Semester-by-semester fee breakdown</summary>
@@ -621,9 +637,21 @@
     </main>
 
     <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p>"Financo provides educational information and calculators for informational purposes only. This content is not personalized financial, investment, tax, or legal advice."</p>
+    <footer class="footer site-footer" data-no-swup>
+        <div class="site-footer-inner">
+            <div class="site-footer-top">
+                <a class="site-footer-brand" href="../index.html">
+                    <img src="../assets/financogram-logo.png" alt="" width="32" height="32">
+                    <span>Financogram</span>
+                </a>
+                <nav class="site-footer-links" aria-label="Footer navigation">
+                    <a href="../calculators/index.html">Calculators</a>
+                    <a href="../learn/index.html">Articles</a>
+                    <a href="../about.html">About Me</a>
+                    <a href="../consultancy.html">Book a 1-on-1 session</a>
+                </nav>
+            </div>
+            <p class="site-footer-disclaimer"><span>Financo provides educational information and calculators for informational purposes only. This content is not personalized financial, investment, tax, or legal advice.</span></p>
         </div>
     </footer>
 

@@ -1,27 +1,29 @@
-// Wait for the HTML document to be fully loaded before running the script
-document.addEventListener('DOMContentLoaded', function() {
-    
-    // Find the mobile menu button (hamburger) and the navigation links in the HTML
-    const mobileMenuBtn = document.getElementById('mobile-menu');
-    const navLinks = document.getElementById('nav-links');
+document.addEventListener('DOMContentLoaded', () => {
+    const toggle = document.querySelector('.navbar #mobile-menu');
+    if (!toggle) return;
 
-    // When the user clicks the mobile menu button
-    if (mobileMenuBtn && navLinks) {
-        mobileMenuBtn.addEventListener('click', function() {
-            
-            // Toggle (add/remove) the 'active' class. 
-            // In our CSS, the 'active' class makes the menu visible.
-            navLinks.classList.toggle('active');
-            
-            // Change the icon from a hamburger (☰) to an X (✕) when opened
-            if (navLinks.classList.contains('active')) {
-                mobileMenuBtn.innerHTML = '✕';
-            } else {
-                mobileMenuBtn.innerHTML = '☰';
-            }
-        });
-    }
+    const navigation = toggle.closest('.navbar');
+    const label = toggle.querySelector('.menu-toggle-label');
+    const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+    const setOpen = open => {
+        toggle.setAttribute('aria-expanded', String(open));
+        label.textContent = open ? 'Close' : 'Menu';
+    };
 
+    toggle.addEventListener('click', () => setOpen(!isOpen()));
+    navigation.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && isOpen()) {
+            event.preventDefault();
+            setOpen(false);
+            toggle.focus();
+        }
+    });
+    window.matchMedia('(min-width: 800px)').addEventListener('change', () => setOpen(false));
+    window.addEventListener('pageshow', event => {
+        if (event.persisted) setOpen(false);
+    });
+
+    toggle.hidden = false;
 });
 
 // Unified Theme Enforcement (Strict Pakistan Green & Pure White)

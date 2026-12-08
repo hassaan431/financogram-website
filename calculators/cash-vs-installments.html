@@ -215,7 +215,6 @@
 
   .chart-panel canvas{max-height:360px;}
 
-  footer{text-align:center;color:var(--muted);font-size:12px;margin-top:8px;}
   a.src{color:var(--teal);text-decoration:none;}
 </style>
 
@@ -235,32 +234,45 @@
 <body>
 
         <!-- Navigation Bar -->
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Main navigation" data-no-swup>
         <div class="nav-container">
             <a href="../index.html" class="logo-brand">
-                <span class="brand-name"><img src="../assets/financogram-logo.png" alt="Financogram"></span>
+                <img src="../assets/financogram-logo.png" alt="" width="32" height="32">
+                <span>Financogram</span>
             </a>
-            <button class="menu-toggle" id="mobile-menu" aria-label="Toggle Navigation">☰</button>
+            <button class="menu-toggle" id="mobile-menu" type="button" aria-controls="nav-links" aria-expanded="false" hidden>
+                <span class="menu-toggle-icon" aria-hidden="true"></span>
+                <span class="menu-toggle-label">Menu</span>
+            </button>
             <ul class="nav-links" id="nav-links">
                 <li><a href="../index.html">Home</a></li>
-                <li><a href="index.html">Calculators</a></li>
+                <li><a href="index.html" aria-current="location">Calculators</a></li>
                 <li><a href="../learn/index.html">Articles</a></li>
                 <li><a href="../about.html">About Me</a></li>
-                <li><a href="../consultancy.html" class="nav-session-pill">1-1 Session</a></li>
+                <li><a href="../consultancy.html" class="nav-session-pill">Book a 1-on-1 session <span aria-hidden="true">&rarr;</span></a></li>
             </ul>
         </div>
     </nav>
 
 
-<main id="swup" class="wrap transition-fade">
+<main id="swup" class="wrap transition-fade container calculator-page">
+        <a href="index.html" class="calculator-back" data-no-swup>&larr; Back to all calculators</a>
+        <div class="card calc-container calculator-surface">
 
-  <header>
-    <p class="eyebrow">Financogram · Calculator</p>
-    <h1>Cash vs. Installments</h1>
-    <p class="sub">Pay for a house outright, or put down a deposit, finance the rest, and invest what's left in PSX? Change any number below and watch all three outcomes update.</p>
-  </header>
+  <header class="calculator-heading">
+                <h1>Cash vs installments</h1>
+                <p>Compare paying upfront with financing the purchase and investing the cash you keep.</p>
+            </header>
 
-  <div class="panel">
+  <section class="calculator-result" aria-labelledby="cash-result-period">
+    <h2 class="calculator-section-title" id="cash-result-period">Projected wealth</h2>
+    <div class="calculator-quick-comparison">
+      <div><span>Pay upfront</span><strong id="quickCash"></strong></div>
+      <div><span>Pay in installments</span><strong id="quickInstallments"></strong></div>
+    </div>
+  </section>
+
+  <div class="panel calculator-inputs">
     <h2>Your numbers</h2>
     <div class="grid-inputs">
       <div class="field">
@@ -276,7 +288,13 @@
         <label for="tenure">Tenure (years)</label>
         <input type="number" id="tenure" value="20" min="1" max="30" step="1">
       </div>
-      <div class="field">
+
+    </div>
+
+    <details class="calculator-assumptions">
+            <summary>Returns and financing assumptions</summary>
+            <div class="calculator-assumptions-content">
+              <div class="field">
         <label for="houseApp">House appreciation (%/yr)</label>
         <input type="number" id="houseApp" value="10" step="0.1">
       </div>
@@ -284,9 +302,6 @@
         <label for="psxReturn">PSX return (%/yr)</label>
         <input type="number" id="psxReturn" value="15" step="0.1">
       </div>
-    </div>
-
-    <div class="grid-inputs" style="margin-top:16px;">
       <div class="kibor-row" style="grid-column:1/-1;max-width:420px;">
         <div class="field">
           <label for="kibor">1-yr KIBOR (%/yr)</label>
@@ -301,6 +316,7 @@
         </div>
       </div>
     </div>
+        </details>
 
     <p style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border-color);font-size:12.5px;color:var(--muted);">
       Every installment below is paid straight out of the PSX pot — not from income. If the pot can't keep up, the shortfall is subtracted from total wealth.
@@ -309,15 +325,33 @@
 
   <div class="insight" id="insightBox"></div>
 
-  <div class="cards" id="cardsWrap"></div>
+  <div class="cards calculator-comparison" id="cardsWrap"></div>
 
   <div class="panel chart-panel">
     <h2>Wealth over time</h2>
-    <canvas id="wealthChart"></canvas>
-  </main>
+    <p class="calculator-context">Both scenarios use the same starting capital and comparison period.</p>
+    <canvas id="wealthChart" role="img" aria-label="Projected wealth over time for paying upfront and financing the purchase"></canvas>
+  </div>
+    </div>
+</main>
 
-<footer>Illustrative model for content use — not financial advice. Adjust every figure to match the story you're telling.</footer>
-</div>
+<footer class="footer site-footer" data-no-swup>
+        <div class="site-footer-inner">
+            <div class="site-footer-top">
+                <a class="site-footer-brand" href="../index.html">
+                    <img src="../assets/financogram-logo.png" alt="" width="32" height="32">
+                    <span>Financogram</span>
+                </a>
+                <nav class="site-footer-links" aria-label="Footer navigation">
+                    <a href="../calculators/index.html">Calculators</a>
+                    <a href="../learn/index.html">Articles</a>
+                    <a href="../about.html">About Me</a>
+                    <a href="../consultancy.html">Book a 1-on-1 session</a>
+                </nav>
+            </div>
+            <p class="site-footer-disclaimer"><span>Illustrative model for content use — not financial advice. Adjust every figure to match the story you're telling.</span></p>
+        </div>
+    </footer>
 
 <script src="../js/main.js"></script>
 <script data-swup-reload-script>
@@ -442,7 +476,7 @@ function cashCardHTML(r, tenureYears, totalCapital){
 function buildInsight(cash, b, tenureYears, rateB){
   if(b.depletionMonth){
     const worse = b.finalTotal < cash.finalTotal;
-    return `The installment here comes straight out of the PSX pot — nothing from income. At today's market rate (${rateB.toFixed(1)}%), the installment outpaces the pot's growth from month one — it runs dry in <b>Year ${(b.depletionMonth/12).toFixed(1)}</b>, and the <b>${fmtPKR(b.shortfall)}</b> still owed after that comes off the top. Final wealth: <b>${fmtPKR(b.finalTotal)}</b> — ${worse ? `<b>worse than just paying cash</b> (${fmtPKR(cash.finalTotal)})` : `still ahead of cash (${fmtPKR(cash.finalTotal)})`}.`;
+    return `The installment here comes straight out of the PSX pot — nothing from income. At the assumed market rate (${rateB.toFixed(1)}%), the installment outpaces the pot's growth from month one — it runs dry in <b>Year ${(b.depletionMonth/12).toFixed(1)}</b>, and the <b>${fmtPKR(b.shortfall)}</b> still owed after that comes off the top. Final wealth: <b>${fmtPKR(b.finalTotal)}</b> — ${worse ? `<b>worse than just paying cash</b> (${fmtPKR(cash.finalTotal)})` : `still ahead of cash (${fmtPKR(cash.finalTotal)})`}.`;
   }
   return `The installment here comes straight out of the PSX pot — nothing from income. At ${rateB.toFixed(1)}%, the pot survives the full ${tenureYears} years and finishes at <b>${fmtPKR(b.finalTotal)}</b>, versus <b>${fmtPKR(cash.finalTotal)}</b> paying cash. Push the rate or tenure up to see where the pot starts to run dry.`;
 }
@@ -463,6 +497,9 @@ function render(){
   const cash = simulateCash({totalCapital, tenureYears, houseAppPct});
   const b = simulateLoan({totalCapital, downPct, tenureYears, houseAppPct, psxPct, loanRatePct:rateB});
 
+  $('cash-result-period').textContent = 'Projected wealth after ' + tenureYears + (tenureYears === 1 ? ' year' : ' years');
+  $('quickCash').textContent = fmtPKR(cash.finalTotal);
+  $('quickInstallments').textContent = fmtPKR(b.finalTotal);
   $('cardsWrap').innerHTML =
     cashCardHTML(cash, tenureYears, totalCapital) +
     cardHTML('loanB','Installment','Market rate (' + rateB.toFixed(1) + '%)', b, tenureYears);
@@ -480,6 +517,7 @@ function render(){
   const tooltipBg = isDark ? '#1a1d24' : '#264653';
   const tooltipText = isDark ? '#e8edf5' : '#fff';
 
+  if (typeof Chart === 'undefined') return;
   if(chart) chart.destroy();
   chart = new Chart($('wealthChart'), {
     type:'line',
@@ -517,7 +555,7 @@ function render(){
 });
 
 // Re-render chart on theme toggle so colors match
-document.getElementById('theme-toggle').addEventListener('click', () => {
+document.getElementById('theme-toggle')?.addEventListener('click', () => {
     setTimeout(render, 50); // wait for theme attribute to update
 });
 

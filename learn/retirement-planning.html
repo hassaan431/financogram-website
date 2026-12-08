@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" class="guide-document" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,38 +12,7 @@
     
     <link rel="stylesheet" href="../css/style.css">
 
-    <style>
-        .article-container {
-            max-width: 760px;
-            margin: 0 auto;
-        }
-        .article-content h2 {
-            color: #FFFFFF;
-            margin-top: 2.5rem;
-            margin-bottom: 1rem;
-            font-size: 1.5rem;
-        }
-        .article-content p {
-            margin-bottom: 1.25rem;
-            line-height: 1.8;
-            color: var(--text-main);
-            font-size: 1.05rem;
-        }
-        .article-content ul {
-            margin-bottom: 1.5rem;
-            padding-left: 1.5rem;
-        }
-        .article-content li {
-            margin-bottom: 0.5rem;
-            line-height: 1.7;
-            font-size: 1.05rem;
-        }
-        .article-content strong {
-            color: var(--text-main);
-            font-weight: 700;
-        }
-    </style>
-    <meta name="description" content="Financogram provides simple money lessons, financial calculators, and investment guides for the youth of Pakistan.">
+    <meta name="description" content="A guide to setting a savings target, thinking about inflation, and making regular contributions.">
     <meta name="keywords" content="personal finance, investing, calculators, Pakistan, SIP, real estate, retirement">
     <meta property="og:title" content="Financogram - Personal Finance Simplified">
     <meta property="og:description" content="Financogram provides simple money lessons, financial calculators, and investment guides for the youth of Pakistan.">
@@ -66,64 +35,65 @@
 <body>
 
         <!-- Navigation Bar -->
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Main navigation" data-no-swup>
         <div class="nav-container">
             <a href="../index.html" class="logo-brand">
-                <span class="brand-name"><img src="../assets/financogram-logo.png" alt="Financogram"></span>
+                <img src="../assets/financogram-logo.png" alt="" width="32" height="32">
+                <span>Financogram</span>
             </a>
-            <button class="menu-toggle" id="mobile-menu" aria-label="Toggle Navigation">☰</button>
+            <button class="menu-toggle" id="mobile-menu" type="button" aria-controls="nav-links" aria-expanded="false" hidden>
+                <span class="menu-toggle-icon" aria-hidden="true"></span>
+                <span class="menu-toggle-label">Menu</span>
+            </button>
             <ul class="nav-links" id="nav-links">
                 <li><a href="../index.html">Home</a></li>
                 <li><a href="../calculators/index.html">Calculators</a></li>
-                <li><a href="index.html">Articles</a></li>
+                <li><a href="index.html" aria-current="location">Articles</a></li>
                 <li><a href="../about.html">About Me</a></li>
-                <li><a href="../consultancy.html" class="nav-session-pill">1-1 Session</a></li>
+                <li><a href="../consultancy.html" class="nav-session-pill">Book a 1-on-1 session <span aria-hidden="true">&rarr;</span></a></li>
             </ul>
         </div>
     </nav>
 
     <!-- Main Content Area -->
-    <main class="container article-container" style="margin-top: 40px; min-height: 60vh; margin-bottom: 60px;">
-        
-        <a href="index.html" style="display: inline-block; margin-bottom: 20px; font-weight: 600;">&larr; Back to all articles</a>
-        
-        <article class="card" style="padding: 2rem 3rem;">
-            <div style="text-transform: uppercase; font-size: 0.85rem; font-weight: 700; color: var(--text-muted); letter-spacing: 1px; margin-bottom: 10px;">Retirement Planning</div>
-            <h1 style="color: var(--text-main); margin-bottom: 15px; font-size: 2.2rem; line-height: 1.2;">How to Plan Your Retirement (Without Losing Your Mind)</h1>
-            <div style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 40px; padding-bottom: 20px; border-bottom: 1px solid var(--border-color);">
-                By <strong>Financogram</strong> &nbsp;&middot;&nbsp; 4 min read
-            </div>
-            
-            <img src="../assets/retirement_illustration.jpg" alt="Retirement Planning" style="width: 100%; border-radius: 12px; margin-bottom: 2rem;">
+    <main class="guide-page">
+        <a href="index.html" class="guide-back">&larr; Back to all articles</a>
 
-            <div style="background: rgba(255, 255, 255, 0.04); border-left: 4px solid #FFFFFF; padding: 1.5rem; border-radius: 0 12px 12px 0; margin-bottom: 2rem;">
-                <h3 style="margin-top: 0; color: #FFFFFF; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px;">Key Takeaways</h3>
-                <ul style="margin: 0; padding-left: 1.2rem; color: var(--text-main);">
-                    <li style="margin-bottom: 0.5rem;">Start as early as possible to leverage compound interest.</li>
-                    <li style="margin-bottom: 0.5rem;">Automate your investments so you don't rely on willpower.</li>
-                    <li>Ignore short-term market noise and focus on the long-term horizon.</li>
+        <article class="guide-article">
+            <header class="guide-header">
+                <p class="guide-topic">Retirement guide</p>
+                <h1>How to plan your retirement</h1>
+                <p class="guide-intro">A guide to setting a savings target, thinking about inflation, and making regular contributions.</p>
+                <p class="guide-byline">By Financogram <span aria-hidden="true">·</span> 4 min read</p>
+            </header>
+
+            <section class="guide-takeaways" aria-labelledby="guide-takeaways">
+                <h2 id="guide-takeaways">Key takeaways</h2>
+                <ul>
+                    <li>Start with the time you have to save.</li>
+                    <li>Estimate annual spending and use it to set a retirement target.</li>
+                    <li>Account for inflation and automate contributions.</li>
                 </ul>
-            </div>
+            </section>
 
-            
-            <div class="article-content">
+            <div class="guide-body">
                 <p>When you're young, retirement feels like a concept reserved for your grandparents. Why worry about what happens 30 years from now when you have rent, groceries, and weekend plans to pay for today?</p>
                 
                 <p>Here's the harsh truth: the government won't pay for your lifestyle, and relying entirely on a pension (if you even have one) is risky. Retirement planning isn't about being old; it's about buying your future freedom.</p>
                 
-                <h2>1. Start With the Magic of Compounding</h2>
+                <h2>1. Start with compounding</h2>
                 <p>The single greatest asset you have in your 20s and 30s isn't a high salary—it's <strong>time</strong>. Thanks to compound interest, the money you invest today will grow exponentially. </p>
-                <p>If you invest PKR 10,000 every month for 30 years at a 15% annual return (historical PSX average), you won't just double your money. You'll turn your total contribution of PKR 3.6 million into over <strong>PKR 7 Crore</strong>. The catch? You have to start now.</p>
+                <p>For illustration, suppose you contribute PKR 10,000 at the end of each month for 30 years and earn a steady 15% effective annual return. Your contributions would total PKR 36 lakh and the projected balance would be about <strong>PKR 5.57 crore</strong> before inflation, tax, and fees. A different return would change the result.</p>
                 
-                <h2>2. Estimate Your "Magic Number"</h2>
+                <h2>2. Estimate your savings target</h2>
                 <p>How much do you actually need to retire? A popular rule of thumb is the <strong>Rule of 25</strong> (which relates to the 4% withdrawal rule). To figure out your target retirement corpus:</p>
                 <ul>
                     <li>Estimate your desired <em>annual</em> living expenses in retirement.</li>
                     <li>Multiply that number by 25.</li>
                 </ul>
-                <p>If you need PKR 24 Lakh a year to live comfortably, your target corpus is roughly PKR 6 Crore. While inflation complicates this exact math in Pakistan, having a concrete goal gives you something to aim at rather than just blindly saving.</p>
+                <p>For example, PKR 24 lakh of annual spending × 25 gives an illustrative target of <strong>PKR 6 crore</strong> in the same rupee terms. Adjust the estimate for inflation if your target is in future rupees.</p>
 
-                <h2>3. Beat Inflation with the Right Assets</h2>
+                <h2>3. Account for inflation</h2>
                 <p>In Pakistan, parking your money in a standard savings account is a guaranteed way to lose wealth. Inflation will eat your purchasing power alive.</p>
                 <p>To plan a successful retirement, your money needs to grow faster than inflation. This usually means a mix of:</p>
                 <ul>
@@ -132,22 +102,31 @@
                     <li><strong>Money Market / Fixed Income:</strong> Safer, highly liquid assets for short-term stability.</li>
                 </ul>
 
-                <h2>4. Automate and Forget</h2>
+                <h2>4. Automate your contributions</h2>
                 <p>Human discipline is unreliable. The best retirement plan is one you don't have to think about. Set up a <strong>Systematic Investment Plan (SIP)</strong> that automatically deducts a percentage of your salary the day after you get paid. If you don't see the money, you won't spend it.</p>
                 
-                <div style="background: rgba(255, 255, 255, 0.04); border-left: 4px solid #FFFFFF; padding: 1.5rem; border-radius: 8px; margin-top: 30px;">
-                    <strong>Action Step:</strong> Want to see how much you need to start investing today? Use our <a href="../calculators/lumpsum-retirement.html" style="color: #FFFFFF; font-weight: 700; text-decoration: underline;">Retirement Calculators</a> to build your personalized plan right now.
-                </div>
+                <p class="guide-next"><a href="../calculators/lumpsum-retirement.html">Try the retirement calculator &rarr;</a></p>
             </div>
         </article>
 
     </main>
 
     <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p>"Financo provides educational information and calculators for informational purposes only. This content is not personalized financial, investment, tax, or legal advice."</p>
-            
+    <footer class="footer site-footer" data-no-swup>
+        <div class="site-footer-inner">
+            <div class="site-footer-top">
+                <a class="site-footer-brand" href="../index.html">
+                    <img src="../assets/financogram-logo.png" alt="" width="32" height="32">
+                    <span>Financogram</span>
+                </a>
+                <nav class="site-footer-links" aria-label="Footer navigation">
+                    <a href="../calculators/index.html">Calculators</a>
+                    <a href="../learn/index.html">Articles</a>
+                    <a href="../about.html">About Me</a>
+                    <a href="../consultancy.html">Book a 1-on-1 session</a>
+                </nav>
+            </div>
+            <p class="site-footer-disclaimer"><span>Financo provides educational information and calculators for informational purposes only. This content is not personalized financial, investment, tax, or legal advice.</span></p>
         </div>
     </footer>
 
