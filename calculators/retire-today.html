@@ -196,8 +196,9 @@
             </div>
 
             <div class="badges">
-                <span class="badge b-green"><i class="ti ti-trending-up"></i> PSX growth: 16% p.a.</span>
-                <span class="badge b-blue"><i class="ti ti-building-bank"></i> Money market: 8% p.a.</span>
+                <span class="badge b-green"><i class="ti ti-trending-up"></i> PSX growth: 15% p.a.</span>
+                <span class="badge b-blue"><i class="ti ti-building-bank"></i> Money market: 9% p.a.</span>
+                <span class="badge"><i class="ti ti-receipt-tax"></i> Tax on returns: 15%</span>
             </div>
 
             <div class="c-grid calculator-inputs">
@@ -218,9 +219,9 @@
                 <div class="ic">
                 <div class="ic-row">
                     <label for="ca" class="ic-lbl">Current age</label>
-                    <span id="ca-lbl" class="ic-val">40 yrs</span>
+                    <span id="ca-lbl" class="ic-val">30 yrs</span>
                 </div>
-                <input type="range" id="ca" min="18" max="80" value="40" step="1">
+                <input type="range" id="ca" min="18" max="80" value="30" step="1">
                 <div class="range-ends"><span>18</span><span>80</span></div>
                 </div>
 
@@ -236,31 +237,31 @@
                 <div class="ic">
                 <div class="ic-row">
                     <label for="inf" class="ic-lbl">Annual inflation</label>
-                    <span id="inf-lbl" class="ic-val">10%</span>
+                    <span id="inf-lbl" class="ic-val">9%</span>
                 </div>
-                <input type="range" id="inf" min="5" max="20" value="10" step="1">
+                <input type="range" id="inf" min="5" max="20" value="9" step="1">
                 <div class="range-ends"><span>5%</span><span>20%</span></div>
                 </div>
 
                 <div class="derived-card">
                 <div class="lbl">Years in retirement</div>
-                <div id="yir-display" class="val">40 yrs</div>
+                <div id="yir-display" class="val">50 yrs</div>
                 <div class="sub">Life expectancy − Current age</div>
                 </div>
 
                 <div class="ic full">
                 <div class="ic-row">
                     <label for="psx" class="ic-lbl">Portfolio split</label>
-                    <span id="split-lbl" class="ic-val">60% PSX · 40% MM</span>
+                    <span id="split-lbl" class="ic-val">70% PSX · 30% MM</span>
                 </div>
-                <input type="range" id="psx" min="0" max="100" value="60" step="5">
+                <input type="range" id="psx" min="0" max="100" value="70" step="5">
                 <div class="alloc-bar">
-                    <div id="psx-bar" class="alloc-bar-psx" style="width:60%;"></div>
+                    <div id="psx-bar" class="alloc-bar-psx" style="width:70%;"></div>
                     <div class="alloc-bar-mm"></div>
                 </div>
                 <div class="alloc-labels">
-                    <span style="color: var(--green);">PSX (16%)</span>
-                    <span style="color: var(--blue);">Money Market (8%)</span>
+                    <span style="color: var(--green);">PSX (15% gross)</span>
+                    <span style="color: var(--blue);">Money Market (9% gross)</span>
                 </div>
                 </div>
 
@@ -268,11 +269,11 @@
                 <div class="blend-card">
                 <div>
                 <div class="blend-lbl">Blended portfolio return</div>
-                <div id="blend-sub" class="blend-sub">60% × 16% + 40% × 8%</div>
+                <div id="blend-sub" class="blend-sub">70% × 12.75% + 30% × 7.65% (after 15% tax)</div>
                 </div>
                 <div>
-                <div id="r-blend" class="blend-val">12.8%</div>
-                <div id="r-real" class="blend-real">Real return: 2.8% above inflation</div>
+                <div id="r-blend" class="blend-val">11.22%</div>
+                <div id="r-real" class="blend-real">Real return: 2.22% above inflation</div>
                 </div>
             </div>
             </div>
@@ -296,12 +297,12 @@
                 <div class="mc">
                 <div class="mc-lbl">PSX portion</div>
                 <div id="r-psx" class="mc-val">—</div>
-                <div id="r-psx-sub" class="mc-sub">60% · growing at 16%</div>
+                <div id="r-psx-sub" class="mc-sub">70% · 15% gross, 12.75% after tax</div>
                 </div>
                 <div class="mc">
                 <div class="mc-lbl">MM portion</div>
                 <div id="r-mm" class="mc-val">—</div>
-                <div id="r-mm-sub" class="mc-sub">40% · income at 8%</div>
+                <div id="r-mm-sub" class="mc-sub">30% · 9% gross, 7.65% after tax</div>
                 </div>
                 <div class="mc">
                 <div class="mc-lbl">Monthly portfolio income</div>
@@ -322,8 +323,11 @@
                     <tr class="sec-row"><td colspan="2">Step 1 — blended portfolio return</td></tr>
                     <tr><td>PSX allocation</td><td id="t-psx-alloc">—</td></tr>
                     <tr><td>MM allocation</td><td id="t-mm-alloc">—</td></tr>
-                    <tr><td>PSX contribution &nbsp;(alloc × 16%)</td><td id="t-psx-contrib">—</td></tr>
-                    <tr><td>MM contribution &nbsp;(alloc × 8%)</td><td id="t-mm-contrib">—</td></tr>
+                    <tr><td>Tax on investment returns</td><td id="t-tax">—</td></tr>
+                    <tr><td>PSX return (15% gross, after tax)</td><td id="t-psx-net">—</td></tr>
+                    <tr><td>Money market return (9% gross, after tax)</td><td id="t-mm-net">—</td></tr>
+                    <tr><td>PSX contribution (allocation × after-tax return)</td><td id="t-psx-contrib">—</td></tr>
+                    <tr><td>MM contribution (allocation × after-tax return)</td><td id="t-mm-contrib">—</td></tr>
                     <tr><td>Blended annual return</td><td id="t-blend">—</td></tr>
                     <tr><td>Monthly blended rate</td><td id="t-blend-m">—</td></tr>
                     <tr class="sec-row"><td colspan="2">Step 2 — corpus (PV of growing annuity)</td></tr>
@@ -374,7 +378,8 @@
     <script src="../js/main.js"></script>
     <script data-swup-reload-script>
 (function() {
-            const PSX_R = 0.16, MM_R = 0.08;
+            const PSX_GROSS_R = 0.15, MM_GROSS_R = 0.09, RETURN_TAX = 0.15;
+            const PSX_R = PSX_GROSS_R * (1 - RETURN_TAX), MM_R = MM_GROSS_R * (1 - RETURN_TAX);
             function fmt(v) {
                 if (!v||isNaN(v)||!isFinite(v)) return "—";
                 if (v>=10000000) return "\u20a8\u00a0"+(v/10000000).toFixed(2)+" Cr";
@@ -411,7 +416,7 @@
                 err.style.display="none";
                 const blend=psx*PSX_R+mm*MM_R, realRt=blend-inf;
                 const r=blend/12, g=inf/12, n=ry*12;
-                s("blend-sub",Math.round(psx*100)+"% × 16% + "+Math.round(mm*100)+"% × 8%");
+                s("blend-sub",Math.round(psx*100)+"% × "+pct(PSX_R)+" + "+Math.round(mm*100)+"% × "+pct(MM_R)+" (after 15% tax)");
                 s("r-blend",pct(blend));
                 s("r-real", realRt>=0?"Real return: "+pct(realRt)+" above inflation":"Real return: "+pct(Math.abs(realRt))+" below inflation");
                 document.getElementById("sustain-ok").style.display  =realRt>=0?"flex":"none";
@@ -420,11 +425,12 @@
                 if(Math.abs(r-g)<1e-10){ corpus=me*n; pvf=n; ratio=1; }
                 else { ratio=Math.pow((1+g)/(1+r),n); pvf=(1-ratio)/(r-g); corpus=me*pvf; }
                 const psxAmt=corpus*psx, mmAmt=corpus*mm, annualInc=corpus*blend, monthInc=annualInc/12;
-                s("r-psx",fmt(psxAmt)); s("r-psx-sub",Math.round(psx*100)+"% · growing at 16%");
-                s("r-mm", fmt(mmAmt));  s("r-mm-sub", Math.round(mm*100) +"% · income at 8%");
+                s("r-psx",fmt(psxAmt)); s("r-psx-sub",Math.round(psx*100)+"% · "+pct(PSX_GROSS_R,0)+" gross, "+pct(PSX_R,2)+" after tax");
+                s("r-mm", fmt(mmAmt));  s("r-mm-sub", Math.round(mm*100) +"% · "+pct(MM_GROSS_R,0)+" gross, "+pct(MM_R,2)+" after tax");
                 s("r-income",fmt(monthInc)); s("r-corpus",fmt(corpus));
                 s("hero-sub","Age "+ca+" → "+le+" · "+ry+" yrs · "+Math.round(psx*100)+"% PSX + "+Math.round(mm*100)+"% MM · "+Math.round(inf*100)+"% inflation");
                 s("t-psx-alloc",Math.round(psx*100)+"%"); s("t-mm-alloc",Math.round(mm*100)+"%");
+                s("t-tax",pct(RETURN_TAX,0)); s("t-psx-net",pct(PSX_R)); s("t-mm-net",pct(MM_R));
                 s("t-psx-contrib",pct(psx*PSX_R)); s("t-mm-contrib",pct(mm*MM_R));
                 s("t-blend",pct(blend)); s("t-blend-m",pct(r,3));
                 s("t-ca",ca+" yrs"); s("t-le",le+" yrs"); s("t-ry",ry+" yrs");
