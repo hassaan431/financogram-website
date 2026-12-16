@@ -1,0 +1,43 @@
+name: Notify IndexNow
+
+on:
+  deployment_status:
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: indexnow-production
+
+jobs:
+  notify:
+    if: >-
+      (github.event_name == 'deployment_status' &&
+       github.event.deployment_status.state == 'success' &&
+       (github.event.deployment.production_environment == true ||
+        github.event.deployment.environment == 'Production')) ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Submit URLs after deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          previous_sha=""
+          runs="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/indexnow.yml/runs?status=success&per_page=100" --jq '.workflow_runs[] | [.id, .head_sha] | @tsv')"
+          while read -r run_id sha; do
+            [[ -n "$run_id" ]] || continue
+            # A skipped preview job can still have a successful workflow conclusion.
+            completed="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/jobs" --jq '[.jobs[] | select(.name == "notify" and .conclusion == "success")] | length')"
+            if [[ "$completed" == "1" ]]; then
+              previous_sha="$sha"
+              break
+            fi
+          done <<< "$runs"
+          python3 scripts/notify_indexnow.py "$previous_sha"
