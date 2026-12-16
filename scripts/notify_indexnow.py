@@ -7,7 +7,7 @@ from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 
 
-HOST = "financogram.com"
+HOST = "financo-gram.vercel.app"
 ORIGIN = f"https://{HOST}"
 KEY_FILE = Path("5f39497e54e48bb909bde43f44ff551a.txt")
 ENDPOINT = "https://www.bing.com/indexnow"

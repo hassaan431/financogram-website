@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://financogram.com/sitemap.xml
+Sitemap: https://financo-gram.vercel.app/sitemap.xml
