@@ -200,7 +200,7 @@
                 });
             }
             // Consultation booking CTA link
-            else if (href.includes('consultancy.html')) {
+            else if (href.includes('consultancy.html') || /\/1-1(?:[?#]|$)/.test(href)) {
                 window.FinancoAnalytics.track('consultation_cta_clicked', {
                     link_text: (link.textContent || '').trim().slice(0, 40),
                     from_page: window.location.pathname
