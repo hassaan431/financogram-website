@@ -18,6 +18,7 @@
     position: relative;
     width: 100%;
     height: 100vh;
+    height: 100svh;
     min-height: 640px;
     background-color: var(--hero-green);
     overflow: hidden;
@@ -305,7 +306,7 @@
 .char {
     display: inline-block;
     font-family: var(--hero-font-display);
-    font-size: clamp(96px, 16.6vw, 255px);
+    font-size: clamp(72px, 15.6vw, 255px);
     font-weight: 900;
     line-height: 0.82;
     color: var(--hero-white);
@@ -370,7 +371,7 @@
 
 .cards-container {
     position: relative;
-    width: 680px;
+    width: min(100%, 680px);
     height: 380px;
     display: flex;
     align-items: center;
@@ -888,8 +889,24 @@
         display: flex;
     }
     .cards-container {
-        width: 540px;
+        width: min(100%, 540px);
+        height: 350px;
+    }
+    .tilted-card {
+        width: 265px;
         height: 340px;
+    }
+    .tilted-card.card-prev {
+        transform: translateX(-125px) translateY(12px) rotate(-9deg) scale(0.9);
+    }
+    .tilted-card.card-next {
+        transform: translateX(125px) translateY(12px) rotate(9deg) scale(0.9);
+    }
+    .tilted-card.card-far-left {
+        transform: translateX(-195px) translateY(22px) rotate(-14deg) scale(0.8);
+    }
+    .tilted-card.card-far-right {
+        transform: translateX(195px) translateY(22px) rotate(14deg) scale(0.8);
     }
     .card-left {
         width: 210px;
@@ -905,25 +922,58 @@
 }
 
 @media (max-width: 768px) {
+    /* Fluid column flex flow so layers NEVER overlap on any phone size */
     .hero-wordmark-section {
+        height: auto;
         min-height: 100vh;
-        height: 100vh;
+        min-height: 100svh;
+        justify-content: space-between;
+        align-items: center;
+        gap: clamp(12px, 2.2svh, 24px);
+        padding-bottom: max(18px, env(safe-area-inset-bottom, 0px));
+        overflow-x: hidden;
+        overflow-x: clip;
+        overflow-y: visible;
     }
 
     .hero-thin-nav {
-        padding: 0 20px;
+        position: relative;
+        top: auto;
+        left: auto;
+        flex-shrink: 0;
+        width: 100%;
+        padding: 0 clamp(14px, 4vw, 20px);
         height: 56px;
+        box-sizing: border-box;
+    }
+
+    .hero-nav-brand {
+        transform: none;
+    }
+
+    .hero-nav-logo {
+        width: clamp(108px, 31vw, 132px);
+        max-height: 44px;
     }
 
     .hero-nav-session-btn {
         display: none;
     }
 
-    /* Wordmark on two lines on mobile */
+    .hero-mobile-menu {
+        top: 56px;
+    }
+
+    /* Wordmark stacked cleanly in normal flow below nav */
     .hero-wordmark-container {
-        top: 18%;
-        transform: translateY(-50%);
-        padding: 0 12px;
+        position: relative;
+        top: auto;
+        left: auto;
+        transform: none;
+        width: 100%;
+        padding: 0 clamp(10px, 3vw, 16px);
+        box-sizing: border-box;
+        flex-shrink: 0;
     }
 
     .hero-wordmark-wrap {
@@ -946,8 +996,8 @@
     }
 
     .char {
-        font-size: clamp(58px, 18vw, 80px);
-        line-height: 0.84;
+        font-size: clamp(46px, 16.5vw, 80px);
+        line-height: 0.85;
         letter-spacing: -0.01em;
     }
 
@@ -956,40 +1006,93 @@
     }
 
     .wordmark-line-2 {
-        margin-top: -2px;
+        margin-top: -1px;
         z-index: 6;
     }
 
-    /* Product positioned cleanly below the wordmark on mobile */
+    /* Product deck centered cleanly in normal flow between wordmark and bottom bar */
     .hero-product-layer {
-        top: 54%;
-        transform: translate(-50%, -50%);
+        position: relative;
+        top: auto;
+        left: auto;
+        transform: none;
+        width: 100%;
+        max-width: 100%;
+        padding: 0 clamp(10px, 3vw, 16px);
+        box-sizing: border-box;
+        flex: 1 0 auto;
+        animation: productDropMobile 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        animation-delay: 0.5s;
+    }
+
+    @keyframes productDropMobile {
+        0% {
+            opacity: 0;
+            transform: translateY(-18px) scale(0.96);
+        }
+        70% {
+            opacity: 1;
+            transform: translateY(2px) scale(1.005);
+        }
+        100% {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
     }
 
     .cards-container {
-        width: 330px;
-        height: 345px;
+        width: 100%;
+        max-width: 340px;
+        height: clamp(295px, 46svh, 345px);
+        margin-inline: auto;
     }
 
     .tilted-card {
-        width: 255px;
-        height: 335px;
-        padding: 16px 18px;
+        width: clamp(210px, 68vw, 255px);
+        height: auto;
+        min-height: clamp(280px, 44svh, 330px);
+        padding: clamp(13px, 3.6vw, 18px);
+        border-radius: 16px;
+    }
+
+    .card-top-row {
+        margin-bottom: 8px;
+        gap: 6px;
+    }
+
+    .card-badge {
+        padding: 3px 8px;
+        font-size: clamp(9px, 2.5vw, 10.5px);
+    }
+
+    .card-status-pill {
+        font-size: clamp(9px, 2.4vw, 10px);
     }
 
     .card-number {
-        font-size: 26px !important;
+        font-size: clamp(22px, 6.5vw, 28px) !important;
     }
 
     .card-subtext {
-        font-size: 10.5px;
-        margin-bottom: 10px;
+        font-size: clamp(10px, 2.7vw, 11px);
+        margin-bottom: 8px;
         min-height: 28px;
     }
 
     .card-stats-box {
-        padding: 6px 10px;
+        padding: 6px 9px;
+        margin-bottom: 8px;
+        gap: 8px;
+        font-size: clamp(10px, 2.6vw, 11px);
+    }
+
+    .card-graph-bar {
         margin-bottom: 10px;
+    }
+
+    .profile-cta-btn {
+        padding: 9px 10px;
+        font-size: 12px;
     }
 
     .tilted-card.card-active {
@@ -1003,14 +1106,14 @@
     }
 
     .tilted-card.card-prev {
-        transform: translateX(-68px) translateY(8px) rotate(-8deg) scale(0.86);
-        opacity: 0.72;
+        transform: translateX(clamp(-68px, -17vw, -28px)) translateY(6px) rotate(-7deg) scale(0.86);
+        opacity: 0.65;
         z-index: 4;
     }
 
     .tilted-card.card-next {
-        transform: translateX(68px) translateY(8px) rotate(8deg) scale(0.86);
-        opacity: 0.72;
+        transform: translateX(clamp(28px, 17vw, 68px)) translateY(6px) rotate(7deg) scale(0.86);
+        opacity: 0.65;
         z-index: 4;
     }
 
@@ -1023,48 +1126,51 @@
 
     /* Fallback initial mobile positions */
     .card-center {
-        width: 255px;
+        width: clamp(210px, 68vw, 255px);
         transform: translateX(0) rotate(0deg);
         z-index: 10;
     }
 
     .card-left {
-        width: 255px;
-        transform: translateX(-68px) translateY(8px) rotate(-8deg) scale(0.86);
-        opacity: 0.72;
+        width: clamp(210px, 68vw, 255px);
+        transform: translateX(clamp(-68px, -17vw, -28px)) translateY(6px) rotate(-7deg) scale(0.86);
+        opacity: 0.65;
         z-index: 4;
     }
 
     .card-right {
-        width: 255px;
-        transform: translateX(68px) translateY(8px) rotate(8deg) scale(0.86);
-        opacity: 0.72;
+        width: clamp(210px, 68vw, 255px);
+        transform: translateX(clamp(28px, 17vw, 68px)) translateY(6px) rotate(7deg) scale(0.86);
+        opacity: 0.65;
         z-index: 4;
     }
 
     .cards-deck-controls {
-        margin-top: 12px;
+        margin-top: 10px;
         gap: 10px;
     }
 
     .deck-arrow-btn {
-        width: 28px;
-        height: 28px;
+        width: 30px;
+        height: 30px;
     }
 
-    /* Corner items stacked at the bottom on mobile */
+    /* Corner items stacked cleanly in normal flow at bottom */
     .hero-bottom-bar {
-        bottom: 22px;
-        padding: 0 22px;
+        position: relative;
+        bottom: auto;
+        left: auto;
+        flex-shrink: 0;
+        padding: 0 clamp(14px, 4vw, 22px);
         flex-direction: column;
         align-items: center;
-        gap: 10px;
+        gap: 8px;
         width: 100%;
         box-sizing: border-box;
     }
 
     .hero-corner-left {
-        font-size: 16px;
+        font-size: clamp(14px, 4vw, 16px);
         font-weight: 600;
         line-height: 1.3;
         text-align: center;
@@ -1078,9 +1184,87 @@
 
     .hero-cta-box {
         width: 100%;
+        max-width: 340px;
         justify-content: center;
-        padding: 14px 20px;
+        padding: 13px 18px;
         font-size: 14.5px;
+    }
+}
+
+/* Very narrow phones (e.g., Galaxy Fold 280px, iPhone SE 1st gen 320px) */
+@media (max-width: 350px) {
+    .tilted-card.card-prev,
+    .card-left {
+        transform: translateX(-20px) translateY(6px) rotate(-5deg) scale(0.88);
+        opacity: 0.45;
+    }
+
+    .tilted-card.card-next,
+    .card-right {
+        transform: translateX(20px) translateY(6px) rotate(5deg) scale(0.88);
+        opacity: 0.45;
+    }
+}
+
+/* Short viewports / landscape phones */
+@media (max-height: 520px) {
+    .hero-wordmark-section {
+        height: auto;
+        min-height: 100vh;
+        min-height: 100svh;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 16px;
+        padding-bottom: 24px;
+        overflow-x: clip;
+        overflow-y: visible;
+    }
+
+    .hero-thin-nav {
+        position: relative;
+        top: auto;
+        left: auto;
+        height: 54px;
+        flex-shrink: 0;
+    }
+
+    .hero-nav-brand {
+        transform: none;
+    }
+
+    .hero-wordmark-container {
+        position: relative;
+        top: auto;
+        left: auto;
+        transform: none;
+        width: 100%;
+        padding: 0 16px;
+        box-sizing: border-box;
+    }
+
+    .char {
+        font-size: clamp(48px, 12vw, 96px);
+    }
+
+    .hero-product-layer {
+        position: relative;
+        top: auto;
+        left: auto;
+        transform: none;
+        animation: none;
+        opacity: 1;
+        width: 100%;
+    }
+
+    .cards-container {
+        height: 335px;
+    }
+
+    .hero-bottom-bar {
+        position: relative;
+        bottom: auto;
+        left: auto;
+        padding: 0 24px;
     }
 }
 
@@ -1095,6 +1279,11 @@
         animation: none !important;
         transform: translate(-50%, -50%) !important;
         opacity: 1 !important;
+    }
+    @media (max-width: 768px), (max-height: 520px) {
+        .hero-product-layer {
+            transform: none !important;
+        }
     }
     .hero-corner-left,
     .hero-cta-box {

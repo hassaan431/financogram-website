@@ -21,24 +21,24 @@
         function onScroll() {
             if (!ticking) {
                 window.requestAnimationFrame(() => {
+                    const useStackedLayout = window.innerWidth <= 768 || window.innerHeight <= 520;
+                    if (useStackedLayout) {
+                        wordmarkContainer.style.transform = '';
+                        productLayer.style.transform = '';
+                        ticking = false;
+                        return;
+                    }
+
                     const scrollY = window.pageYOffset || document.documentElement.scrollTop;
                     const heroHeight = heroSection.offsetHeight || window.innerHeight;
 
                     if (scrollY <= heroHeight * 1.5) {
-                        const isMobile = window.innerWidth <= 768;
-                        
                         // Parallax coefficients: product moves faster than wordmark
-                        const wordmarkFactor = isMobile ? 0.12 : 0.16;
-                        const productFactor = isMobile ? 0.28 : 0.38;
-
-                        const wordmarkOffset = scrollY * wordmarkFactor;
-                        const productOffset = scrollY * productFactor;
+                        const wordmarkOffset = scrollY * 0.16;
+                        const productOffset = scrollY * 0.38;
 
                         wordmarkContainer.style.transform = `translateY(calc(-50% + ${wordmarkOffset}px))`;
-                        
-                        // Maintain scale on mobile if set
-                        const mobileScale = isMobile ? ' scale(0.92)' : '';
-                        productLayer.style.transform = `translate(-50%, calc(-50% + ${productOffset}px))${mobileScale}`;
+                        productLayer.style.transform = `translate(-50%, calc(-50% + ${productOffset}px))`;
                     }
 
                     ticking = false;
