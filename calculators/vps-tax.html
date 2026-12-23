@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VPS Tax Saving Calculator FY2026-27 | Financogram</title>
+    <meta name="description" content="Calculate how much income tax you can save with Voluntary Pension Scheme (VPS) contributions under Section 63 in Pakistan for tax year 2026-27.">
+    <link rel="canonical" href="https://financo-gram.vercel.app/calculators/vps-tax.html">
+    <link rel="icon" type="image/png" href="../assets/favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Financogram Global Styles -->
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        .vps-calc {
+            max-width: 600px;
+            margin: 40px auto 60px;
+            padding: 0 20px;
+        }
+
+        .vps-calc .field {
+            margin-bottom: 20px;
+        }
+
+        .vps-calc .field:last-child {
+            margin-bottom: 0;
+        }
+
+        .vps-calc label {
+            display: block;
+            font-size: 13.5px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text-main);
+        }
+
+        .vps-calc .input-row {
+            position: relative;
+        }
+
+        .vps-calc .prefix {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 15px;
+            color: var(--text-muted);
+            font-weight: 500;
+            pointer-events: none;
+        }
+
+        .vps-calc input[type="number"] {
+            width: 100%;
+            padding: 12px 14px 12px 38px;
+            font-size: 16px;
+            font-family: 'Inter', sans-serif;
+            border: 1.5px solid var(--border-color);
+            border-radius: 9px;
+            background: var(--bg-color);
+            color: var(--text-main);
+            -moz-appearance: textfield;
+        }
+
+        .vps-calc input[type="number"]::-webkit-outer-spin-button,
+        .vps-calc input[type="number"]::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .vps-calc input[type="number"]:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(42, 157, 143, 0.15);
+        }
+
+        .vps-calc .range-label {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .vps-calc .range-label label {
+            margin-bottom: 0;
+        }
+
+        .vps-calc .range-label output {
+            font-family: 'Fraunces', serif;
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--primary-color);
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
+        .vps-calc input[type="range"] {
+            width: 100%;
+            accent-color: var(--primary-color);
+            cursor: pointer;
+        }
+
+        .vps-calc .headline {
+            background: var(--primary-color);
+            color: #fff;
+            border-radius: 14px;
+            padding: 26px 24px;
+            margin: 24px 0 16px;
+        }
+
+        .vps-calc .headline .label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #fff;
+            opacity: 0.9;
+            margin-bottom: 6px;
+        }
+
+        .vps-calc .headline .amount {
+            font-family: 'Fraunces', serif;
+            font-size: 38px;
+            font-weight: 600;
+            line-height: 1.1;
+            color: #fff;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .vps-calc .headline .subtext {
+            font-size: 13.5px;
+            color: #fff;
+            opacity: 0.85;
+            margin-top: 8px;
+        }
+
+        .vps-calc details.vps-breakdown {
+            background: var(--card-bg);
+            border: 1.5px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .vps-calc details.vps-breakdown summary {
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 14px 18px;
+            color: var(--text-main);
+        }
+
+        .vps-calc details.vps-breakdown[open] summary {
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .vps-calc dl {
+            margin: 0;
+            padding: 4px 18px;
+        }
+
+        .vps-calc dl div {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            padding: 11px 0;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 14px;
+        }
+
+        .vps-calc dl div:last-child {
+            border-bottom: 0;
+        }
+
+        .vps-calc dt {
+            color: var(--text-muted);
+        }
+
+        .vps-calc dd {
+            margin: 0;
+            font-weight: 600;
+            color: var(--text-main);
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
+        .vps-calc .note {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-top: 18px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .vps-calc .note p {
+            margin: 0 0 10px;
+        }
+
+        .vps-calc .note p:last-child {
+            margin-bottom: 0;
+        }
+    </style>
+
+    <!-- AOS & Alpine.js -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <!-- Vercel Web Analytics & Speed Insights -->
+    <script>
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+        window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script defer src="/_vercel/speed-insights/script.js"></script>
+    <!-- PostHog & Unified Analytics -->
+    <script src="../js/analytics.js"></script>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar" aria-label="Main navigation" data-no-swup>
+        <div class="nav-container">
+            <a href="../index.html" class="logo-brand">
+                <img src="../assets/financogram-logo.png" alt="" width="32" height="32">
+                <span>Financogram</span>
+            </a>
+            <button class="menu-toggle" id="mobile-menu" type="button" aria-controls="nav-links" aria-expanded="false" hidden>
+                <span class="menu-toggle-icon" aria-hidden="true"></span>
+                <span class="menu-toggle-label">Menu</span>
+            </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="index.html" aria-current="location">Calculators</a></li>
+                <li><a href="../learn/index.html">Articles</a></li>
+                <li><a href="../about.html">About Me</a></li>
+                <li><a href="/1-1" class="nav-session-pill">Book a 1-on-1 session <span aria-hidden="true">&rarr;</span></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="vps-calc container calculator-page calculator-compact">
+        <a href="index.html" class="calculator-back" data-no-swup>&larr; Back to all calculators</a>
+
+        <div class="card calc-container calculator-surface">
+            <header class="calculator-heading">
+                <h1>VPS se kitna tax bachega?</h1>
+                <p>Estimate your annual tax credit from Voluntary Pension Scheme (VPS) contributions.</p>
+                <p class="calculator-context">FY 2026–27 &middot; Section 63</p>
+            </header>
+
+            <section class="calculator-inputs" aria-label="Salary and VPS contribution">
+                <div class="field">
+                    <label for="sal">Monthly taxable salary</label>
+                    <div class="input-row">
+                        <span class="prefix" aria-hidden="true">Rs</span>
+                        <input id="sal" class="has-prefix" type="number" min="0" step="5000" value="200000" inputmode="numeric">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <div class="range-label">
+                        <label for="vps">Monthly VPS contribution</label>
+                        <output id="vpsOut" for="vps">Rs 0</output>
+                    </div>
+                    <input id="vps" type="range" min="0" step="1">
+                </div>
+            </section>
+
+            <div class="headline calculator-result" aria-live="polite">
+                <div class="label">Tax saved per year</div>
+                <div class="amount" id="save">Rs 0</div>
+                <div class="subtext" id="saveM"></div>
+            </div>
+
+            <details class="vps-breakdown">
+                <summary>See full breakdown</summary>
+                <dl>
+                    <div><dt>Yearly tax without VPS</dt><dd id="tax"></dd></div>
+                    <div><dt>Yearly tax with VPS</dt><dd id="after"></dd></div>
+                    <div><dt>Yearly VPS investment</dt><dd id="inv"></dd></div>
+                    <div><dt>Real monthly cost to you</dt><dd id="cost"></dd></div>
+                    <div><dt>Maximum that counts, per month</dt><dd id="cap"></dd></div>
+                </dl>
+            </details>
+
+            <div class="note">
+                <p>Salaried slabs for tax year 2026-27. Section 63 credit: average tax rate &times; contribution, counted up to 20% of taxable income. Assumes 12 equal months of contributions and salary, and no other tax credits.</p>
+                <p>VPS money is meant to stay until age 60–70. Early withdrawals are taxed, only up to 50% is tax-free at retirement, and returns are not guaranteed. Estimate only, not tax advice.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer site-footer" data-no-swup>
+        <div class="site-footer-inner">
+            <div class="site-footer-top">
+                <a class="site-footer-brand" href="../index.html">
+                    <img src="../assets/financogram-logo.png" alt="" width="32" height="32">
+                    <span>Financogram</span>
+                </a>
+                <nav class="site-footer-links" aria-label="Footer navigation">
+                    <a href="../calculators/index.html">Calculators</a>
+                    <a href="../learn/index.html">Articles</a>
+                    <a href="../about.html">About Me</a>
+                    <a href="/1-1">Book a 1-on-1 session</a>
+                </nav>
+            </div>
+            <p class="site-footer-disclaimer"><span>Financo provides educational information and calculators for informational purposes only. This content is not personalized financial, investment, tax, or legal advice.</span></p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script data-swup-reload-script>
+        // [upper limit, lower limit, fixed tax, rate]
+        const S = [[6e5,0,0,0],[12e5,6e5,0,.01],[22e5,12e5,6000,.11],[32e5,22e5,116000,.20],[41e5,32e5,316000,.25],[56e5,41e5,541000,.29],[7e6,56e5,976000,.32],[Infinity,7e6,1424000,.35]];
+        const tax = y => { const s = S.find(r => y <= r[0]); return s[2] + (y - s[1]) * s[3]; };
+        const $ = id => document.getElementById(id);
+        const rs = n => "Rs " + Math.round(n).toLocaleString("en-PK");
+
+        function calc() {
+            const y = Math.max(0, +$("sal").value || 0) * 12;
+            const capM = y * 0.2 / 12;
+            $("vps").max = Math.round(capM);
+            const m = +$("vps").value;
+            const inv = m * 12;
+            const t = tax(y);
+            const save = y ? (t / y) * Math.min(inv, y * 0.2) : 0;
+
+            $("vpsOut").textContent = rs(m);
+            $("save").textContent = rs(save);
+            $("saveM").textContent = t ? "about " + rs(save / 12) + " a month" : "No tax on this salary, so there is nothing to save";
+            $("tax").textContent = rs(t);
+            $("after").textContent = rs(t - save);
+            $("inv").textContent = rs(inv);
+            $("cost").textContent = rs(m - save / 12);
+            $("cap").textContent = rs(capM);
+        }
+
+        const full = () => {
+            calc();
+            $("vps").value = $("vps").max;
+            calc();
+        };
+
+        $("sal").oninput = full;
+        $("vps").oninput = calc;
+        full();
+    </script>
+
+    <!-- AOS Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+</body>
+</html>
