@@ -108,8 +108,8 @@
         .psx-calc .range-label output {
             font-family: 'Fraunces', serif;
             font-size: 16px;
-            font-weight: 600;
-            color: var(--primary-color);
+            font-weight: 700;
+            color: var(--text-main);
             font-variant-numeric: tabular-nums;
             white-space: nowrap;
         }
@@ -387,9 +387,9 @@
                     <div class="field">
                         <div class="range-label">
                             <label for="yr">Years</label>
-                            <output id="yv" for="yr">10</output>
+                            <output id="yv" for="yr">20</output>
                         </div>
-                        <input id="yr" type="range" min="1" max="20" value="10">
+                        <input id="yr" type="range" min="1" max="20" value="20">
                     </div>
                 </div>
 
@@ -398,22 +398,27 @@
                     <div class="chips" id="chips"></div>
                 </div>
 
-                <div class="optional-grid">
-                    <div class="field">
-                        <label for="cu">Or type your own yearly return</label>
-                        <div class="input-row">
-                            <input id="cu" class="has-suffix" type="number" min="0" max="60" step="0.5" placeholder="e.g. 12" inputmode="decimal">
-                            <span class="suffix" aria-hidden="true">%</span>
+                <details class="calculator-assumptions" style="margin-top: 16px;">
+                    <summary>Custom return and inflation</summary>
+                    <div class="calculator-assumptions-content">
+                        <div class="optional-grid" style="margin-top: 0;">
+                            <div class="field">
+                                <label for="cu">Or type your own yearly return</label>
+                                <div class="input-row">
+                                    <input id="cu" class="has-suffix" type="number" min="0" max="60" step="0.5" placeholder="e.g. 12" inputmode="decimal">
+                                    <span class="suffix" aria-hidden="true">%</span>
+                                </div>
+                            </div>
+                            <div class="field">
+                                <label for="inf">Yearly inflation (“today’s money”)</label>
+                                <div class="input-row">
+                                    <input id="inf" class="has-suffix" type="number" min="0" max="40" step="0.5" value="9" inputmode="decimal">
+                                    <span class="suffix" aria-hidden="true">%</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                    <div class="field">
-                        <label for="inf">Yearly inflation (“today’s money”)</label>
-                        <div class="input-row">
-                            <input id="inf" class="has-suffix" type="number" min="0" max="40" step="0.5" value="9" inputmode="decimal">
-                            <span class="suffix" aria-hidden="true">%</span>
-                        </div>
-                    </div>
-                </div>
+                </details>
             </section>
 
             <section class="headline calculator-result" aria-live="polite">
@@ -469,7 +474,7 @@
             { n: "KSE-100 20 years", r: 15.6, d: "Price-only average, 2005 to 2025" },
             { n: "ETF since 2020", r: 19.5, d: "Meezan Pakistan ETF, a strong run" }
         ];
-        var sel = 2;
+        var sel = 1;
         var $ = function (i) { return document.getElementById(i); };
 
         function f(v) {
