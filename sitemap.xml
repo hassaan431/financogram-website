@@ -21,6 +21,10 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://financo-gram.vercel.app/calculators/psx-monthly-investing.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://financo-gram.vercel.app/calculators/investment-return.html</loc>
     <priority>0.8</priority>
   </url>

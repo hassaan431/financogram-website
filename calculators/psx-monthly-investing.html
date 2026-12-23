@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PSX Monthly Investing Calculator | Financogram</title>
+    <meta name="description" content="A calculator for monthly investing in the Pakistan Stock Exchange. Enter a starting amount, monthly contribution, step-up, and years to compare four return paths based on the Meezan Pakistan ETF and KSE-100.">
+    <link rel="canonical" href="https://financo-gram.vercel.app/calculators/psx-monthly-investing.html">
+    <link rel="icon" type="image/png" href="../assets/favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Financogram Global Styles -->
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        .psx-calc {
+            max-width: 720px;
+            margin: 40px auto 60px;
+            padding: 0 20px;
+        }
+
+        .psx-calc .calc-container {
+            max-width: 720px;
+        }
+
+        .psx-calc .psx-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 14px;
+        }
+
+        .psx-calc .field {
+            margin-bottom: 0;
+        }
+
+        .psx-calc .field-stack {
+            margin-top: 16px;
+        }
+
+        .psx-calc label {
+            display: block;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+
+        .psx-calc .input-row {
+            position: relative;
+        }
+
+        .psx-calc .prefix,
+        .psx-calc .suffix {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 14.5px;
+            color: var(--text-muted);
+            font-weight: 500;
+            pointer-events: none;
+        }
+
+        .psx-calc .prefix { left: 12px; }
+        .psx-calc .suffix { right: 12px; }
+
+        .psx-calc input[type="number"] {
+            width: 100%;
+            font: inherit;
+            font-size: 15.5px;
+            color: var(--text-main);
+            background: var(--bg-color);
+            border: 1.5px solid var(--border-color);
+            border-radius: 9px;
+            padding: 10px 12px;
+            -moz-appearance: textfield;
+        }
+
+        .psx-calc input[type="number"].has-prefix { padding-left: 36px; }
+        .psx-calc input[type="number"].has-suffix { padding-right: 32px; }
+
+        .psx-calc input[type="number"]::-webkit-outer-spin-button,
+        .psx-calc input[type="number"]::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .psx-calc input[type="number"]:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(42, 157, 143, 0.15);
+        }
+
+        .psx-calc .range-label {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .psx-calc .range-label label {
+            margin-bottom: 0;
+        }
+
+        .psx-calc .range-label output {
+            font-family: 'Fraunces', serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary-color);
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
+        .psx-calc input[type="range"] {
+            width: 100%;
+            margin-top: 8px;
+            accent-color: var(--primary-color);
+            cursor: pointer;
+        }
+
+        .psx-calc .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .psx-calc .chip {
+            font-family: 'Inter', sans-serif;
+            font-size: 13.5px;
+            font-weight: 500;
+            color: var(--text-main);
+            background: var(--bg-color);
+            border: 1.5px solid var(--border-color);
+            border-radius: 999px;
+            padding: 7px 14px;
+            cursor: pointer;
+            transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+        }
+
+        .psx-calc .chip:hover {
+            border-color: var(--primary-color);
+        }
+
+        .psx-calc .chip[aria-pressed="true"] {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .psx-calc .headline {
+            background: var(--primary-color);
+            color: #fff;
+            border-radius: 14px;
+            padding: 24px 22px;
+            margin: 24px 0 18px;
+        }
+
+        .psx-calc .headline .label {
+            font-size: 13px;
+            font-weight: 500;
+            color: #fff;
+            opacity: 0.9;
+            margin-bottom: 4px;
+        }
+
+        .psx-calc .headline .amount {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(32px, 8vw, 44px);
+            font-weight: 600;
+            line-height: 1.1;
+            color: #fff;
+            margin: 4px 0 14px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .psx-calc .headline .row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            font-size: 14.5px;
+            padding: 4px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .psx-calc .headline .row:first-of-type {
+            border-top: 0;
+        }
+
+        .psx-calc .headline .row span {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .psx-calc .headline .row b {
+            color: #fff;
+            font-weight: 600;
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .psx-calc .scenarios {
+            background: var(--bg-color);
+            border: 1.5px solid var(--border-color);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 18px;
+        }
+
+        .psx-calc .scenarios h2,
+        .psx-calc .sources h2 {
+            font-family: 'Fraunces', serif;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin: 0 0 10px;
+        }
+
+        .psx-calc .sc {
+            padding: 11px 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .psx-calc .sc:first-child {
+            border-top: 0;
+            padding-top: 4px;
+        }
+
+        .psx-calc .sc .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 14.5px;
+            color: var(--text-main);
+        }
+
+        .psx-calc .sc .top b {
+            font-weight: 600;
+        }
+
+        .psx-calc .sc .top > span:last-child {
+            text-align: right;
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .psx-calc .sc small {
+            display: block;
+            font-size: 12.5px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .psx-calc .bar {
+            display: flex;
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            margin-top: 8px;
+        }
+
+        .psx-calc .bar i {
+            display: block;
+            height: 100%;
+        }
+
+        .psx-calc .bar .i1 {
+            background: var(--text-muted);
+            opacity: 0.45;
+        }
+
+        .psx-calc .bar .i2 {
+            background: var(--primary-color);
+        }
+
+        .psx-calc .key {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            margin-top: 10px;
+        }
+
+        .psx-calc .sources {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.6;
+            border-top: 1px solid var(--border-color);
+            padding-top: 18px;
+        }
+
+        .psx-calc .sources p {
+            margin: 0 0 10px;
+        }
+
+        .psx-calc .sources p:last-child {
+            margin-bottom: 0;
+        }
+
+        .psx-calc .sources b {
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+
+        .psx-calc .optional-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-top: 16px;
+        }
+    </style>
+
+    <!-- AOS & Alpine.js -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <!-- Vercel Web Analytics & Speed Insights -->
+    <script>
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+        window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script defer src="/_vercel/speed-insights/script.js"></script>
+    <!-- PostHog & Unified Analytics -->
+    <script src="../js/analytics.js"></script>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar" aria-label="Main navigation" data-no-swup>
+        <div class="nav-container">
+            <a href="../index.html" class="logo-brand">
+                <img src="../assets/financogram-logo.png" alt="" width="32" height="32">
+                <span>Financogram</span>
+            </a>
+            <button class="menu-toggle" id="mobile-menu" type="button" aria-controls="nav-links" aria-expanded="false" hidden>
+                <span class="menu-toggle-icon" aria-hidden="true"></span>
+                <span class="menu-toggle-label">Menu</span>
+            </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="index.html" aria-current="location">Calculators</a></li>
+                <li><a href="../learn/index.html">Articles</a></li>
+                <li><a href="../about.html">About Me</a></li>
+                <li><a href="/1-1" class="nav-session-pill">Book a 1-on-1 session <span aria-hidden="true">&rarr;</span></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="psx-calc container calculator-page">
+        <a href="index.html" class="calculator-back" data-no-swup>&larr; Back to all calculators</a>
+
+        <div class="card calc-container calculator-surface">
+            <header class="calculator-heading">
+                <h1>What could Rs. 10,000 a month become?</h1>
+                <p>Pick a monthly amount and a time frame, then compare four return paths based on real PSX numbers. It’s an illustration, not a forecast.</p>
+                <p class="calculator-context">Meezan Pakistan ETF &amp; KSE-100</p>
+            </header>
+
+            <section class="calculator-inputs" aria-label="Investment plan and return assumptions">
+                <div class="psx-grid">
+                    <div class="field">
+                        <label for="st">Start with</label>
+                        <div class="input-row">
+                            <span class="prefix" aria-hidden="true">Rs</span>
+                            <input id="st" class="has-prefix" type="number" min="0" step="1000" value="10000" inputmode="numeric">
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="mo">Add monthly (year 1)</label>
+                        <div class="input-row">
+                            <span class="prefix" aria-hidden="true">Rs</span>
+                            <input id="mo" class="has-prefix" type="number" min="0" step="1000" value="10000" inputmode="numeric">
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="su">Raise it every year</label>
+                        <div class="input-row">
+                            <input id="su" class="has-suffix" type="number" min="0" max="50" step="1" value="10" inputmode="decimal">
+                            <span class="suffix" aria-hidden="true">%</span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="range-label">
+                            <label for="yr">Years</label>
+                            <output id="yv" for="yr">10</output>
+                        </div>
+                        <input id="yr" type="range" min="1" max="20" value="10">
+                    </div>
+                </div>
+
+                <div class="field-stack">
+                    <label>Return scenario</label>
+                    <div class="chips" id="chips"></div>
+                </div>
+
+                <div class="optional-grid">
+                    <div class="field">
+                        <label for="cu">Or type your own yearly return</label>
+                        <div class="input-row">
+                            <input id="cu" class="has-suffix" type="number" min="0" max="60" step="0.5" placeholder="e.g. 12" inputmode="decimal">
+                            <span class="suffix" aria-hidden="true">%</span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="inf">Yearly inflation (“today’s money”)</label>
+                        <div class="input-row">
+                            <input id="inf" class="has-suffix" type="number" min="0" max="40" step="0.5" value="9" inputmode="decimal">
+                            <span class="suffix" aria-hidden="true">%</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="headline calculator-result" aria-live="polite">
+                <div class="label" id="hl"></div>
+                <div class="amount" id="bg"></div>
+                <div class="row"><span>You put in</span><b id="ri"></b></div>
+                <div class="row"><span>Growth</span><b id="rg"></b></div>
+                <div class="row" id="rrw" hidden><span>In today’s money</span><b id="rr"></b></div>
+            </section>
+
+            <section class="scenarios" aria-label="Scenario comparison">
+                <h2>Same plan, four return paths</h2>
+                <div id="sc"></div>
+                <div class="key">Grey is what you put in. Teal is growth.</div>
+            </section>
+
+            <section class="sources" aria-label="Data sources and disclaimers">
+                <h2>Where the numbers come from</h2>
+                <p><b>Meezan Pakistan ETF, since Oct 2020: 19.5% a year.</b> Its November 2026 fund report shows 199.39% cumulative with dividends reinvested, against 236.87% (21.81% a year) for its index. That gap, about 2.3 points a year, is the cost of owning the fund.</p>
+                <p><b>KSE-100, 20 years: about 15.6% a year.</b> Calculated from the 2005 and 2025 year-end index levels (9,557 and about 174,000). It is price only, so dividends would add to it.</p>
+                <p><b>After costs: 13.3%.</b> The 20-year figure minus the ETF’s 2.3-point gap. <b>Cautious: 7.8%.</b> Half the 20-year figure, in case the next years are weaker.</p>
+                <p><b>Yearly raise: 10%.</b> Your monthly amount goes up by this much at the start of each year. Set it to 0 for a flat amount.</p>
+                <p><b>Inflation: 9% a year.</b> This is an average assumption you can change above. It shows what the future rupees could buy in today’s terms, so the big number looks smaller but more honest.</p>
+                <p>The ETF only has about six years of history, and they were an unusually strong run. Not included: brokerage commission, capital gains tax and any fund charges beyond the gap above. Past returns do not promise future ones. This is not financial advice.</p>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer site-footer" data-no-swup>
+        <div class="site-footer-inner">
+            <div class="site-footer-top">
+                <a class="site-footer-brand" href="../index.html">
+                    <img src="../assets/financogram-logo.png" alt="" width="32" height="32">
+                    <span>Financogram</span>
+                </a>
+                <nav class="site-footer-links" aria-label="Footer navigation">
+                    <a href="../calculators/index.html">Calculators</a>
+                    <a href="../learn/index.html">Articles</a>
+                    <a href="../about.html">About Me</a>
+                    <a href="/1-1">Book a 1-on-1 session</a>
+                </nav>
+            </div>
+            <p class="site-footer-disclaimer"><span>Financo provides educational information and calculators for informational purposes only. This content is not personalized financial, investment, tax, or legal advice.</span></p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script data-swup-reload-script>
+        var S = [
+            { n: "Cautious", r: 7.8, d: "Half the 20-year average" },
+            { n: "After costs", r: 13.3, d: "20-year average minus fund costs" },
+            { n: "KSE-100 20 years", r: 15.6, d: "Price-only average, 2005 to 2025" },
+            { n: "ETF since 2020", r: 19.5, d: "Meezan Pakistan ETF, a strong run" }
+        ];
+        var sel = 2;
+        var $ = function (i) { return document.getElementById(i); };
+
+        function f(v) {
+            if (v >= 1e7) return "Rs. " + (v / 1e7).toFixed(2) + " crore";
+            if (v >= 1e5) return "Rs. " + (v / 1e5).toFixed(1) + " lakh";
+            return "Rs. " + Math.round(v).toLocaleString("en-PK");
+        }
+
+        function fv(s, m, y, r, u) {
+            var i = Math.pow(1 + r / 100, 1 / 12) - 1;
+            var b = s;
+            for (var k = 1; k <= y * 12; k++) {
+                b = b * (1 + i) + m * Math.pow(1 + u / 100, Math.floor((k - 1) / 12));
+            }
+            return b;
+        }
+
+        function put(s, m, y, u) {
+            var t = s;
+            for (var k = 0; k < y; k++) t += 12 * m * Math.pow(1 + u / 100, k);
+            return t;
+        }
+
+        function num(id) {
+            var v = parseFloat($(id).value);
+            return isFinite(v) && v > 0 ? v : 0;
+        }
+
+        function run() {
+            var s = num("st"), m = num("mo"), y = +$("yr").value, inf = num("inf"), u = num("su");
+            var cu = $("cu").value !== "" ? num("cu") : null;
+            $("yv").textContent = y;
+
+            var r = cu !== null ? cu : S[sel].r;
+            var lab = cu !== null ? "Your own " + cu + "% a year" : S[sel].n + " (" + S[sel].r + "% a year)";
+            var inv = put(s, m, y, u);
+            var v = fv(s, m, y, r, u);
+
+            $("hl").textContent = lab + ", " + y + " years" + (u > 0 ? ", monthly amount up " + u + "% each year" : "");
+            $("bg").textContent = f(v);
+            $("ri").textContent = f(inv);
+            $("rg").textContent = f(v - inv) + (inv > 0 ? " (" + (v / inv).toFixed(1) + "x what you put in)" : "");
+            $("rrw").hidden = inf === 0;
+            if (inf > 0) $("rr").textContent = f(v / Math.pow(1 + inf / 100, y));
+
+            var rows = S.map(function (x) { return { n: x.n, r: x.r, d: x.d }; });
+            if (cu !== null) rows.push({ n: "Your own", r: cu, d: "" });
+
+            var vals = rows.map(function (x) { return fv(s, m, y, x.r, u); });
+            var mx = Math.max.apply(null, vals.concat([1]));
+
+            $("sc").innerHTML = rows.map(function (x, k) {
+                var a = vals[k], w = inv / mx * 100, g = Math.max(a - inv, 0) / mx * 100;
+                return '<div class="sc"><div class="top"><span><b>' + x.n + '</b> ' + x.r + '%<small>' + x.d + '</small></span><span><b>' + f(a) + '</b><small>' + (inf > 0 ? f(a / Math.pow(1 + inf / 100, y)) + ' in today’s money' : '') + '</small></span></div><div class="bar" role="img" aria-label="' + x.n + ': ' + f(a) + '"><i class="i1" style="width:' + w + '%"></i><i class="i2" style="width:' + g + '%"></i></div></div>';
+            }).join("");
+
+            document.querySelectorAll(".chip").forEach(function (c, k) {
+                c.setAttribute("aria-pressed", cu === null && k === sel);
+            });
+        }
+
+        $("chips").innerHTML = S.map(function (x, k) {
+            return '<button type="button" class="chip" data-k="' + k + '">' + x.n + " " + x.r + "%</button>";
+        }).join("");
+
+        $("chips").addEventListener("click", function (e) {
+            var k = e.target.getAttribute("data-k");
+            if (k !== null) {
+                sel = +k;
+                $("cu").value = "";
+                run();
+            }
+        });
+
+        ["st", "mo", "su", "yr", "cu", "inf"].forEach(function (i) {
+            $(i).addEventListener("input", run);
+        });
+
+        run();
+    </script>
+
+    <!-- AOS Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+</body>
+</html>
